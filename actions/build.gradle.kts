@@ -91,6 +91,19 @@ kotlin {
     }
 }
 
+// The drift tests read these as plain files, which Gradle cannot see on its own.
+tasks.withType<Test>().configureEach {
+    inputs.dir(layout.projectDirectory.dir("../docs/schema"))
+        .withPropertyName("schemaDocs")
+        .withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs.files(
+        "src/commonMain/kotlin/io/github/ammaralghifary/blueprint/actions/Actions.kt",
+        "../defaults/src/commonMain/kotlin/io/github/ammaralghifary/blueprint/defaults/DefaultSduiRegistry.kt",
+    )
+        .withPropertyName("sourcesReadByDriftTests")
+        .withPathSensitivity(PathSensitivity.RELATIVE)
+}
+
 mavenPublishing {
     pom {
         name.set("Blueprint Actions")
