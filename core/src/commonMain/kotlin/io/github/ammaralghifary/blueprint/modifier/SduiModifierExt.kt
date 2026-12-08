@@ -25,9 +25,14 @@ private fun Int.safeDp(): Dp = coerceIn(0, MAX_DP).dp
 /**
  * Applies the server box model on top of [baseModifier], in this order: margin, size, shadow, clip,
  * border, background, padding. Bad input never throws: dp values clamp to 0..16384, unparsable colors
- * and unknown size types are skipped.
+ * and unknown size types are skipped. Theme roles (`"@surface"`) are skipped too; use the overload that
+ * takes an [SduiColorResolver] for those.
  */
-public fun SduiModifier.toComposeModifier(baseModifier: Modifier = Modifier): Modifier {
+public fun SduiModifier.toComposeModifier(baseModifier: Modifier = Modifier): Modifier =
+    toComposeModifier(baseModifier, null)
+
+/** Like [toComposeModifier], resolving `@role` colours through [colorResolver]. */
+public fun SduiModifier.toComposeModifier(baseModifier: Modifier, colorResolver: SduiColorResolver?): Modifier {
     var mod = baseModifier
     val shape = RoundedCornerShape((cornerRadius ?: 0).safeDp())
 
@@ -57,12 +62,12 @@ public fun SduiModifier.toComposeModifier(baseModifier: Modifier = Modifier): Mo
 
     cornerRadius?.let { mod = mod.clip(shape) }
 
-    val borderColorParsed = borderColor.toColorOrNull()
+    val borderColorParsed = borderColor.toColorOrNull(colorResolver)
     if (borderWidth != null && borderColorParsed != null) {
         mod = mod.border(borderWidth.safeDp(), borderColorParsed, shape)
     }
 
-    backgroundColor.toColorOrNull()?.let { mod = mod.background(it, shape) }
+    backgroundColor.toColorOrNull(colorResolver)?.let { mod = mod.background(it, shape) }
 
     padding?.let {
         mod = mod.padding(it.resolvedStart.safeDp(), it.resolvedTop.safeDp(), it.resolvedEnd.safeDp(), it.resolvedBottom.safeDp())

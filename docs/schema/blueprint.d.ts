@@ -15,8 +15,47 @@
  *     };
  */
 
-/** `#RGB`, `#RRGGBB` or `#AARRGGBB`. Anything else is skipped when drawing. */
-export type BlueprintColor = string;
+/** A Material 3 colour role. Needs a resolver in the app; without one it is skipped. */
+export type BlueprintColorRole =
+  | "@primary"
+  | "@on_primary"
+  | "@primary_container"
+  | "@on_primary_container"
+  | "@inverse_primary"
+  | "@secondary"
+  | "@on_secondary"
+  | "@secondary_container"
+  | "@on_secondary_container"
+  | "@tertiary"
+  | "@on_tertiary"
+  | "@tertiary_container"
+  | "@on_tertiary_container"
+  | "@background"
+  | "@on_background"
+  | "@surface"
+  | "@on_surface"
+  | "@surface_variant"
+  | "@on_surface_variant"
+  | "@surface_tint"
+  | "@inverse_surface"
+  | "@inverse_on_surface"
+  | "@error"
+  | "@on_error"
+  | "@error_container"
+  | "@on_error_container"
+  | "@outline"
+  | "@outline_variant"
+  | "@scrim"
+  | "@surface_bright"
+  | "@surface_dim"
+  | "@surface_container"
+  | "@surface_container_high"
+  | "@surface_container_highest"
+  | "@surface_container_low"
+  | "@surface_container_lowest";
+
+/** `#RGB`, `#RRGGBB`, `#AARRGGBB` or a theme role. Anything else is skipped when drawing. */
+export type BlueprintColor = BlueprintColorRole | (string & {});
 
 /** Spacing in dp. A specific side wins over `horizontal`/`vertical`, which win over `all`. */
 export interface BlueprintPadding {

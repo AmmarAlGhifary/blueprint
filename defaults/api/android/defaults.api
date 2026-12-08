@@ -1,3 +1,8 @@
+public final class io/github/ammaralghifary/blueprint/defaults/ColorRolesKt {
+	public static final fun ProvideMaterialColorRoles (Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;I)V
+	public static final fun toSduiColorResolver (Landroidx/compose/material3/ColorScheme;)Lio/github/ammaralghifary/blueprint/modifier/SduiColorResolver;
+}
+
 public final class io/github/ammaralghifary/blueprint/defaults/ComposableSingletons$DefaultSduiRegistryKt {
 	public static final field INSTANCE Lio/github/ammaralghifary/blueprint/defaults/ComposableSingletons$DefaultSduiRegistryKt;
 	public fun <init> ()V

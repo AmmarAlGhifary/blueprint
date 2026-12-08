@@ -32,6 +32,59 @@
       "maximum": 2147483647,
       "description": "A 32-bit integer. A larger value, or a decimal such as 1.5, makes the decoder reject the field. A schema validator cannot tell 1.0 from 1, but the decoder rejects 1.0: send 1."
     },
+    "Color": {
+      "type": "string",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/HexColor"
+        },
+        {
+          "$ref": "#/$defs/ColorRole"
+        }
+      ]
+    },
+    "ColorRole": {
+      "type": "string",
+      "enum": [
+        "@primary",
+        "@on_primary",
+        "@primary_container",
+        "@on_primary_container",
+        "@inverse_primary",
+        "@secondary",
+        "@on_secondary",
+        "@secondary_container",
+        "@on_secondary_container",
+        "@tertiary",
+        "@on_tertiary",
+        "@tertiary_container",
+        "@on_tertiary_container",
+        "@background",
+        "@on_background",
+        "@surface",
+        "@on_surface",
+        "@surface_variant",
+        "@on_surface_variant",
+        "@surface_tint",
+        "@inverse_surface",
+        "@inverse_on_surface",
+        "@error",
+        "@on_error",
+        "@error_container",
+        "@on_error_container",
+        "@outline",
+        "@outline_variant",
+        "@scrim",
+        "@surface_bright",
+        "@surface_dim",
+        "@surface_container",
+        "@surface_container_high",
+        "@surface_container_highest",
+        "@surface_container_low",
+        "@surface_container_lowest"
+      ],
+      "description": "A Material 3 colour role. Needs a resolver in the app; without one it is skipped."
+    },
     "HexColor": {
       "type": "string",
       "pattern": "^#([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$",
@@ -145,7 +198,7 @@
           "description": "Shadow elevation in dp."
         },
         "background_color": {
-          "$ref": "#/$defs/HexColor"
+          "$ref": "#/$defs/Color"
         },
         "corner_radius": {
           "$ref": "#/$defs/int32",
@@ -156,10 +209,10 @@
           "description": "Border width in dp. Drawn only together with border_color."
         },
         "border_color": {
-          "$ref": "#/$defs/HexColor"
+          "$ref": "#/$defs/Color"
         },
         "text_color": {
-          "$ref": "#/$defs/HexColor"
+          "$ref": "#/$defs/Color"
         },
         "font_size": {
           "$ref": "#/$defs/int32",
@@ -626,7 +679,7 @@
           "description": "dp. Default 1."
         },
         "color": {
-          "$ref": "#/$defs/HexColor"
+          "$ref": "#/$defs/Color"
         },
         "modifier": {
           "$ref": "#/$defs/Modifier"
