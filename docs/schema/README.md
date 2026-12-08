@@ -91,8 +91,14 @@ currently `1..1`.
 - **Unreadable** (such as `"two"`, `1.5` or an object) is treated like any bad envelope field: reported as
   `InvalidPayload`, `schemaVersion` is null, and the rest of the screen is kept.
 
-`version` is a different field and belongs to your server, for example a content revision. Blueprint keeps it
-as sent and does not act on it.
+`version` is a different field and belongs to your server: a free payload version, for example a content
+revision. Blueprint keeps it as sent and does not act on it.
+
+**Never put your app's own format version into `schema_version`.** That number is Blueprint's, and it stays 1
+until Blueprint itself makes a breaking schema change. Use `version` for yours.
+
+Choosing which payload to send to which app, for example with a request header such as `X-SDUI-Schema`, is
+between your app and your backend. Blueprint does no networking, so it neither sends nor reads headers.
 
 ## Where each part lives
 
