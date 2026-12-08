@@ -23,6 +23,8 @@ val blueprint = Blueprint(sduiRegistry {
 - A **required** field has no default. If it is missing, only that node degrades to a placeholder
   (debug builds) or nothing (release); its siblings still render.
 - Any component accepts an optional `modifier` (box model, plus the typography fields below).
+- Any component accepts an optional string `id`, unique per screen. An `id` that is not a string is ignored.
+  A host component keeps it by implementing `SduiIdentifiable`.
 - `alignment` on a child's `modifier` is read by its parent: column `start|center|end`,
   row `top|center|bottom`, box `top_start|top_center|top_end|center_start|center|center_end|bottom_start|bottom_center|bottom_end`.
   `weight` is honoured by `row` and `column`.

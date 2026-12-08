@@ -2,6 +2,7 @@ package io.github.ammaralghifary.blueprint.model
 
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.SerializationException
+import kotlinx.serialization.descriptors.PrimitiveKind
 import kotlinx.serialization.descriptors.SerialDescriptor
 import kotlinx.serialization.descriptors.buildClassSerialDescriptor
 import kotlinx.serialization.encoding.Decoder
@@ -10,6 +11,7 @@ import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonDecoder
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonEncoder
+import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.contentOrNull
@@ -30,7 +32,9 @@ public class UnknownComponent(
     override val modifier: SduiModifier? = null,
     /** Why this node degraded (never contains payload values), or null when its type is simply unregistered. */
     public val error: String? = null,
-) : SduiComponent
+) : SduiComponent, SduiIdentifiable {
+    override val id: String? get() = (raw["id"] as? JsonPrimitive)?.takeIf { it.isString }?.content
+}
 
 private const val JSON_ONLY_MESSAGE = "Blueprint only supports JSON"
 
@@ -115,7 +119,7 @@ internal class LenientComponentSerializer(
 
     override fun deserialize(decoder: Decoder): SduiComponent {
         val input = decoder.asJsonDecoder()
-        val raw = input.decodeJsonObject()
+        val raw = input.decodeJsonObject().withoutUnreadableId(delegate.descriptor)
         val mark = sink?.mark() ?: 0
         return try {
             input.json.decodeFromJsonElement(delegate, raw)
@@ -179,6 +183,16 @@ private fun Decoder.asJsonDecoder(): JsonDecoder =
 private fun JsonDecoder.decodeJsonObject(): JsonObject {
     val element: JsonElement = decodeJsonElement()
     return element as? JsonObject ?: throw SerializationException("Expected a JSON object but got $element")
+}
+
+/** An `id` that is not a string costs only the id. Models that declare `id` as anything else are left alone. */
+private fun JsonObject.withoutUnreadableId(model: SerialDescriptor): JsonObject {
+    val sent = this["id"] ?: return this
+    if (sent === JsonNull || (sent as? JsonPrimitive)?.isString == true) return this
+    val index = model.getElementIndex("id")
+    if (index < 0) return this
+    val declared = model.getElementDescriptor(index)
+    return if (declared.kind == PrimitiveKind.STRING && declared.isNullable) JsonObject(this - "id") else this
 }
 
 private fun JsonObject.typeName(): String? = (this["type"] as? JsonPrimitive)?.contentOrNull

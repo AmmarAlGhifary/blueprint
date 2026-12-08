@@ -156,6 +156,8 @@ export type BlueprintAction<A extends { type: string } = never> =
   | A;
 
 interface ComponentBase {
+  /** Optional name of the node, unique per screen. */
+  id?: string;
   modifier?: BlueprintModifier;
 }
 
@@ -302,6 +304,8 @@ export interface DialogComponent<A extends { type: string } = never> extends Com
 
 /** What a component of your own must look like: a `type` string, and optionally a `modifier`. */
 export interface CustomComponent {
+  /** Optional name of the node, unique per screen. */
+  id?: string;
   type: string;
   modifier?: BlueprintModifier;
 }

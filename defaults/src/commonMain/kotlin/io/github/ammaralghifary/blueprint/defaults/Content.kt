@@ -6,9 +6,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import coil3.compose.AsyncImage
-import io.github.ammaralghifary.blueprint.modifier.LocalSduiColorResolver
 import io.github.ammaralghifary.blueprint.model.SduiComponent
+import io.github.ammaralghifary.blueprint.model.SduiIdentifiable
 import io.github.ammaralghifary.blueprint.model.SduiModifier
+import io.github.ammaralghifary.blueprint.modifier.LocalSduiColorResolver
 import io.github.ammaralghifary.blueprint.modifier.toTextStyle
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -26,7 +27,8 @@ public data class SduiText(
     @SerialName("max_lines") val maxLines: Int? = null,
     val align: String? = null,
     override val modifier: SduiModifier? = null,
-) : SduiComponent
+    @SerialName("id") override val id: String? = null,
+) : SduiComponent, SduiIdentifiable
 
 /**
  * `image`: a remote image. [scale] is `fit|crop|fill` (unknown → fit); a null [contentDescription]
@@ -40,7 +42,8 @@ public data class SduiImage(
     @SerialName("content_description") val contentDescription: String? = null,
     val scale: String? = null,
     override val modifier: SduiModifier? = null,
-) : SduiComponent
+    @SerialName("id") override val id: String? = null,
+) : SduiComponent, SduiIdentifiable
 
 @Composable
 internal fun RenderText(c: SduiText, mod: Modifier) {

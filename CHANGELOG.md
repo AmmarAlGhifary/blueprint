@@ -5,6 +5,19 @@ All notable changes to Blueprint are recorded here. The format follows
 [Semantic Versioning](https://semver.org/) once 0.1.0 is published. The version number lives in
 `gradle.properties` (`VERSION_NAME`).
 
+## [Unreleased]
+
+### Added
+
+- Components take an optional `id`. `blueprint-core` has `SduiIdentifiable`, which the stock components
+  and `UnknownComponent` implement.
+
+### Changed
+
+- **Breaking (binary)**: every stock component model in `blueprint-defaults` has a new last constructor
+  parameter, `id`. Source code keeps compiling; code compiled against 0.6.0 that constructs or copies these
+  models must be recompiled.
+
 ## [0.6.0] - 2026-12-08
 
 The public API changes are additive only; there are no breaking changes.

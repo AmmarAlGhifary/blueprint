@@ -17,11 +17,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import io.github.ammaralghifary.blueprint.modifier.LocalSduiColorResolver
 import io.github.ammaralghifary.blueprint.model.SduiComponent
+import io.github.ammaralghifary.blueprint.model.SduiIdentifiable
 import io.github.ammaralghifary.blueprint.model.SduiModifier
+import io.github.ammaralghifary.blueprint.modifier.LocalSduiColorResolver
 import io.github.ammaralghifary.blueprint.modifier.toColorOrNull
 import io.github.ammaralghifary.blueprint.render.SduiScope
+import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 /**
@@ -36,7 +38,8 @@ public data class SduiColumn(
     val arrangement: String? = null,
     val scrollable: Boolean = false,
     override val modifier: SduiModifier? = null,
-) : SduiComponent
+    @SerialName("id") override val id: String? = null,
+) : SduiComponent, SduiIdentifiable
 
 /**
  * `row`: horizontal stack; [arrangement] takes the same names as [SduiColumn].
@@ -48,7 +51,8 @@ public data class SduiRow(
     val children: List<SduiComponent> = emptyList(),
     val arrangement: String? = null,
     override val modifier: SduiModifier? = null,
-) : SduiComponent
+    @SerialName("id") override val id: String? = null,
+) : SduiComponent, SduiIdentifiable
 
 /**
  * `box`: overlapping children, placed by each child's `modifier.alignment`.
@@ -59,7 +63,8 @@ public data class SduiRow(
 public data class SduiBox(
     val children: List<SduiComponent> = emptyList(),
     override val modifier: SduiModifier? = null,
-) : SduiComponent
+    @SerialName("id") override val id: String? = null,
+) : SduiComponent, SduiIdentifiable
 
 /**
  * `list`: lazy list, [orientation] `vertical|horizontal` (default vertical), [spacing] is the gap in dp.
@@ -73,7 +78,8 @@ public data class SduiList(
     val orientation: String? = null,
     val spacing: Int? = null,
     override val modifier: SduiModifier? = null,
-) : SduiComponent
+    @SerialName("id") override val id: String? = null,
+) : SduiComponent, SduiIdentifiable
 
 /**
  * `spacer`: empty space of [size] dp (default 8).
@@ -84,7 +90,8 @@ public data class SduiList(
 public data class SduiSpacer(
     val size: Int? = null,
     override val modifier: SduiModifier? = null,
-) : SduiComponent
+    @SerialName("id") override val id: String? = null,
+) : SduiComponent, SduiIdentifiable
 
 /**
  * `divider`: a hairline; [thickness] in dp (default 1), [color] as hex or `@role`.
@@ -96,7 +103,8 @@ public data class SduiDivider(
     val thickness: Int? = null,
     val color: String? = null,
     override val modifier: SduiModifier? = null,
-) : SduiComponent
+    @SerialName("id") override val id: String? = null,
+) : SduiComponent, SduiIdentifiable
 
 @Composable
 internal fun RenderColumn(c: SduiColumn, mod: Modifier, scope: SduiScope) {

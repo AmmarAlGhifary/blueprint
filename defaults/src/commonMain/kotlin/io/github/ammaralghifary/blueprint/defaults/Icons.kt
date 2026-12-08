@@ -18,6 +18,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import io.github.ammaralghifary.blueprint.model.SduiAction
 import io.github.ammaralghifary.blueprint.model.SduiComponent
+import io.github.ammaralghifary.blueprint.model.SduiIdentifiable
 import io.github.ammaralghifary.blueprint.model.SduiModifier
 import io.github.ammaralghifary.blueprint.modifier.LocalSduiColorResolver
 import io.github.ammaralghifary.blueprint.modifier.toColorOrNull
@@ -48,7 +49,8 @@ public data class SduiIcon(
     @SerialName("content_description") val contentDescription: String? = null,
     val tint: String? = null,
     override val modifier: SduiModifier? = null,
-) : SduiComponent
+    @SerialName("id") override val id: String? = null,
+) : SduiComponent, SduiIdentifiable
 
 /**
  * `icon_button`: a button showing the icon called [icon], disabled like `button`: without an [action] and
@@ -63,7 +65,8 @@ public data class SduiIconButton(
     val action: SduiAction? = null,
     val tint: String? = null,
     override val modifier: SduiModifier? = null,
-) : SduiComponent
+    @SerialName("id") override val id: String? = null,
+) : SduiComponent, SduiIdentifiable
 
 @Composable
 internal fun RenderIcon(c: SduiIcon, mod: Modifier) {

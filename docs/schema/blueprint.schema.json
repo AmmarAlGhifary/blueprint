@@ -422,6 +422,10 @@
           ],
           "description": "Text alignment. Unknown falls back to the default."
         },
+        "id": {
+          "type": "string",
+          "description": "Optional name of the node, unique per screen."
+        },
         "modifier": {
           "$ref": "#/$defs/Modifier"
         }
@@ -454,6 +458,10 @@
           ],
           "description": "Unknown falls back to fit."
         },
+        "id": {
+          "type": "string",
+          "description": "Optional name of the node, unique per screen."
+        },
         "modifier": {
           "$ref": "#/$defs/Modifier"
         }
@@ -485,6 +493,10 @@
           ],
           "description": "Unknown falls back to filled."
         },
+        "id": {
+          "type": "string",
+          "description": "Optional name of the node, unique per screen."
+        },
         "modifier": {
           "$ref": "#/$defs/Modifier"
         }
@@ -510,6 +522,10 @@
         },
         "action": {
           "$ref": "#/$defs/Action"
+        },
+        "id": {
+          "type": "string",
+          "description": "Optional name of the node, unique per screen."
         },
         "modifier": {
           "$ref": "#/$defs/Modifier"
@@ -550,6 +566,10 @@
           "default": false,
           "description": "Scrolls vertically when true."
         },
+        "id": {
+          "type": "string",
+          "description": "Optional name of the node, unique per screen."
+        },
         "modifier": {
           "$ref": "#/$defs/Modifier"
         }
@@ -584,6 +604,10 @@
           ],
           "description": "Unknown falls back to start."
         },
+        "id": {
+          "type": "string",
+          "description": "Optional name of the node, unique per screen."
+        },
         "modifier": {
           "$ref": "#/$defs/Modifier"
         }
@@ -605,6 +629,10 @@
             "$ref": "#/$defs/Component"
           },
           "description": "Child components, rendered in order. Each child decodes on its own."
+        },
+        "id": {
+          "type": "string",
+          "description": "Optional name of the node, unique per screen."
         },
         "modifier": {
           "$ref": "#/$defs/Modifier"
@@ -640,6 +668,10 @@
           "$ref": "#/$defs/int32",
           "description": "Gap between items in dp."
         },
+        "id": {
+          "type": "string",
+          "description": "Optional name of the node, unique per screen."
+        },
         "modifier": {
           "$ref": "#/$defs/Modifier"
         }
@@ -658,6 +690,10 @@
         "size": {
           "$ref": "#/$defs/int32",
           "description": "dp. Default 8. A string such as 'medium' is not accepted."
+        },
+        "id": {
+          "type": "string",
+          "description": "Optional name of the node, unique per screen."
         },
         "modifier": {
           "$ref": "#/$defs/Modifier"
@@ -680,6 +716,10 @@
         },
         "color": {
           "$ref": "#/$defs/Color"
+        },
+        "id": {
+          "type": "string",
+          "description": "Optional name of the node, unique per screen."
         },
         "modifier": {
           "$ref": "#/$defs/Modifier"
@@ -736,6 +776,10 @@
           "$ref": "#/$defs/Action",
           "description": "Fired when it is dismissed that way, not when a button closes it."
         },
+        "id": {
+          "type": "string",
+          "description": "Optional name of the node, unique per screen."
+        },
         "modifier": {
           "$ref": "#/$defs/Modifier",
           "description": "Accepted like on every component, but a dialog does not use it."
@@ -762,6 +806,10 @@
         },
         "tint": {
           "$ref": "#/$defs/Color"
+        },
+        "id": {
+          "type": "string",
+          "description": "Optional name of the node, unique per screen."
         },
         "modifier": {
           "$ref": "#/$defs/Modifier"
@@ -791,6 +839,10 @@
         "tint": {
           "$ref": "#/$defs/Color"
         },
+        "id": {
+          "type": "string",
+          "description": "Optional name of the node, unique per screen."
+        },
         "modifier": {
           "$ref": "#/$defs/Modifier"
         }
@@ -807,6 +859,10 @@
       "properties": {
         "type": {
           "type": "string"
+        },
+        "id": {
+          "type": "string",
+          "description": "Optional name of the node, unique per screen."
         },
         "modifier": {
           "$ref": "#/$defs/Modifier"
