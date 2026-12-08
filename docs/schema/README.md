@@ -39,6 +39,8 @@ see the header of `blueprint.d.ts`.
 | `image` | `url` |
 | `button` | `text` |
 | `dialog` | `primary` |
+| `icon` | `icon` |
+| `icon_button` | `icon`, `content_description` |
 | a dialog button | `label` |
 | `navigate` action | `destination` |
 | `open_url` action | `url` |
@@ -104,8 +106,8 @@ between your app and your backend. Blueprint does no networking, so it neither s
 
 - **`:core`**: the screen envelope (`screen_id`, `version`, `schema_version`, `body`), the `modifier` box
   model, and the model of the `navigate` action.
-- **`:defaults`**: the eleven stock components (`text`, `image`, `button`, `card`, `column`, `row`, `box`,
-  `list`, `spacer`, `divider`, `dialog`) and the registration of `navigate`.
+- **`:defaults`**: the thirteen stock components (`text`, `image`, `button`, `card`, `column`, `row`, `box`,
+  `list`, `spacer`, `divider`, `dialog`, `icon`, `icon_button`) and the registration of `navigate`.
 - **`:actions`**: the `open_url`, `submit` and `set_state` actions, registered with `sduiActions()`. An app
   without it treats them as unknown actions.
 - **Your app**: any other `type`. Register it with `component<T>("type") { … }` and add its interface to
@@ -130,7 +132,7 @@ Keys are `snake_case` in JSON and `camelCase` in Kotlin (`corner_radius` is `cor
 These tests compare the schema with the code, so changing a model without updating the schema fails the build.
 `SchemaDriftTest` (in `:core`) covers the screen, `modifier`, `padding`, `size` and `navigate` models, and
 that the `schema_version` limits equal `Blueprint.supportedSchemaVersions`.
-`DefaultsSchemaDriftTest` (in `:defaults`) covers the eleven stock components and the dialog button: their field names, which are
+`DefaultsSchemaDriftTest` (in `:defaults`) covers the thirteen stock components and the dialog button: their field names, which are
 required, each field's JSON type, that the registry and the schema list the same types, that `navigate`
 decodes to a real action, and the enum values of `text.style`, `text.align`, `image.scale`, `column` and `row`
 `arrangement` and `modifier.alignment` against what the token mappers recognise.
@@ -141,5 +143,10 @@ required, each field's JSON type, and that every action type in the schema decod
 component and action types as the code, and that `button.variant` and `list.orientation` have the same values
 in the code, the schema and the types.
 
-Not checked automatically: the fields inside `blueprint.d.ts`. When you add or change a field, update
-`blueprint.d.ts` by hand.
+Not checked automatically:
+
+- the fields inside `blueprint.d.ts`;
+- the colour definitions: nothing compares `Color`, `ColorRole` or `HexColor` in the schema, or
+  `BlueprintColor` and `BlueprintColorRole` in the types, with the roles the code resolves.
+
+When you change either, update the files by hand.
