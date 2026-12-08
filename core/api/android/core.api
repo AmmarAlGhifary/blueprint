@@ -289,15 +289,26 @@ public final class io/github/ammaralghifary/blueprint/model/UnknownComponent : i
 
 public final class io/github/ammaralghifary/blueprint/modifier/ColorsKt {
 	public static final fun toColorOrNull (Ljava/lang/String;)Landroidx/compose/ui/graphics/Color;
+	public static final fun toColorOrNull (Ljava/lang/String;Lio/github/ammaralghifary/blueprint/modifier/SduiColorResolver;)Landroidx/compose/ui/graphics/Color;
+}
+
+public abstract interface class io/github/ammaralghifary/blueprint/modifier/SduiColorResolver {
+	public abstract fun resolve-ijrfgN4 (Ljava/lang/String;)Landroidx/compose/ui/graphics/Color;
+}
+
+public final class io/github/ammaralghifary/blueprint/modifier/SduiColorResolverKt {
+	public static final fun getLocalSduiColorResolver ()Landroidx/compose/runtime/ProvidableCompositionLocal;
 }
 
 public final class io/github/ammaralghifary/blueprint/modifier/SduiModifierExtKt {
 	public static final fun toComposeModifier (Lio/github/ammaralghifary/blueprint/model/SduiModifier;Landroidx/compose/ui/Modifier;)Landroidx/compose/ui/Modifier;
+	public static final fun toComposeModifier (Lio/github/ammaralghifary/blueprint/model/SduiModifier;Landroidx/compose/ui/Modifier;Lio/github/ammaralghifary/blueprint/modifier/SduiColorResolver;)Landroidx/compose/ui/Modifier;
 	public static synthetic fun toComposeModifier$default (Lio/github/ammaralghifary/blueprint/model/SduiModifier;Landroidx/compose/ui/Modifier;ILjava/lang/Object;)Landroidx/compose/ui/Modifier;
 }
 
 public final class io/github/ammaralghifary/blueprint/modifier/SduiTextStyleKt {
 	public static final fun toTextStyle (Lio/github/ammaralghifary/blueprint/model/SduiModifier;Landroidx/compose/ui/text/TextStyle;)Landroidx/compose/ui/text/TextStyle;
+	public static final fun toTextStyle (Lio/github/ammaralghifary/blueprint/model/SduiModifier;Landroidx/compose/ui/text/TextStyle;Lio/github/ammaralghifary/blueprint/modifier/SduiColorResolver;)Landroidx/compose/ui/text/TextStyle;
 }
 
 public final class io/github/ammaralghifary/blueprint/registry/SduiRegistry {

@@ -11,7 +11,7 @@ import kotlinx.serialization.Serializable
  * here; layout components read them from the model.
  *
  * Sizes (`elevation`, `corner_radius`, `border_width`) are dp and colors are `#RGB`, `#RRGGBB` or
- * `#AARRGGBB`.
+ * `#AARRGGBB`, or a theme role written `@role` (see `SduiColorResolver`).
  *
  * [textColor], [fontSize] (sp) and [fontWeight] (100-900, clamped) are optional typography hints.
  * Like [weight] and [alignment], [toComposeModifier] does not apply them; text-bearing components

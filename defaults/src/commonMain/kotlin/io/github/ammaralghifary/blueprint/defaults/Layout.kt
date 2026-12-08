@@ -17,6 +17,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import io.github.ammaralghifary.blueprint.modifier.LocalSduiColorResolver
 import io.github.ammaralghifary.blueprint.model.SduiComponent
 import io.github.ammaralghifary.blueprint.model.SduiModifier
 import io.github.ammaralghifary.blueprint.modifier.toColorOrNull
@@ -86,7 +87,7 @@ public data class SduiSpacer(
 ) : SduiComponent
 
 /**
- * `divider`: a hairline; [thickness] in dp (default 1), [color] as hex.
+ * `divider`: a hairline; [thickness] in dp (default 1), [color] as hex or `@role`.
  *
  * @author Ammar Al Ghifary
  */
@@ -160,7 +161,7 @@ internal fun RenderSpacer(c: SduiSpacer, mod: Modifier) {
 
 @Composable
 internal fun RenderDivider(c: SduiDivider, mod: Modifier) {
-    val color = c.color.toColorOrNull()
+    val color = c.color.toColorOrNull(LocalSduiColorResolver.current)
     val t = (c.thickness ?: 1).coerceAtLeast(0).dp
     if (color != null) HorizontalDivider(mod, thickness = t, color = color)
     else HorizontalDivider(mod, thickness = t)

@@ -1,6 +1,7 @@
 package io.github.ammaralghifary.blueprint.modifier
 
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.isSpecified
 
 /**
  * Parses `#RGB`, `#RRGGBB` or `#AARRGGBB` into an ARGB int, or null when malformed.
@@ -22,3 +23,13 @@ internal fun parseColorArgb(hex: String?): Int? {
 
 /** Null-safe hex to [Color]; null for missing or malformed input. */
 public fun String?.toColorOrNull(): Color? = parseColorArgb(this)?.let { Color(it) }
+
+/**
+ * Like [toColorOrNull], and also reads a theme role written as `@role` through [resolver]. A role is
+ * null when there is no resolver, or the resolver does not know it.
+ */
+public fun String?.toColorOrNull(resolver: SduiColorResolver?): Color? {
+    val value = this?.trim() ?: return null
+    if (!value.startsWith("@")) return value.toColorOrNull()
+    return resolver?.resolve(value.substring(1))?.takeIf { it.isSpecified }
+}

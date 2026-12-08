@@ -10,10 +10,13 @@ import io.github.ammaralghifary.blueprint.model.SduiModifier
  * Unparsable colours and non-positive sizes are skipped; weight is clamped to 100..900.
  * Never throws.
  */
-public fun SduiModifier?.toTextStyle(base: TextStyle): TextStyle {
+public fun SduiModifier?.toTextStyle(base: TextStyle): TextStyle = toTextStyle(base, null)
+
+/** Like [toTextStyle], resolving an `@role` `text_color` through [colorResolver]. */
+public fun SduiModifier?.toTextStyle(base: TextStyle, colorResolver: SduiColorResolver?): TextStyle {
     if (this == null) return base
     var style = base
-    textColor.toColorOrNull()?.let { style = style.copy(color = it) }
+    textColor.toColorOrNull(colorResolver)?.let { style = style.copy(color = it) }
     fontSize?.takeIf { it > 0 }?.let { style = style.copy(fontSize = it.sp) }
     fontWeight?.let { style = style.copy(fontWeight = FontWeight(it.coerceIn(100, 900))) }
     return style

@@ -10,6 +10,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import io.github.ammaralghifary.blueprint.modifier.LocalSduiColorResolver
 import io.github.ammaralghifary.blueprint.model.SduiAction
 import io.github.ammaralghifary.blueprint.model.SduiComponent
 import io.github.ammaralghifary.blueprint.model.SduiModifier
@@ -53,7 +54,7 @@ internal fun RenderButton(c: SduiButton, mod: Modifier, scope: SduiScope) {
     val showProgress = showsProgress(c.action, running)
     val label: @Composable () -> Unit = {
         if (showProgress) ButtonProgress()
-        Text(c.text, style = c.modifier.toTextStyle(MaterialTheme.typography.labelLarge))
+        Text(c.text, style = c.modifier.toTextStyle(MaterialTheme.typography.labelLarge, LocalSduiColorResolver.current))
     }
     when (c.variant) {
         "outlined" -> OutlinedButton(onClick, mod, enabled = enabled) { label() }
