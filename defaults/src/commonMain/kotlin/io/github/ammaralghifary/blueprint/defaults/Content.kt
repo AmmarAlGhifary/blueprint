@@ -6,6 +6,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import coil3.compose.AsyncImage
+import io.github.ammaralghifary.blueprint.modifier.LocalSduiColorResolver
 import io.github.ammaralghifary.blueprint.model.SduiComponent
 import io.github.ammaralghifary.blueprint.model.SduiModifier
 import io.github.ammaralghifary.blueprint.modifier.toTextStyle
@@ -47,7 +48,7 @@ internal fun RenderText(c: SduiText, mod: Modifier) {
     Text(
         text = c.text,
         modifier = mod,
-        style = c.modifier.toTextStyle(MaterialTheme.typography.forRole(c.style)),
+        style = c.modifier.toTextStyle(MaterialTheme.typography.forRole(c.style), LocalSduiColorResolver.current),
         textAlign = textAlignOf(c.align),
         maxLines = lines ?: Int.MAX_VALUE,
         overflow = if (lines != null) TextOverflow.Ellipsis else TextOverflow.Clip,

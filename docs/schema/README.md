@@ -39,6 +39,8 @@ see the header of `blueprint.d.ts`.
 | `image` | `url` |
 | `button` | `text` |
 | `dialog` | `primary` |
+| `icon` | `icon` |
+| `icon_button` | `icon`, `content_description` |
 | a dialog button | `label` |
 | `navigate` action | `destination` |
 | `open_url` action | `url` |
@@ -91,15 +93,21 @@ currently `1..1`.
 - **Unreadable** (such as `"two"`, `1.5` or an object) is treated like any bad envelope field: reported as
   `InvalidPayload`, `schemaVersion` is null, and the rest of the screen is kept.
 
-`version` is a different field and belongs to your server, for example a content revision. Blueprint keeps it
-as sent and does not act on it.
+`version` is a different field and belongs to your server: a free payload version, for example a content
+revision. Blueprint keeps it as sent and does not act on it.
+
+**Never put your app's own format version into `schema_version`.** That number is Blueprint's, and it stays 1
+until Blueprint itself makes a breaking schema change. Use `version` for yours.
+
+Choosing which payload to send to which app, for example with a request header such as `X-SDUI-Schema`, is
+between your app and your backend. Blueprint does no networking, so it neither sends nor reads headers.
 
 ## Where each part lives
 
 - **`:core`**: the screen envelope (`screen_id`, `version`, `schema_version`, `body`), the `modifier` box
   model, and the model of the `navigate` action.
-- **`:defaults`**: the eleven stock components (`text`, `image`, `button`, `card`, `column`, `row`, `box`,
-  `list`, `spacer`, `divider`, `dialog`) and the registration of `navigate`.
+- **`:defaults`**: the thirteen stock components (`text`, `image`, `button`, `card`, `column`, `row`, `box`,
+  `list`, `spacer`, `divider`, `dialog`, `icon`, `icon_button`) and the registration of `navigate`.
 - **`:actions`**: the `open_url`, `submit` and `set_state` actions, registered with `sduiActions()`. An app
   without it treats them as unknown actions.
 - **Your app**: any other `type`. Register it with `component<T>("type") { … }` and add its interface to
@@ -121,16 +129,24 @@ Keys are `snake_case` in JSON and `camelCase` in Kotlin (`corner_radius` is `cor
 
 ## Keeping them in step
 
-Three tests compare the schema with the code, so changing a model without updating the schema fails the build.
+These tests compare the schema with the code, so changing a model without updating the schema fails the build.
 `SchemaDriftTest` (in `:core`) covers the screen, `modifier`, `padding`, `size` and `navigate` models, and
 that the `schema_version` limits equal `Blueprint.supportedSchemaVersions`.
-`DefaultsSchemaDriftTest` (in `:defaults`) covers the eleven stock components and the dialog button: their field names, which are
+`DefaultsSchemaDriftTest` (in `:defaults`) covers the thirteen stock components and the dialog button: their field names, which are
 required, each field's JSON type, that the registry and the schema list the same types, that `navigate`
 decodes to a real action, and the enum values of `text.style`, `text.align`, `image.scale`, `column` and `row`
 `arrangement` and `modifier.alignment` against what the token mappers recognise.
 `ActionsSchemaDriftTest` (in `:actions`) covers the three actions it registers: their field names, which are
 required, each field's JSON type, and that every action type in the schema decodes to a real action.
 
-Not checked automatically: the values of `button.variant` and `list.orientation` (their branching is inline
-in the renderers), and `blueprint.d.ts`. When you change either, or add a stock component, update
-`blueprint.schema.json` and `blueprint.d.ts` by hand.
+`DefaultsTypeScriptDriftTest` and `ActionsTypeScriptDriftTest` check that `blueprint.d.ts` lists the same
+component and action types as the code, and that `button.variant` and `list.orientation` have the same values
+in the code, the schema and the types.
+
+Not checked automatically:
+
+- the fields inside `blueprint.d.ts`;
+- the colour definitions: nothing compares `Color`, `ColorRole` or `HexColor` in the schema, or
+  `BlueprintColor` and `BlueprintColorRole` in the types, with the roles the code resolves.
+
+When you change either, update the files by hand.

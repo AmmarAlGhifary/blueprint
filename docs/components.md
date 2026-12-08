@@ -27,11 +27,35 @@ val blueprint = Blueprint(sduiRegistry {
   row `top|center|bottom`, box `top_start|top_center|top_end|center_start|center|center_end|bottom_start|bottom_center|bottom_end`.
   `weight` is honoured by `row` and `column`.
 
+## Colours
+
+`background_color`, `border_color`, `text_color` and the divider's `color` take `#RGB`, `#RRGGBB`,
+`#AARRGGBB`, or a theme role written `"@role"`. A role is resolved when drawn, so it follows light and dark.
+An unknown role is ignored, like a malformed hex, and the field's default applies.
+
+> **Warning:** roles need a resolver. Without one, every `"@role"` colour is silently ignored.
+
+```kotlin
+MaterialTheme(colorScheme) {
+    ProvideMaterialColorRoles { // blueprint-defaults
+        BlueprintRenderer(screen, blueprint, onAction = ::handle)
+    }
+}
+```
+
+Without `blueprint-defaults`, provide your own `SduiColorResolver` through `LocalSduiColorResolver`. Host
+components that draw server colours themselves pass `LocalSduiColorResolver.current` to `toColorOrNull`,
+`toComposeModifier` or `toTextStyle`.
+
+The roles are the Material 3 `ColorScheme` roles (the `*_fixed` ones are not included):
+
+`primary`, `on_primary`, `primary_container`, `on_primary_container`, `inverse_primary`, `secondary`, `on_secondary`, `secondary_container`, `on_secondary_container`, `tertiary`, `on_tertiary`, `tertiary_container`, `on_tertiary_container`, `background`, `on_background`, `surface`, `on_surface`, `surface_variant`, `on_surface_variant`, `surface_tint`, `inverse_surface`, `inverse_on_surface`, `error`, `on_error`, `error_container`, `on_error_container`, `outline`, `outline_variant`, `scrim`, `surface_bright`, `surface_dim`, `surface_container`, `surface_container_high`, `surface_container_highest`, `surface_container_low`, `surface_container_lowest`.
+
 ## Typography on `modifier` (all optional)
 
 | Key | Meaning |
 |---|---|
-| `text_color` | `#RGB`, `#RRGGBB` or `#AARRGGBB` |
+| `text_color` | a [colour](#colours) |
 | `font_size` | sp |
 | `font_weight` | 100–900 (clamped) |
 
@@ -50,10 +74,34 @@ Read by `text` and `button`. Host components can reuse them with `modifier.toTex
 | `box` | `children` | |
 | `list` | `children`, `orientation` `vertical\|horizontal`, `spacing` (dp) | lazy |
 | `spacer` | `size` (dp, default 8) | |
-| `divider` | `thickness` (dp, default 1), `color` (hex) | |
+| `divider` | `thickness` (dp, default 1), `color` ([colour](#colours)) | |
 | `dialog` | **`primary`**, `secondary`, `title`, `message`, `dismissible` (default true), `on_dismiss` | a modal [dialog](#dialogs); `modifier` is not used |
+| `icon` | **`icon`**, `content_description`, `tint` (hex or a theme role such as `@primary`) | 24dp unless `modifier` sizes it; see [icons](#icons) |
+| `icon_button` | **`icon`**, **`content_description`**, `action`, `tint` (hex or a theme role such as `@primary`) | disabled when `action` is absent or [running](#actions); see [icons](#icons) |
 
 Action: `{"type": "navigate", "destination": "…", "params": {"k": "v"}}` → `NavigateAction`.
+
+## Icons
+
+`icon` and `icon_button` take a name from this set (filled Material Icons):
+
+`search`, `arrow_back`, `close`, `menu`, `more_vert`, `favorite`, `favorite_border`, `share`, `star`, `star_border`, `star_half`, `person`, `home`, `settings`, `play_arrow`, `info`, `check`, `add`, `delete`, `edit`, `bookmark`, `bookmark_border`, `chevron_right`, `expand_more`, `refresh`, `error`, `image`, `movie`.
+
+`back` is an alias of `arrow_back`. `arrow_back`, `chevron_right` and `star_half` are mirrored in
+right-to-left layouts. An unknown name draws nothing, and an `icon_button` with one is left out entirely.
+
+```json
+{"type": "icon_button", "icon": "share", "content_description": "Share",
+ "action": {"type": "navigate", "destination": "share"}}
+```
+
+An app adds its own names, or replaces stock ones, with `LocalSduiIcons`:
+
+```kotlin
+CompositionLocalProvider(LocalSduiIcons provides mapOf("logo" to Logo)) {
+    BlueprintRenderer(screen, blueprint)
+}
+```
 
 ## Dialogs
 

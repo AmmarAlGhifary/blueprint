@@ -12,6 +12,7 @@ import io.github.ammaralghifary.blueprint.model.SduiAction
 import io.github.ammaralghifary.blueprint.model.SduiComponent
 import io.github.ammaralghifary.blueprint.model.SduiScreen
 import io.github.ammaralghifary.blueprint.model.UnknownComponent
+import io.github.ammaralghifary.blueprint.modifier.LocalSduiColorResolver
 import io.github.ammaralghifary.blueprint.modifier.toComposeModifier
 import io.github.ammaralghifary.blueprint.registry.SduiRegistry
 import kotlinx.serialization.json.JsonObject
@@ -69,7 +70,7 @@ private class RegistryScope(
 
     @Composable
     fun renderNode(component: SduiComponent, modifier: Modifier) {
-        val mod = component.modifier?.toComposeModifier(modifier) ?: modifier
+        val mod = component.modifier?.toComposeModifier(modifier, LocalSduiColorResolver.current) ?: modifier
         val registration = registry.registrationFor(component)
         if (registration != null) {
             // One scope per node position, so dispatch knows which component fired. The source is

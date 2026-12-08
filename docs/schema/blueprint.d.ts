@@ -15,8 +15,47 @@
  *     };
  */
 
-/** `#RGB`, `#RRGGBB` or `#AARRGGBB`. Anything else is skipped when drawing. */
-export type BlueprintColor = string;
+/** A Material 3 colour role. Needs a resolver in the app; without one it is skipped. */
+export type BlueprintColorRole =
+  | "@primary"
+  | "@on_primary"
+  | "@primary_container"
+  | "@on_primary_container"
+  | "@inverse_primary"
+  | "@secondary"
+  | "@on_secondary"
+  | "@secondary_container"
+  | "@on_secondary_container"
+  | "@tertiary"
+  | "@on_tertiary"
+  | "@tertiary_container"
+  | "@on_tertiary_container"
+  | "@background"
+  | "@on_background"
+  | "@surface"
+  | "@on_surface"
+  | "@surface_variant"
+  | "@on_surface_variant"
+  | "@surface_tint"
+  | "@inverse_surface"
+  | "@inverse_on_surface"
+  | "@error"
+  | "@on_error"
+  | "@error_container"
+  | "@on_error_container"
+  | "@outline"
+  | "@outline_variant"
+  | "@scrim"
+  | "@surface_bright"
+  | "@surface_dim"
+  | "@surface_container"
+  | "@surface_container_high"
+  | "@surface_container_highest"
+  | "@surface_container_low"
+  | "@surface_container_lowest";
+
+/** `#RGB`, `#RRGGBB`, `#AARRGGBB` or a theme role. Anything else is skipped when drawing. */
+export type BlueprintColor = BlueprintColorRole | (string & {});
 
 /** Spacing in dp. A specific side wins over `horizontal`/`vertical`, which win over `all`. */
 export interface BlueprintPadding {
@@ -216,6 +255,24 @@ export interface DividerComponent extends ComponentBase {
   color?: BlueprintColor;
 }
 
+/** An icon by name; the names are listed in docs/components.md. An unknown one draws nothing. */
+export interface IconComponent extends ComponentBase {
+  type: "icon";
+  icon: string;
+  /** Omit for a decorative icon. */
+  content_description?: string;
+  tint?: BlueprintColor;
+}
+
+/** A button showing an icon. Disabled when `action` is absent. */
+export interface IconButtonComponent<A extends { type: string } = never> extends ComponentBase {
+  type: "icon_button";
+  icon: string;
+  content_description: string;
+  action?: BlueprintAction<A>;
+  tint?: BlueprintColor;
+}
+
 /** A button of a dialog. Without an `action` it only closes the dialog. */
 export interface DialogButton<A extends { type: string } = never> {
   label: string;
@@ -262,6 +319,8 @@ export type BlueprintComponent<C extends CustomComponent = never, A extends { ty
   | SpacerComponent
   | DividerComponent
   | DialogComponent<A>
+  | IconComponent
+  | IconButtonComponent<A>
   | C;
 
 /**
