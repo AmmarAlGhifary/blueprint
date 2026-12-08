@@ -2,7 +2,9 @@ package io.github.ammaralghifary.blueprint.model
 
 import io.github.ammaralghifary.blueprint.Blueprint
 import io.github.ammaralghifary.blueprint.registry.SduiRegistry
+import kotlin.concurrent.Volatile
 import kotlinx.serialization.ExperimentalSerializationApi
+import kotlinx.serialization.KSerializer
 import kotlinx.serialization.MissingFieldException
 import kotlinx.serialization.descriptors.PolymorphicKind
 import kotlinx.serialization.descriptors.SerialDescriptor
@@ -150,6 +152,17 @@ internal class DecodeErrorSink(registry: SduiRegistry) {
 
     /** Field names a path may show; computed on the first failure, since most payloads have none. */
     val fieldNames: Set<String> by lazy { schemaFieldNames(registry) }
+
+    // Copy-on-write: decoding may run on several threads, and a lost entry only costs a second decode.
+    @Volatile
+    private var ownId: Set<KSerializer<*>> = emptySet()
+
+    /** Whether [serializer] was seen to build a model that is not [SduiIdentifiable]. */
+    fun ownsId(serializer: KSerializer<*>): Boolean = serializer in ownId
+
+    fun markOwnsId(serializer: KSerializer<*>) {
+        ownId = ownId + serializer
+    }
 
     /** Reports into the active call; outside [collect] (direct `json` use) it is a no-op. */
     fun report(error: DecodeError) {

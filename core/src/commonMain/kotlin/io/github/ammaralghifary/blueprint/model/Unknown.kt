@@ -121,29 +121,37 @@ internal class LenientComponentSerializer(
     override fun deserialize(decoder: Decoder): SduiComponent {
         val input = decoder.asJsonDecoder()
         val raw = input.decodeJsonObject()
-        // Only the decoder's input is stripped: raw stays what the server sent.
-        val usable = raw.withoutUnreadableId(delegate.descriptor)
+        // Only the decoder's input is changed: raw stays what the server sent.
+        val usable = if (sink?.ownsId(delegate) == true) raw else raw.withUnreadableIdNulled(delegate.descriptor)
+        val mark = sink?.mark() ?: 0
+        val component = decode(input.json, raw, usable)
+        if (usable === raw || component is UnknownComponent) return component
+        if (component !is SduiIdentifiable) {
+            // The `id` is the host model's own business, so it gets the payload as sent.
+            sink?.markOwnsId(delegate)
+            sink?.rollback(mark)
+            return decode(input.json, raw, raw)
+        }
+        val message = "Ignored 'id': expected a non-blank string"
+        sink?.report(DecodeError(DecodeErrorKind.FieldIgnored, raw.typeName(), message, raw))
+        return component
+    }
+
+    private fun decode(json: Json, raw: JsonObject, usable: JsonObject): SduiComponent {
         val mark = sink?.mark() ?: 0
         return try {
-            input.json.decodeFromJsonElement(delegate, usable).also { reportDroppedId(raw, usable) }
+            json.decodeFromJsonElement(delegate, usable)
         } catch (e: IllegalArgumentException) { // SerializationException extends it
             sink?.rollback(mark)
             val message = describeFailure(e, sink?.fieldNames.orEmpty())
-            withoutModifier(input.json, usable)?.also {
+            withoutModifier(json, usable)?.also {
                 sink?.report(DecodeError(DecodeErrorKind.ModifierIgnored, raw.typeName(), message, raw))
-                reportDroppedId(raw, usable)
             } ?: run {
                 sink?.rollback(mark)
                 sink?.report(DecodeError(DecodeErrorKind.InvalidComponent, raw.typeName(), message, raw))
-                unknownComponent(input.json, raw, message)
+                unknownComponent(json, raw, message)
             }
         }
-    }
-
-    private fun reportDroppedId(raw: JsonObject, usable: JsonObject) {
-        if (usable === raw) return
-        val message = "Ignored 'id': expected a non-blank string"
-        sink?.report(DecodeError(DecodeErrorKind.FieldIgnored, raw.typeName(), message, raw))
     }
 
     /** Retries without `modifier`; null when that is not the problem (or the model requires one). */
@@ -195,15 +203,15 @@ private fun JsonDecoder.decodeJsonObject(): JsonObject {
     return element as? JsonObject ?: throw SerializationException("Expected a JSON object but got $element")
 }
 
-/** An `id` that is not a non-blank string costs only the id. Models that declare `id` as anything else are left alone. */
-private fun JsonObject.withoutUnreadableId(model: SerialDescriptor): JsonObject {
+/** Nulled rather than removed, so a model that requires a nullable `id` still decodes. */
+private fun JsonObject.withUnreadableIdNulled(model: SerialDescriptor): JsonObject {
     val sent = this["id"] ?: return this
     if (sent === JsonNull) return this
     if (sent is JsonPrimitive && sent.isString && sent.content.isNotBlank()) return this
     val index = model.getElementIndex("id")
     if (index < 0) return this
     val declared = model.getElementDescriptor(index)
-    return if (declared.kind == PrimitiveKind.STRING && declared.isNullable) JsonObject(this - "id") else this
+    return if (declared.kind == PrimitiveKind.STRING && declared.isNullable) JsonObject(this + ("id" to JsonNull)) else this
 }
 
 private fun JsonObject.typeName(): String? = (this["type"] as? JsonPrimitive)?.contentOrNull
