@@ -5,6 +5,25 @@ All notable changes to Blueprint are recorded here. The format follows
 [Semantic Versioning](https://semver.org/) once 0.1.0 is published. The version number lives in
 `gradle.properties` (`VERSION_NAME`).
 
+## [0.6.0] - 2026-12-08
+
+The public API changes are additive only; there are no breaking changes.
+
+### Added
+
+- Colour fields accept Material 3 theme roles such as `"@on_surface"`, which follow light and dark
+  (`blueprint-core`, `blueprint-defaults`). Wrap your content in `ProvideMaterialColorRoles { }`, or the
+  roles are ignored.
+- `blueprint-defaults` has stock `icon` and `icon_button` components with 28 built-in icons, a `tint`
+  that takes hex or theme roles, and `LocalSduiIcons` for your own. An `icon_button` is disabled while its
+  action is running.
+
+### Documentation and tooling
+
+- `docs/schema/blueprint.d.ts` is checked against the registered component types.
+- The difference between a payload's `version` and `schema_version` is documented.
+- `blueprint.d.ts` and `blueprint.schema.json` are attached to each GitHub Release from 0.6.0.
+
 ## [0.5.0] - 2026-11-28
 
 ### Added

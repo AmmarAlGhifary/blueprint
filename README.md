@@ -4,7 +4,7 @@ Blueprint is a Kotlin Multiplatform library for **server-driven UI** on Android,
 backend sends a JSON description of a screen, and Blueprint turns it into Compose UI. It does not fetch
 screens. You fetch the JSON, call `Blueprint.decodeScreen`, and render the result.
 
-> **Status: 0.5.0, on Maven Central.** The API may still change before 1.0.
+> **Status: 0.6.0, on Maven Central.** The API may still change before 1.0.
 > See [CHANGELOG.md](CHANGELOG.md).
 
 ## Install
@@ -22,11 +22,11 @@ dependencyResolutionManagement {
 
 // app/build.gradle.kts
 dependencies {
-    implementation("io.github.ammaralghifary:blueprint-core:0.5.0")
-    // Optional: ready-made text, image, button, card, row, column, dialog, ... (Material 3 and Coil)
-    implementation("io.github.ammaralghifary:blueprint-defaults:0.5.0")
+    implementation("io.github.ammaralghifary:blueprint-core:0.6.0")
+    // Optional: ready-made text, image, button, card, row, column, dialog, icon, ... (Material 3 and Coil)
+    implementation("io.github.ammaralghifary:blueprint-defaults:0.6.0")
     // Optional: open_url, submit and set_state actions
-    implementation("io.github.ammaralghifary:blueprint-actions:0.5.0")
+    implementation("io.github.ammaralghifary:blueprint-actions:0.6.0")
 }
 ```
 
@@ -100,9 +100,15 @@ A payload for the registry above:
 }
 ```
 
-The stock components (`text`, `image`, `button`, `card`, `column`, `row`, `box`, `list`, `spacer`, `divider`
-and, from 0.5.0, `dialog`) and their JSON are documented in [docs/components.md](docs/components.md). `:app` in
-this repository is a small sample that uses all of the above.
+The stock components (`text`, `image`, `button`, `card`, `column`, `row`, `box`, `list`, `spacer`, `divider`,
+from 0.5.0 `dialog` and, from 0.6.0, `icon` and `icon_button`) and their JSON are documented in
+[docs/components.md](docs/components.md). `:app` in this repository is a small sample app.
+
+### Theme colours
+
+From 0.6.0 a colour field takes hex or a Material 3 role such as `"@on_surface"`, which follows light and
+dark. Wrap your content in `ProvideMaterialColorRoles { }` (`blueprint-defaults`), or the roles are ignored.
+The roles are listed in [docs/components.md](docs/components.md#colours).
 
 ## Actions
 
