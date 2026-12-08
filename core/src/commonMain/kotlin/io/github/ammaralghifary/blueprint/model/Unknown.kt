@@ -33,7 +33,8 @@ public class UnknownComponent(
     /** Why this node degraded (never contains payload values), or null when its type is simply unregistered. */
     public val error: String? = null,
 ) : SduiComponent, SduiIdentifiable {
-    override val id: String? get() = (raw["id"] as? JsonPrimitive)?.takeIf { it.isString }?.content
+    override val id: String?
+        get() = (raw["id"] as? JsonPrimitive)?.takeIf { it.isString && it.content.isNotBlank() }?.content
 }
 
 private const val JSON_ONLY_MESSAGE = "Blueprint only supports JSON"
@@ -119,21 +120,30 @@ internal class LenientComponentSerializer(
 
     override fun deserialize(decoder: Decoder): SduiComponent {
         val input = decoder.asJsonDecoder()
-        val raw = input.decodeJsonObject().withoutUnreadableId(delegate.descriptor)
+        val raw = input.decodeJsonObject()
+        // Only the decoder's input is stripped: raw stays what the server sent.
+        val usable = raw.withoutUnreadableId(delegate.descriptor)
         val mark = sink?.mark() ?: 0
         return try {
-            input.json.decodeFromJsonElement(delegate, raw)
+            input.json.decodeFromJsonElement(delegate, usable).also { reportDroppedId(raw, usable) }
         } catch (e: IllegalArgumentException) { // SerializationException extends it
             sink?.rollback(mark)
             val message = describeFailure(e, sink?.fieldNames.orEmpty())
-            withoutModifier(input.json, raw)?.also {
+            withoutModifier(input.json, usable)?.also {
                 sink?.report(DecodeError(DecodeErrorKind.ModifierIgnored, raw.typeName(), message, raw))
+                reportDroppedId(raw, usable)
             } ?: run {
                 sink?.rollback(mark)
                 sink?.report(DecodeError(DecodeErrorKind.InvalidComponent, raw.typeName(), message, raw))
                 unknownComponent(input.json, raw, message)
             }
         }
+    }
+
+    private fun reportDroppedId(raw: JsonObject, usable: JsonObject) {
+        if (usable === raw) return
+        val message = "Ignored 'id': expected a non-blank string"
+        sink?.report(DecodeError(DecodeErrorKind.FieldIgnored, raw.typeName(), message, raw))
     }
 
     /** Retries without `modifier`; null when that is not the problem (or the model requires one). */
@@ -185,10 +195,11 @@ private fun JsonDecoder.decodeJsonObject(): JsonObject {
     return element as? JsonObject ?: throw SerializationException("Expected a JSON object but got $element")
 }
 
-/** An `id` that is not a string costs only the id. Models that declare `id` as anything else are left alone. */
+/** An `id` that is not a non-blank string costs only the id. Models that declare `id` as anything else are left alone. */
 private fun JsonObject.withoutUnreadableId(model: SerialDescriptor): JsonObject {
     val sent = this["id"] ?: return this
-    if (sent === JsonNull || (sent as? JsonPrimitive)?.isString == true) return this
+    if (sent === JsonNull) return this
+    if (sent is JsonPrimitive && sent.isString && sent.content.isNotBlank()) return this
     val index = model.getElementIndex("id")
     if (index < 0) return this
     val declared = model.getElementDescriptor(index)

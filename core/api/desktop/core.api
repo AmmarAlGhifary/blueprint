@@ -46,6 +46,7 @@ public final class io/github/ammaralghifary/blueprint/model/DecodeError {
 }
 
 public final class io/github/ammaralghifary/blueprint/model/DecodeErrorKind : java/lang/Enum {
+	public static final field FieldIgnored Lio/github/ammaralghifary/blueprint/model/DecodeErrorKind;
 	public static final field InvalidAction Lio/github/ammaralghifary/blueprint/model/DecodeErrorKind;
 	public static final field InvalidComponent Lio/github/ammaralghifary/blueprint/model/DecodeErrorKind;
 	public static final field InvalidPayload Lio/github/ammaralghifary/blueprint/model/DecodeErrorKind;

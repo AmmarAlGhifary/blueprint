@@ -20,6 +20,7 @@ final enum class io.github.ammaralghifary.blueprint.model/ActionStatus : kotlin/
 }
 
 final enum class io.github.ammaralghifary.blueprint.model/DecodeErrorKind : kotlin/Enum<io.github.ammaralghifary.blueprint.model/DecodeErrorKind> { // io.github.ammaralghifary.blueprint.model/DecodeErrorKind|null[0]
+    enum entry FieldIgnored // io.github.ammaralghifary.blueprint.model/DecodeErrorKind.FieldIgnored|null[0]
     enum entry InvalidAction // io.github.ammaralghifary.blueprint.model/DecodeErrorKind.InvalidAction|null[0]
     enum entry InvalidComponent // io.github.ammaralghifary.blueprint.model/DecodeErrorKind.InvalidComponent|null[0]
     enum entry InvalidPayload // io.github.ammaralghifary.blueprint.model/DecodeErrorKind.InvalidPayload|null[0]

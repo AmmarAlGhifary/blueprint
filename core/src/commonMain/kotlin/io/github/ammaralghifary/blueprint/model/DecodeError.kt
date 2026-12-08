@@ -35,6 +35,9 @@ public enum class DecodeErrorKind {
      * still decoded; parts of it may be missing or read differently than the server meant.
      */
     UnsupportedVersion,
+
+    /** A component kept, but one of its malformed optional fields was dropped. */
+    FieldIgnored,
 }
 
 /**
