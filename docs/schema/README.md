@@ -121,7 +121,7 @@ Keys are `snake_case` in JSON and `camelCase` in Kotlin (`corner_radius` is `cor
 
 ## Keeping them in step
 
-Three tests compare the schema with the code, so changing a model without updating the schema fails the build.
+These tests compare the schema with the code, so changing a model without updating the schema fails the build.
 `SchemaDriftTest` (in `:core`) covers the screen, `modifier`, `padding`, `size` and `navigate` models, and
 that the `schema_version` limits equal `Blueprint.supportedSchemaVersions`.
 `DefaultsSchemaDriftTest` (in `:defaults`) covers the eleven stock components and the dialog button: their field names, which are
@@ -131,6 +131,9 @@ decodes to a real action, and the enum values of `text.style`, `text.align`, `im
 `ActionsSchemaDriftTest` (in `:actions`) covers the three actions it registers: their field names, which are
 required, each field's JSON type, and that every action type in the schema decodes to a real action.
 
-Not checked automatically: the values of `button.variant` and `list.orientation` (their branching is inline
-in the renderers), and `blueprint.d.ts`. When you change either, or add a stock component, update
-`blueprint.schema.json` and `blueprint.d.ts` by hand.
+`DefaultsTypeScriptDriftTest` and `ActionsTypeScriptDriftTest` check that `blueprint.d.ts` lists the same
+component and action types as the code, and that `button.variant` and `list.orientation` have the same values
+in the code, the schema and the types.
+
+Not checked automatically: the fields inside `blueprint.d.ts`. When you add or change a field, update
+`blueprint.d.ts` by hand.
