@@ -16,6 +16,7 @@ All notable changes to Blueprint are recorded here. The format follows
 - `api_call` action (`blueprint-actions`): the app performs the request through `SduiApiExecutor`, and a
   `patch` in the answer replaces nodes by `id` without reloading. `blueprint-core` has `SduiPatchSource`,
   `Blueprint.decodeNode` and `Blueprint.parseJson`.
+- The renderer draws at most 100 nodes deep. This also applies to screens built in code.
 
 ### Changed
 

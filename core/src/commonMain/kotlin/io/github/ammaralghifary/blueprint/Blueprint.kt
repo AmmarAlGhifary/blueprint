@@ -39,7 +39,8 @@ import kotlinx.serialization.modules.polymorphic
  *
  * Tolerating is silent in release builds, so [onDecodeError] is how you find out: it is called once
  * per tolerated problem, after [decodeScreen] has finished, on the calling thread. Log it, count it,
- * send it to your crash reporter. It is not called for decoding done directly through [json].
+ * send it to your crash reporter. It is not called for decoding done directly through [json]. One report
+ * comes from the renderer instead, at render time: a node left out because it is nested too deep.
  *
  * [onDecoded] is the per-call summary: once per [decodeScreen], after the errors above were delivered,
  * it receives the screen and every error of that call (an empty list for a clean payload). Use it to
@@ -131,6 +132,7 @@ public class Blueprint(
         }
     }
 
+    /** Called by the renderer at render time, on its thread, not as part of a decode call. */
     internal fun reportTooDeep() {
         val message = "A node was not rendered: nested deeper than $MAX_DEPTH nodes"
         deliver(listOf(DecodeError(DecodeErrorKind.InvalidPayload, null, message, null)))
