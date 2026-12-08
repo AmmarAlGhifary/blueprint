@@ -216,6 +216,24 @@ export interface DividerComponent extends ComponentBase {
   color?: BlueprintColor;
 }
 
+/** An icon by name; the names are listed in docs/components.md. An unknown one draws nothing. */
+export interface IconComponent extends ComponentBase {
+  type: "icon";
+  icon: string;
+  /** Omit for a decorative icon. */
+  content_description?: string;
+  tint?: BlueprintColor;
+}
+
+/** A button showing an icon. Disabled when `action` is absent. */
+export interface IconButtonComponent<A extends { type: string } = never> extends ComponentBase {
+  type: "icon_button";
+  icon: string;
+  content_description: string;
+  action?: BlueprintAction<A>;
+  tint?: BlueprintColor;
+}
+
 /** A button of a dialog. Without an `action` it only closes the dialog. */
 export interface DialogButton<A extends { type: string } = never> {
   label: string;
@@ -262,6 +280,8 @@ export type BlueprintComponent<C extends CustomComponent = never, A extends { ty
   | SpacerComponent
   | DividerComponent
   | DialogComponent<A>
+  | IconComponent
+  | IconButtonComponent<A>
   | C;
 
 /**
