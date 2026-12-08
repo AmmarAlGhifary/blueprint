@@ -19,6 +19,7 @@ import androidx.compose.ui.unit.dp
 import io.github.ammaralghifary.blueprint.model.SduiAction
 import io.github.ammaralghifary.blueprint.model.SduiComponent
 import io.github.ammaralghifary.blueprint.model.SduiModifier
+import io.github.ammaralghifary.blueprint.modifier.LocalSduiColorResolver
 import io.github.ammaralghifary.blueprint.modifier.toColorOrNull
 import io.github.ammaralghifary.blueprint.render.SduiScope
 import kotlinx.serialization.SerialName
@@ -36,8 +37,8 @@ public val LocalSduiIcons: ProvidableCompositionLocal<Map<String, ImageVector>> 
     staticCompositionLocalOf { emptyMap() }
 
 /**
- * `icon`: the icon called [icon], 24dp unless [modifier] sizes it, in [tint] (hex) or the surrounding
- * content colour. An unknown name draws nothing; a null [contentDescription] marks it decorative.
+ * `icon`: the icon called [icon], 24dp unless [modifier] sizes it, in [tint] (hex or a theme role
+ * such as `"@primary"`) or the surrounding content colour. An unknown name draws nothing; a null [contentDescription] marks it decorative.
  *
  * @author Ammar Al Ghifary
  */
@@ -67,7 +68,7 @@ public data class SduiIconButton(
 @Composable
 internal fun RenderIcon(c: SduiIcon, mod: Modifier) {
     val vector = iconNamed(c.icon) ?: return
-    Icon(vector, c.contentDescription, mod, tint = c.tint.toColorOrNull() ?: LocalContentColor.current)
+    Icon(vector, c.contentDescription, mod, tint = c.tint.toColorOrNull(LocalSduiColorResolver.current) ?: LocalContentColor.current)
 }
 
 @Composable
@@ -84,7 +85,7 @@ internal fun RenderIconButton(c: SduiIconButton, mod: Modifier, scope: SduiScope
                 strokeWidth = 2.dp,
             )
         } else {
-            val tint = if (enabled) c.tint.toColorOrNull() else null
+            val tint = if (enabled) c.tint.toColorOrNull(LocalSduiColorResolver.current) else null
             Icon(vector, c.contentDescription, tint = tint ?: LocalContentColor.current)
         }
     }

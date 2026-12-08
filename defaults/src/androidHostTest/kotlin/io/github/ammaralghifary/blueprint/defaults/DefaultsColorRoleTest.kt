@@ -8,7 +8,12 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.vector.addPathNodes
+import androidx.compose.ui.unit.dp
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
@@ -46,13 +51,15 @@ class DefaultsColorRoleTest {
     private var scheme by mutableStateOf(light)
     private lateinit var view: View
 
-    private fun show(json: String, provide: Boolean = true) {
+    private fun show(json: String, provide: Boolean = true, icons: Map<String, ImageVector> = emptyMap()) {
         val screen = blueprint.decodeScreen(json)
         compose.setContent {
             view = LocalView.current
             MaterialTheme(scheme) {
                 val content = @androidx.compose.runtime.Composable {
-                    Box(Modifier.testTag("root")) { BlueprintRenderer(screen, blueprint) }
+                    Box(Modifier.testTag("root")) {
+                        CompositionLocalProvider(LocalSduiIcons provides icons) { BlueprintRenderer(screen, blueprint) }
+                    }
                 }
                 if (provide) ProvideMaterialColorRoles(content) else content()
             }
@@ -111,6 +118,51 @@ class DefaultsColorRoleTest {
         scheme = dark
         compose.waitForIdle()
         assertEquals(Color.Green, centerPixel())
+    }
+
+    // A solid square, so that the centre pixel is the tint.
+    private val square = ImageVector.Builder("square", 24.dp, 24.dp, 24f, 24f)
+        .addPath(addPathNodes("M0 0h24v24h-24Z"), fill = SolidColor(Color.Black))
+        .build()
+
+    private fun showSquare(type: String, tint: String, provide: Boolean = true) = show(
+        """{"body":{"type":"$type","icon":"square","content_description":"s","tint":"$tint",
+            "action":{"type":"navigate","destination":"d"}}}""",
+        provide,
+        mapOf("square" to square),
+    )
+
+    @Test
+    fun iconTintTakesHex() {
+        showSquare("icon", "#0000FF")
+        assertEquals(Color.Blue, centerPixel())
+    }
+
+    @Test
+    fun iconTintFollowsARoleInBothSchemes() {
+        showSquare("icon", "@primary")
+        assertEquals(light.primary, centerPixel())
+        scheme = dark
+        compose.waitForIdle()
+        assertEquals(dark.primary, centerPixel())
+    }
+
+    @Test
+    fun iconButtonTintFollowsARole() {
+        showSquare("icon_button", "@error")
+        assertEquals(Color.Red, centerPixel())
+    }
+
+    @Test
+    fun unknownRoleLeavesTheDefaultTint() {
+        showSquare("icon", "@nope")
+        assertEquals(Color.Black, centerPixel())
+    }
+
+    @Test
+    fun iconRoleWithoutTheProviderLeavesTheDefaultTint() {
+        showSquare("icon", "@error", provide = false)
+        assertEquals(Color.Black, centerPixel())
     }
 
     @Test
