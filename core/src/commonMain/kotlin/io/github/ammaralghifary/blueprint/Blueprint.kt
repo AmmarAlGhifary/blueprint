@@ -131,6 +131,11 @@ public class Blueprint(
         }
     }
 
+    internal fun reportTooDeep() {
+        val message = "A node was not rendered: nested deeper than $MAX_DEPTH nodes"
+        deliver(listOf(DecodeError(DecodeErrorKind.InvalidPayload, null, message, null)))
+    }
+
     private fun decodeNodeGuarded(element: JsonElement): SduiComponent {
         val raw = element as? JsonObject ?: JsonObject(emptyMap())
         fun broken(message: String?): SduiComponent {

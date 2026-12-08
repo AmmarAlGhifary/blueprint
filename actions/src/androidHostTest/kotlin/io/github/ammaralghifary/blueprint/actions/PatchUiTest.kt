@@ -1,5 +1,6 @@
 package io.github.ammaralghifary.blueprint.actions
 
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -9,8 +10,13 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.runtime.remember
 import io.github.ammaralghifary.blueprint.Blueprint
 import io.github.ammaralghifary.blueprint.defaults.DefaultSduiRegistry
+import io.github.ammaralghifary.blueprint.model.DecodeError
+import io.github.ammaralghifary.blueprint.model.DecodeErrorKind
 import io.github.ammaralghifary.blueprint.registry.sduiRegistry
 import io.github.ammaralghifary.blueprint.render.BlueprintRenderer
+import io.github.ammaralghifary.blueprint.render.LocalSduiPatchSource
+import io.github.ammaralghifary.blueprint.render.SduiPatch
+import io.github.ammaralghifary.blueprint.render.SduiPatchSource
 import kotlinx.coroutines.CompletableDeferred
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -26,7 +32,11 @@ class PatchUiTest {
     @get:Rule
     val compose = createComposeRule()
 
-    private val blueprint = Blueprint(sduiRegistry { include(DefaultSduiRegistry); sduiActions() })
+    private val errors = mutableListOf<DecodeError>()
+    private val blueprint = Blueprint(
+        sduiRegistry { include(DefaultSduiRegistry); sduiActions() },
+        onDecodeError = { errors += it },
+    )
     private val answers = ArrayDeque<CompletableDeferred<SduiApiResponse>>()
     private val rejected = mutableListOf<String?>()
     private lateinit var controller: SduiActionController
@@ -86,6 +96,39 @@ class PatchUiTest {
         show("""{"type":"column","id":"c","children":[${button("a", "Go")}]}""")
         tap("Go", "c" to """{"type":"column","id":"c","children":[{"type":"column","id":"c","children":[${button("b", "In")}]}]}""")
         compose.onNodeWithText("In").assertIsDisplayed()
+    }
+
+    /** Entry i is a node 45 columns deep that holds the id of entry i + 1. */
+    private fun chain(i: Int): String {
+        var node = """{"type":"column","id":"e${i + 1}","children":[]}"""
+        repeat(44) { node = """{"type":"column","children":[$node]}""" }
+        return """{"type":"column","id":"e$i","children":[$node]}"""
+    }
+
+    @Test
+    fun entriesOfOneResponseDoNotChain() {
+        show("""{"type":"column","children":[{"type":"column","id":"e0"},${button("go", "Go")}]}""")
+        tap("Go", *Array(50) { "e$it" to chain(it) })
+        compose.runOnIdle {
+            assertEquals(emptyList<String?>(), rejected)
+            assertEquals(emptyList<DecodeError>(), errors)
+        }
+    }
+
+    @Test
+    fun chainedPatchesStopAtTheDepthLimitAndReportOnce() {
+        val patches = (0 until 50).associate {
+            "e$it" to SduiPatch(blueprint.decodeNode(blueprint.parseJson(chain(it))!!), it + 1L)
+        }
+        val source = object : SduiPatchSource {
+            override fun patchFor(id: String) = patches[id]
+            override fun reject(id: String, patch: SduiPatch) = Unit
+        }
+        val screen = blueprint.decodeScreen("""{"body":{"type":"column","id":"e0"}}""")
+        compose.setContent {
+            CompositionLocalProvider(LocalSduiPatchSource provides source) { BlueprintRenderer(screen, blueprint) }
+        }
+        compose.runOnIdle { assertEquals(listOf(DecodeErrorKind.InvalidPayload), errors.map { it.kind }) }
     }
 
     @Test

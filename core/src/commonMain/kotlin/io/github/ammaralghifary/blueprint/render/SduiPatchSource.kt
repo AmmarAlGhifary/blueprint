@@ -13,8 +13,9 @@ public class SduiPatch(
     /** What to draw instead. It is used only when it has the same class as the node it replaces. */
     public val node: SduiComponent,
     /**
-     * Grows with every patch, starting above zero. Inside a patched node only newer patches apply, so a
-     * later patch of a parent wins over an earlier patch of its child.
+     * Above zero, and higher for newer patches; patches that arrived together share one. Inside a patched
+     * node only newer patches apply: a later patch of a parent wins over an earlier patch of its child, and
+     * one response cannot chain patches into each other.
      */
     public val sequence: Long,
 )

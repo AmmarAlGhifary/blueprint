@@ -12,7 +12,7 @@ private val METHODS = setOf("GET", "POST", "PUT", "PATCH", "DELETE")
  *
  * [method] is `GET`, `POST`, `PUT`, `PATCH` or `DELETE`. [endpoint] is a path relative to the host's base
  * URL. Anything that could leave it is refused: a scheme, a leading `/`, `//`, a backslash, `..`, `@`, `#`,
- * whitespace or control characters, also percent-encoded dots and slashes. A payload that breaks these
+ * whitespace or control characters, also percent-encoded dots, slashes and `%`. A payload that breaks these
  * rules decodes to an `UnknownAction`; constructing one in code throws [IllegalArgumentException].
  *
  * [toString] contains neither the endpoint nor the body.
@@ -38,7 +38,8 @@ private fun isRelative(endpoint: String): Boolean {
     if (endpoint.isEmpty() || endpoint.startsWith("/")) return false
     if (endpoint.any { it.isWhitespace() || it.isISOControl() || it == '\\' || it == '@' || it == '#' }) return false
     val lower = endpoint.lowercase()
-    if ("%2f" in lower || "%5c" in lower) return false
+    // %25 would let a second decoding produce any of the above.
+    if ("%2f" in lower || "%5c" in lower || "%25" in lower) return false
     val dotted = lower.replace("%2e", ".")
     if (".." in dotted || "//" in dotted) return false
     // A colon in the first segment would read as a scheme.

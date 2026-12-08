@@ -154,13 +154,13 @@ export interface SetStateAction {
 export interface ApiCallAction {
   type: "api_call";
   method: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
-  /** Relative to the app's base URL: no scheme, leading `/`, `//`, `..`, `@`, `#`, backslash or spaces. */
+  /** Relative to the app's base URL: no scheme, leading `/`, `//`, `..`, `@`, `#`, backslash, spaces or `%25`. */
   endpoint: string;
   /** Sent as it is. */
   body?: { [key: string]: unknown };
 }
 
-/** At most 50 entries and 1 MiB of text. Other keys are ignored. */
+/** At most 50 entries and 1 MiB (UTF-8). Other keys are ignored. */
 export interface BlueprintPatchResponse<C extends CustomComponent = never, A extends { type: string } = never> {
   /** `node` has the same `id` and `type` as the node it replaces. */
   patch?: { id: string; node: BlueprintComponent<C, A> }[];

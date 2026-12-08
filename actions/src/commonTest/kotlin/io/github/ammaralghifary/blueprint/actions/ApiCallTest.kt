@@ -74,7 +74,7 @@ class ApiCallTest {
     @Test
     fun aSuccessfulAnswerPatchesById() = run(ok(entry("a"), entry("b"))) {
         assertEquals("new", assertIs<Label>(it.patchFor("a")?.node).text)
-        assertTrue(it.patchFor("b")!!.sequence > it.patchFor("a")!!.sequence)
+        assertEquals(it.patchFor("a")!!.sequence, it.patchFor("b")!!.sequence)
         assertEquals(ActionStatus.Done, it.statusOf(call))
         assertTrue(rejected.isEmpty())
     }
@@ -111,12 +111,14 @@ class ApiCallTest {
             SduiApiResponse(200, body = """{"patch":[${entry("a0")}],"pad":"${"x".repeat(1_100_000)}"}"""),
             SduiApiResponse(200, body = """{"patch":[${entry("a0")}],"pad":$deep}"""),
             SduiApiResponse(200, body = "not json"),
+            // Under the cap in characters, over it in bytes.
+            SduiApiResponse(200, body = """{"patch":[${entry("a0")}],"pad":"${"\u20ac".repeat(400_000)}"}"""),
         ).forEach { response ->
             val controller = controller { response }
             controller.onActionEvent(event())
             assertNull(controller.patchFor("a0"))
         }
-        assertEquals(4, rejected.size)
+        assertEquals(5, rejected.size)
     }
 
     @Test
@@ -150,7 +152,7 @@ class ApiCallTest {
         listOf("api/favorite", "api/a?x=1:2", "api/a%20b", "v1.2/x").forEach { assertIs<ApiCallAction>(decode("GET", it), it) }
         listOf(
             "", "/api", "//evil.example", "https://evil.example", "https:evil", "a//b", "a/../b", "a/%2e%2E/b",
-            "a/.%2e/b", "%2fevil", "a%5Cb", "a\\\\b", "u@evil", "a#b", " api", "a\\nb", "a\\u0000b",
+            "a/.%2e/b", "a/%252e%252e/b", "a%25", "%2fevil", "a%5Cb", "a\\\\b", "u@evil", "a#b", " api", "a\\nb", "a\\u0000b",
         ).forEach { assertIs<UnknownAction>(decode("GET", it), it) }
         assertIs<UnknownAction>(decode("TRACE", "api"))
         assertIs<UnknownAction>(decode("post", "api"))

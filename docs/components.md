@@ -273,6 +273,8 @@ A 2xx answer may replace nodes, wherever they are on the screen:
 - Patches live in the controller. Call `controller.clearPatches()` when you load a screen; answers still on
   their way are then dropped.
 - Any other status patches nothing and fails the action.
+- Entries of one response do not apply inside each other's new nodes. Nodes nested more than 100 deep are not
+  rendered.
 
 **Lists in unbounded space:** a lazy `list` needs bounded room on its scroll axis. Inside a `column` with
 `"scrollable": true`, or inside another list's item, it renders as a plain stack instead (every item is

@@ -54,6 +54,7 @@ public fun BlueprintRenderer(
     val scope = remember(blueprint) {
         RegistryScope(
             blueprint.registry,
+            onTooDeep = { blueprint.reportTooDeep() },
             onAction = { currentOnAction(it) },
             onActionEvent = { currentOnActionEvent?.invoke(it) },
         )
@@ -71,15 +72,22 @@ private val LocalPatchFloor = compositionLocalOf { 0L }
  */
 private class RegistryScope(
     private val registry: SduiRegistry,
+    private val onTooDeep: () -> Unit,
     private val onAction: (SduiAction) -> Unit,
     private val onActionEvent: (ActionEvent) -> Unit,
 ) {
+    private var reportedTooDeep = false
 
+    /** [depth] counts composed nodes: patches can stack subtrees that were each within the decoding limit. */
     @Composable
-    fun renderNode(component: SduiComponent, modifier: Modifier) {
+    fun renderNode(component: SduiComponent, modifier: Modifier, depth: Int = 1) {
+        if (depth > Blueprint.MAX_DEPTH) {
+            tooDeep(component, modifier)
+            return
+        }
         val id = component.nodeId
         if (id == null) {
-            draw(component, modifier)
+            draw(component, modifier, depth)
             return
         }
         val source = LocalSduiPatchSource.current
@@ -91,18 +99,18 @@ private class RegistryScope(
         }
         // Provided for every node with an id, patched or not, so a patch does not reset remembered state.
         CompositionLocalProvider(LocalPatchFloor provides (usable?.sequence ?: floor)) {
-            draw(usable?.node ?: component, modifier)
+            draw(usable?.node ?: component, modifier, depth)
         }
     }
 
     @Composable
-    private fun draw(component: SduiComponent, modifier: Modifier) {
+    private fun draw(component: SduiComponent, modifier: Modifier, depth: Int) {
         val mod = component.modifier?.toComposeModifier(modifier, LocalSduiColorResolver.current) ?: modifier
         val registration = registry.registrationFor(component)
         if (registration != null) {
             // One scope per node position, so dispatch knows which component fired. The source is
             // refreshed on every composition: a refetch swaps the component but keeps the position.
-            val scope = remember { NodeScope(this) }
+            val scope = remember { NodeScope(this, depth) }
             scope.source = component
             registration.Render(component, mod, scope)
         } else {
@@ -117,10 +125,25 @@ private class RegistryScope(
     }
 
     @Composable
-    fun renderChildren(children: List<SduiComponent>, childModifier: (SduiComponent) -> Modifier) {
+    private fun tooDeep(component: SduiComponent, modifier: Modifier) {
+        LaunchedEffect(Unit) {
+            if (!reportedTooDeep) {
+                reportedTooDeep = true
+                onTooDeep()
+            }
+        }
+        val message = "Not rendered: nested deeper than ${Blueprint.MAX_DEPTH} nodes"
+        registry.fallback(
+            UnknownComponent(component::class.simpleName, JsonObject(emptyMap()), component.modifier, message),
+            modifier,
+        )
+    }
+
+    @Composable
+    fun renderChildren(children: List<SduiComponent>, childModifier: (SduiComponent) -> Modifier, depth: Int) {
         children.forEachIndexed { index, child ->
             // The parent reads weight and alignment here, so it must see the patched node's.
-            key(index, child::class) { renderNode(child, childModifier(shown(child))) }
+            key(index, child::class) { renderNode(child, childModifier(shown(child)), depth) }
         }
     }
 
@@ -142,15 +165,15 @@ private class RegistryScope(
  *
  * @author Ammar Al Ghifary
  */
-private class NodeScope(private val tree: RegistryScope) : SduiScope {
+private class NodeScope(private val tree: RegistryScope, private val depth: Int) : SduiScope {
     lateinit var source: SduiComponent
 
     @Composable
-    override fun Render(component: SduiComponent, modifier: Modifier) = tree.renderNode(component, modifier)
+    override fun Render(component: SduiComponent, modifier: Modifier) = tree.renderNode(component, modifier, depth + 1)
 
     @Composable
     override fun RenderAll(children: List<SduiComponent>, childModifier: (SduiComponent) -> Modifier) =
-        tree.renderChildren(children, childModifier)
+        tree.renderChildren(children, childModifier, depth + 1)
 
     override fun dispatch(action: SduiAction) = tree.fire(action, source)
 }

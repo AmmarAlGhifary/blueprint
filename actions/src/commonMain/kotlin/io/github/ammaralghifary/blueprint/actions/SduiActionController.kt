@@ -188,7 +188,8 @@ public class SduiActionController(
 
     private fun patch(blueprint: Blueprint, body: String) {
         if (body.isBlank()) return
-        if (body.length > MAX_PATCH_CHARS) return rejected(null, "The response is too large")
+        // A character is at least one byte, so the first check spares encoding a huge body.
+        if (body.length > MAX_PATCH_BYTES || body.encodeToByteArray().size > MAX_PATCH_BYTES) return rejected(null, "The response is too large")
         val root = blueprint.parseJson(body) as? JsonObject ?: return rejected(null, "The response is not a JSON object")
         val sent = root["patch"] ?: return
         val entries = sent as? JsonArray ?: return rejected(null, "patch is not an array")
@@ -212,8 +213,10 @@ public class SduiActionController(
             }
         }
         // One snapshot, so no frame shows half a response.
+        // One sequence for the whole response, so its entries cannot nest into each other.
+        val arrived = ++sequence
         Snapshot.withMutableSnapshot {
-            accepted.forEach { (id, node) -> patches[id] = SduiPatch(node, ++sequence) }
+            accepted.forEach { (id, node) -> patches[id] = SduiPatch(node, arrived) }
         }
     }
 
@@ -248,7 +251,7 @@ public class SduiActionController(
     }
 }
 
-private const val MAX_PATCH_CHARS = 1_048_576
+private const val MAX_PATCH_BYTES = 1_048_576
 private const val MAX_PATCH_ENTRIES = 50
 
 /** Makes [controller] the action context and patch source of [content]. */

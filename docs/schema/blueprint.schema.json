@@ -333,7 +333,7 @@
         },
         "endpoint": {
           "type": "string",
-          "pattern": "^(?![/])(?![^/?]*:)(?!.*(//|\\.\\.|%2[eEfF]|%5[cC]))[^\\s\\\\@#]+$",
+          "pattern": "^(?![/])(?![^/?]*:)(?!.*(//|\\.\\.|%2[5eEfF]|%5[cC]))[^\\s\\\\@#]+$",
           "description": "A path relative to the app's base URL."
         },
         "body": {
@@ -348,7 +348,7 @@
       ]
     },
     "PatchResponse": {
-      "description": "What a 2xx answer to api_call may carry. Other keys are ignored. At most 50 entries and 1 MiB of text.",
+      "description": "What a 2xx answer to api_call may carry. Other keys are ignored. At most 50 entries and 1 MiB (UTF-8).",
       "type": "object",
       "properties": {
         "patch": {
