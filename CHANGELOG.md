@@ -13,6 +13,9 @@ All notable changes to Blueprint are recorded here. The format follows
   and `UnknownComponent` implement.
 - `DecodeErrorKind.FieldIgnored`: a malformed optional field was dropped and the node kept. A non-string or
   blank `id` is reported this way.
+- A screen takes a `top_bar` next to `body`, kept outside the body's scrolling (`SduiScreen.topBar`,
+  `blueprint-core`), and `blueprint-defaults` has a stock `top_bar` component with
+  `LocalSduiShowNavigationIcon`.
 
 ### Changed
 
@@ -21,6 +24,8 @@ All notable changes to Blueprint are recorded here. The format follows
   models must be recompiled. Constructor references such as `::SduiText` no longer fit the old function type,
   and `id` now takes part in `equals`, `hashCode` and `toString`.
 - **Breaking (source)**: an exhaustive `when` over `DecodeErrorKind` needs a `FieldIgnored` branch.
+- **Breaking (binary)**: `SduiScreen` has a new last constructor parameter, `topBar`. Code compiled against 0.6.0 must be
+  recompiled.
 
 ## [0.6.0] - 2026-12-08
 

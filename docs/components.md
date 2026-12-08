@@ -81,6 +81,7 @@ Read by `text` and `button`. Host components can reuse them with `modifier.toTex
 | `dialog` | **`primary`**, `secondary`, `title`, `message`, `dismissible` (default true), `on_dismiss` | a modal [dialog](#dialogs); `modifier` is not used |
 | `icon` | **`icon`**, `content_description`, `tint` (hex or a theme role such as `@primary`) | 24dp unless `modifier` sizes it; see [icons](#icons) |
 | `icon_button` | **`icon`**, **`content_description`**, `action`, `tint` (hex or a theme role such as `@primary`) | disabled when `action` is absent or [running](#actions); see [icons](#icons) |
+| `top_bar` | `title`, `navigation_icon`, `actions`, `alignment` `start\|center` (default `start`), `background_color`, `content_color` | see [top bar](#top-bar) |
 
 Action: `{"type": "navigate", "destination": "…", "params": {"k": "v"}}` → `NavigateAction`.
 
@@ -105,6 +106,34 @@ CompositionLocalProvider(LocalSduiIcons provides mapOf("logo" to Logo)) {
     BlueprintRenderer(screen, blueprint)
 }
 ```
+
+## Top bar
+
+Send it as the screen's `top_bar`, next to `body`, so that it stays put while the body scrolls:
+
+```json
+{
+  "top_bar": {
+    "type": "top_bar",
+    "title": {"type": "text", "text": "Details", "style": "title"},
+    "navigation_icon": {"type": "icon_button", "icon": "back", "content_description": "Back",
+      "action": {"type": "navigate", "destination": "back"}},
+    "actions": [{"type": "icon_button", "icon": "share", "content_description": "Share",
+      "action": {"type": "navigate", "destination": "share"}}],
+    "background_color": "@surface"
+  },
+  "body": {"type": "column", "children": []}
+}
+```
+
+`title`, `navigation_icon` and each of `actions` are ordinary components. The two colours take hex or a
+theme role; set the bar's colour with `background_color` here, not on `modifier`, which the bar covers.
+
+- `BlueprintRenderer(screen, …)` draws the bar above the body. It uses no Scaffold.
+- The bar pads for the status bar. Inside your own `Scaffold`, mark its padding as handled with
+  `Modifier.padding(padding).consumeWindowInsets(padding)`, or the inset is applied twice.
+- To hide the navigation icon, for example under gesture navigation, provide
+  `LocalSduiShowNavigationIcon provides false`.
 
 ## Dialogs
 
@@ -307,5 +336,5 @@ BlueprintRenderer(
 
 ## Non-goals
 
-Icons, forms and inputs, server-driven reading of state, grids, tabs, app bars, theming tokens, and KSP
+Icons, forms and inputs, server-driven reading of state, grids, tabs, bottom bars, theming tokens, and KSP
 codegen for custom components.
