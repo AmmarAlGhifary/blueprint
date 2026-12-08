@@ -13,6 +13,9 @@ All notable changes to Blueprint are recorded here. The format follows
   and `UnknownComponent` implement.
 - `DecodeErrorKind.FieldIgnored`: a malformed optional field was dropped and the node kept. A non-string or
   blank `id` is reported this way.
+- `api_call` action (`blueprint-actions`): the app performs the request through `SduiApiExecutor`, and a
+  `patch` in the answer replaces nodes by `id` without reloading. `blueprint-core` has `SduiPatchSource`,
+  `Blueprint.decodeNode` and `Blueprint.parseJson`.
 
 ### Changed
 
@@ -21,6 +24,8 @@ All notable changes to Blueprint are recorded here. The format follows
   models must be recompiled. Constructor references such as `::SduiText` no longer fit the old function type,
   and `id` now takes part in `equals`, `hashCode` and `toString`.
 - **Breaking (source)**: an exhaustive `when` over `DecodeErrorKind` needs a `FieldIgnored` branch.
+- **Breaking** for apps that register an `api_call` action themselves: `sduiActions()` now registers it. Add
+  `replace = true` to your registration.
 
 ## [0.6.0] - 2026-12-08
 

@@ -108,6 +108,48 @@ public class Blueprint(
         return finish(screen, listOfNotNull(unsupportedVersion(element)) + errors)
     }
 
+    /**
+     * Decodes one component, for example the node of a patch. Never throws: what cannot be used comes
+     * back as an [UnknownComponent]. Problems go to `onDecodeError`; `onDecoded` is about screens only.
+     */
+    public fun decodeNode(element: JsonElement): SduiComponent {
+        val (node, errors) = sink.collect { decodeNodeGuarded(element) }
+        deliver(errors)
+        return node
+    }
+
+    /** Parses [jsonString] under the same nesting limit as [decodeScreen]; null when it cannot be read. */
+    public fun parseJson(jsonString: String): JsonElement? {
+        if (isNestedDeeperThan(jsonString, MAX_DEPTH)) return null
+        return try {
+            json.parseToJsonElement(jsonString)
+        } catch (_: IllegalArgumentException) {
+            null
+        } catch (e: Throwable) {
+            if (!e.isStackOverflow()) throw e
+            null
+        }
+    }
+
+    private fun decodeNodeGuarded(element: JsonElement): SduiComponent {
+        val raw = element as? JsonObject ?: JsonObject(emptyMap())
+        fun broken(message: String?): SduiComponent {
+            sink.rollback(0)
+            sink.report(DecodeError(DecodeErrorKind.InvalidPayload, null, message, raw))
+            return UnknownComponent(null, raw, error = message)
+        }
+        if (element !is JsonObject) return broken("A node must be a JSON object")
+        if (isNestedDeeperThan(element, MAX_DEPTH)) return broken("Node is nested deeper than $MAX_DEPTH levels")
+        return try {
+            json.decodeFromJsonElement(PolymorphicSerializer(SduiComponent::class), element)
+        } catch (e: IllegalArgumentException) {
+            broken(describeFailure(e, sink.fieldNames))
+        } catch (e: Throwable) {
+            if (!e.isStackOverflow()) throw e
+            broken("Node exhausted the stack while decoding")
+        }
+    }
+
     private fun unsupportedVersion(element: JsonElement): DecodeError? {
         val root = element as? JsonObject ?: return null
         // Absent and unreadable values are not versions: the latter is reported by the envelope decode.
