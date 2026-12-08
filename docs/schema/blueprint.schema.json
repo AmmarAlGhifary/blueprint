@@ -761,7 +761,7 @@
           "description": "Omit for a decorative icon."
         },
         "tint": {
-          "$ref": "#/$defs/HexColor"
+          "$ref": "#/$defs/Color"
         },
         "modifier": {
           "$ref": "#/$defs/Modifier"
@@ -789,7 +789,7 @@
           "$ref": "#/$defs/Action"
         },
         "tint": {
-          "$ref": "#/$defs/HexColor"
+          "$ref": "#/$defs/Color"
         },
         "modifier": {
           "$ref": "#/$defs/Modifier"
