@@ -121,6 +121,16 @@ class DefaultsRendererTest {
     }
 
     @Test
+    fun siblingsOfAnUnknownComponentStillRender() {
+        show(
+            """{"body":{"type":"column","children":[
+                {"type":"text","text":"before"},{"type":"x_future"},{"type":"text","text":"after"}]}}""",
+        )
+        compose.onNodeWithText("before").assertIsDisplayed()
+        compose.onNodeWithText("after").assertIsDisplayed()
+    }
+
+    @Test
     fun listRendersItsChildren() {
         show(
             """{"body":{"type":"list","spacing":4,"modifier":{"height":{"type":"exact","value":300}},"children":[
