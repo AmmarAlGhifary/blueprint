@@ -76,8 +76,32 @@ Read by `text` and `button`. Host components can reuse them with `modifier.toTex
 | `spacer` | `size` (dp, default 8) | |
 | `divider` | `thickness` (dp, default 1), `color` ([colour](#colours)) | |
 | `dialog` | **`primary`**, `secondary`, `title`, `message`, `dismissible` (default true), `on_dismiss` | a modal [dialog](#dialogs); `modifier` is not used |
+| `icon` | **`icon`**, `content_description`, `tint` (hex) | 24dp unless `modifier` sizes it; see [icons](#icons) |
+| `icon_button` | **`icon`**, **`content_description`**, `action`, `tint` (hex) | disabled when `action` is absent or [running](#actions); see [icons](#icons) |
 
 Action: `{"type": "navigate", "destination": "…", "params": {"k": "v"}}` → `NavigateAction`.
+
+## Icons
+
+`icon` and `icon_button` take a name from this set (filled Material Icons):
+
+`search`, `arrow_back`, `close`, `menu`, `more_vert`, `favorite`, `favorite_border`, `share`, `star`, `star_border`, `star_half`, `person`, `home`, `settings`, `play_arrow`, `info`, `check`, `add`, `delete`, `edit`, `bookmark`, `bookmark_border`, `chevron_right`, `expand_more`, `refresh`, `error`, `image`, `movie`.
+
+`back` is an alias of `arrow_back`. `arrow_back`, `chevron_right` and `star_half` are mirrored in
+right-to-left layouts. An unknown name draws nothing, and an `icon_button` with one is left out entirely.
+
+```json
+{"type": "icon_button", "icon": "share", "content_description": "Share",
+ "action": {"type": "navigate", "destination": "share"}}
+```
+
+An app adds its own names, or replaces stock ones, with `LocalSduiIcons`:
+
+```kotlin
+CompositionLocalProvider(LocalSduiIcons provides mapOf("logo" to Logo)) {
+    BlueprintRenderer(screen, blueprint)
+}
+```
 
 ## Dialogs
 
