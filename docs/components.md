@@ -23,6 +23,9 @@ val blueprint = Blueprint(sduiRegistry {
 - A **required** field has no default. If it is missing, only that node degrades to a placeholder
   (debug builds) or nothing (release); its siblings still render.
 - Any component accepts an optional `modifier` (box model, plus the typography fields below).
+- Any component accepts an optional string `id`, unique per screen. An `id` that is not a string, or is blank, is
+  ignored and reported as `FieldIgnored`.
+  A host component keeps it by implementing `SduiIdentifiable`.
 - `alignment` on a child's `modifier` is read by its parent: column `start|center|end`,
   row `top|center|bottom`, box `top_start|top_center|top_end|center_start|center|center_end|bottom_start|bottom_center|bottom_end`.
   `weight` is honoured by `row` and `column`.
@@ -66,20 +69,51 @@ Read by `text` and `button`. Host components can reuse them with `modifier.toTex
 | `type` | Fields (**required** in bold) | Notes |
 |---|---|---|
 | `text` | **`text`**, `style` `display\|headline\|title\|body\|label` (default `body`), `max_lines`, `align` `start\|center\|end` | |
-| `image` | **`url`**, `content_description`, `scale` `fit\|crop\|fill` (default `fit`) | Coil |
+| `image` | `url`, `content_description`, `scale` `fit\|crop\|fill` (default `fit`), `aspect_ratio`, `shape` `rectangle\|circle`, `fallback`, `placeholder_color` | Coil; see [images](#images) |
 | `button` | **`text`**, `action`, `variant` `filled\|outlined\|text` (default `filled`) | disabled when `action` is absent or [running](#actions) |
 | `card` | `children`, `action` | tappable when `action` is set and not [running](#actions) |
 | `column` | `children`, `arrangement` `start\|center\|end\|space_between\|space_around\|space_evenly`, `scrollable` (default false) | |
 | `row` | `children`, `arrangement` (same set) | |
 | `box` | `children` | |
-| `list` | `children`, `orientation` `vertical\|horizontal`, `spacing` (dp) | lazy |
+| `list` | `children`, `orientation` `vertical\|horizontal`, `spacing` (dp), `content_padding` (`start`, `top`, `end`, `bottom`, dp) | lazy; the padding scrolls with the items |
 | `spacer` | `size` (dp, default 8) | |
 | `divider` | `thickness` (dp, default 1), `color` ([colour](#colours)) | |
 | `dialog` | **`primary`**, `secondary`, `title`, `message`, `dismissible` (default true), `on_dismiss` | a modal [dialog](#dialogs); `modifier` is not used |
 | `icon` | **`icon`**, `content_description`, `tint` (hex or a theme role such as `@primary`) | 24dp unless `modifier` sizes it; see [icons](#icons) |
 | `icon_button` | **`icon`**, **`content_description`**, `action`, `tint` (hex or a theme role such as `@primary`) | disabled when `action` is absent or [running](#actions); see [icons](#icons) |
+| `top_bar` | `title`, `navigation_icon`, `actions`, `alignment` `start\|center` (default `start`), `background_color`, `content_color` | see [top bar](#top-bar) |
+| `gradient` | `direction` `vertical\|horizontal` (default `vertical`), `stops` | see [gradients](#gradients) |
 
 Action: `{"type": "navigate", "destination": "…", "params": {"k": "v"}}` → `NavigateAction`.
+
+## Images
+
+```json
+{"type": "image", "url": null, "aspect_ratio": 0.667, "content_description": "Ann Berg",
+ "fallback": {"color": "@surface_variant", "text": "AB"}}
+```
+
+`fallback` is shown when `url` is null, absent or blank, or fails to load. It draws `text` as sent, or else
+the [icon](#icons) named `icon`, on `color`. `placeholder_color` shows while the picture loads.
+A malformed `fallback` (like a list's `content_padding`) is dropped and reported; the node stays.
+`aspect_ratio` is width over height, ignored outside 0.1 to 10; give the image a width or let it take the room it has. `circle` makes
+it square unless `aspect_ratio` says otherwise; for round corners use `modifier.corner_radius`.
+
+## Gradients
+
+A scrim over an image, fading into the screen's background:
+
+```json
+{"type": "box", "children": [
+  {"type": "image", "url": "https://example.com/b.jpg", "aspect_ratio": 1.778},
+  {"type": "gradient", "stops": [
+    {"offset": 0.5, "color": "@background", "alpha": 0},
+    {"offset": 1, "color": "@background"}]}]}
+```
+
+In a `box` it covers the box unless `modifier` sets `width` or `height` (set both then); elsewhere it needs
+a size. `vertical` runs top to bottom, `horizontal` from the start side. It draws nothing with fewer than two
+stops, or when any colour does not resolve; theme roles need `ProvideMaterialColorRoles`.
 
 ## Icons
 
@@ -102,6 +136,35 @@ CompositionLocalProvider(LocalSduiIcons provides mapOf("logo" to Logo)) {
     BlueprintRenderer(screen, blueprint)
 }
 ```
+
+## Top bar
+
+Send it as the screen's `top_bar`, next to `body`, so that it stays put while the body scrolls. The object **must**
+carry `"type": "top_bar"`: without it the bar decodes as `UnknownComponent`, and release builds show nothing:
+
+```json
+{
+  "top_bar": {
+    "type": "top_bar",
+    "title": {"type": "text", "text": "Details", "style": "title"},
+    "navigation_icon": {"type": "icon_button", "icon": "back", "content_description": "Back",
+      "action": {"type": "navigate", "destination": "back"}},
+    "actions": [{"type": "icon_button", "icon": "share", "content_description": "Share",
+      "action": {"type": "navigate", "destination": "share"}}],
+    "background_color": "@surface"
+  },
+  "body": {"type": "column", "children": []}
+}
+```
+
+`title`, `navigation_icon` and each of `actions` are ordinary components. The two colours take hex or a
+theme role; set the bar's colour with `background_color` here, not on `modifier`, which the bar covers.
+
+- `BlueprintRenderer(screen, …)` draws the bar above the body. It uses no Scaffold.
+- The bar pads for the status bar. Inside your own `Scaffold`, mark its padding as handled with
+  `Modifier.padding(padding).consumeWindowInsets(padding)`, or the inset is applied twice.
+- To hide the navigation icon, for example under gesture navigation, provide
+  `LocalSduiShowNavigationIcon provides false`.
 
 ## Dialogs
 
@@ -179,7 +242,7 @@ fun LoadErrorDialog(error: LoadError?, onReload: () -> Unit, onBack: () -> Unit,
 
 ## Actions
 
-`blueprint-actions` is an optional module with three more actions and a controller that follows each action
+`blueprint-actions` is an optional module with four more actions and a controller that follows each action
 while the app handles it.
 
 | `type` | Fields (**required** in bold) | Kotlin |
@@ -187,23 +250,55 @@ while the app handles it.
 | `open_url` | **`url`** | `OpenUrlAction` |
 | `submit` | **`target`**, `params` (string values) | `SubmitAction` |
 | `set_state` | **`key`**, **`value`** (string, number, boolean, or `null` to remove) | `SetStateAction` |
+| `api_call` | **`method`** `GET\|POST\|PUT\|PATCH\|DELETE`, **`endpoint`** (relative), `body` (object) | `ApiCallAction` |
 
 ```kotlin
-val blueprint = Blueprint(sduiRegistry {
-    include(DefaultSduiRegistry)
-    sduiActions()                                  // open_url, submit, set_state
-})
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.platform.LocalUriHandler
+import io.github.ammaralghifary.blueprint.Blueprint
+import io.github.ammaralghifary.blueprint.actions.ActionResult
+import io.github.ammaralghifary.blueprint.actions.OpenUrlAction
+import io.github.ammaralghifary.blueprint.actions.ProvideSduiActions
+import io.github.ammaralghifary.blueprint.actions.SduiActionController
+import io.github.ammaralghifary.blueprint.actions.SubmitAction
+import io.github.ammaralghifary.blueprint.actions.sduiActions
+import io.github.ammaralghifary.blueprint.defaults.DefaultSduiRegistry
+import io.github.ammaralghifary.blueprint.model.SduiScreen
+import io.github.ammaralghifary.blueprint.registry.sduiRegistry
+import io.github.ammaralghifary.blueprint.render.BlueprintRenderer
+
+val blueprint = Blueprint(
+    sduiRegistry {
+        include(DefaultSduiRegistry)
+        sduiActions()                                     // open_url, submit, set_state, api_call
+    },
+)
 
 @Composable
-fun Screen(screen: SduiScreen) {
+fun ActionScreen(
+    screen: SduiScreen,
+    isAllowed: (String) -> Boolean,                       // your check for a server-sent URL
+    send: suspend (SubmitAction) -> Boolean,              // your networking
+    report: (Throwable) -> Unit = {},                     // told when the handler throws
+) {
     val scope = rememberCoroutineScope()
+    val uriHandler = LocalUriHandler.current
     val controller = remember {
         SduiActionController(
             scope,
             handler = { event ->
                 when (val action = event.action) {
-                    is SubmitAction -> if (api.send(action)) ActionResult.Done else ActionResult.Failed
-                    else -> ActionResult.NotHandled
+                    is OpenUrlAction ->
+                        if (isAllowed(action.url)) {
+                            uriHandler.openUri(action.url)
+                            ActionResult.Done
+                        } else {
+                            ActionResult.Failed
+                        }
+                    is SubmitAction -> if (send(action)) ActionResult.Done else ActionResult.Failed
+                    else -> ActionResult.NotHandled       // `set_state` is then stored for you
                 }
             },
             onHandlerError = { _, error -> report(error) },
@@ -216,7 +311,7 @@ fun Screen(screen: SduiScreen) {
 ```
 
 **Your handler has the final say, and the library does nothing outside the app.** It never navigates, opens a
-URL or sends data. Check a server-sent URL before you open it.
+URL or sends data itself (`api_call` goes through your executor). Check a server-sent URL before you open it.
 
 | What happens | Status of the action |
 |---|---|
@@ -228,7 +323,7 @@ URL or sends data. Check a server-sent URL before you open it.
 
 - While an action is `Running`, a stock `button`, `card` or [dialog](#dialogs) button that carries it is
   disabled, and a button shows a small progress indicator if it is still running after about 300 ms.
-- Actions that are equal share one status, since the payload has no node id yet: two buttons with the same
+- Actions that are equal share one status: two buttons with the same
   action are busy together. Make your own action classes data classes.
 - `set_state` writes flat keys into one store per controller, which is not persisted. Your own components read
   it with `LocalSduiActionContext.current?.stateValue("key")`; no stock component does. `controller.setState`
@@ -237,8 +332,42 @@ URL or sends data. Check a server-sent URL before you open it.
 - `onAction` on `BlueprintRenderer` is still called for every dispatch. Handle each action in one place, the
   handler or `onAction`, not both.
 - Without a controller nothing changes: actions reach your callbacks as before and have no status.
-- **Privacy:** URLs, params, keys and values are payload text. The three actions leave them out of
+- **Privacy:** URLs, params, keys and values are payload text. These actions leave them out of
   `toString()`, and the library logs nothing.
+
+### API calls and patching
+
+Build the controller with your `Blueprint` and an executor. The executor owns the base URL, credentials and
+headers.
+
+```kotlin
+SduiActionController(
+    scope,
+    handler = { ActionResult.NotHandled },   // anything but NotHandled for api_call skips the executor
+    blueprint = blueprint,
+    executor = { call -> api.send(call.method, call.endpoint, call.body) }, // returns SduiApiResponse
+    onApiError = { _, response -> if (response.status == 401) signOut() },
+)
+```
+
+A 2xx answer may replace nodes, wherever they are on the screen:
+
+```json
+{ "patch": [ { "id": "favorite_550", "node": { "type": "icon_button", "id": "favorite_550", "icon": "favorite",
+  "content_description": "Remove from favorites",
+  "action": { "type": "api_call", "method": "DELETE", "endpoint": "api/favorite/550" } } } ] }
+```
+
+- The node must carry the entry's `id` and have the type of the node it replaces, or the old node stays and
+  `onPatchRejected` is told. An unknown `id` does nothing.
+- Your own components can be patched when they implement `SduiIdentifiable`.
+- Patches live in the controller. Call `controller.clearPatches()` when you load a screen; answers still on
+  their way are then dropped.
+- Any other status patches nothing and fails the action.
+- Entries of one response do not apply inside each other's new nodes: a child patched together with its parent
+  does not show in the new parent, so put the new child inside the parent's node.
+- An `endpoint` may not contain `%25`, so a literal percent sign is refused.
+- Nodes nested more than 100 deep are not rendered.
 
 **Lists in unbounded space:** a lazy `list` needs bounded room on its scroll axis. Inside a `column` with
 `"scrollable": true`, or inside another list's item, it renders as a plain stack instead (every item is
@@ -270,6 +399,22 @@ A complete payload: `defaults/src/jvmSharedTest/resources/stock_screen.json`.
 A JSON Schema and TypeScript types for everything on this page, for the team writing the server, are in
 [`schema/`](schema/README.md). They are stricter than the library on purpose; the README lists where.
 
+## Tolerant decoding
+
+Decoding is tolerant by contract, so a newer server can talk to an older app:
+
+- Unknown fields are ignored.
+- A node whose `type` is not registered, or whose fields do not fit its model, becomes an
+  `UnknownComponent` (or `UnknownAction`) holding its raw JSON. Only that node degrades; its siblings and
+  parents still decode and render. In debug builds on Android and iOS the default fallback draws a labelled
+  placeholder; in release builds, and always on desktop, it draws nothing.
+- `decodeScreen` never throws, whatever the input: malformed JSON, a non-object root, a missing `body` or
+  extreme nesting all return a screen whose body is an `UnknownComponent` with `error` set.
+
+Because release builds draw nothing for a broken node, [`onDecodeError`](#callbacks) is how you find out.
+
+Render-time exceptions inside a component you wrote are not isolated; only decoding is.
+
 ## Callbacks
 
 Blueprint tells the host what happened. All of these are optional.
@@ -288,6 +433,7 @@ BlueprintRenderer(
 )
 ```
 
+- Each `DecodeError` has a `kind`, the node `type`, a `message` and the node's `raw` JSON.
 - `onDecodeError` fires once per tolerated problem (an unregistered type, invalid fields, a dropped
   modifier, an unreadable payload) after `decodeScreen` finishes. A node reported by a failed attempt is
   not reported again by its retry.
@@ -304,5 +450,5 @@ BlueprintRenderer(
 
 ## Non-goals
 
-Icons, forms and inputs, server-driven reading of state, grids, tabs, app bars, theming tokens, and KSP
+Icons, forms and inputs, server-driven reading of state, grids, tabs, bottom bars, theming tokens, and KSP
 codegen for custom components.

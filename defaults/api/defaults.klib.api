@@ -6,17 +6,20 @@
 // - Show declarations: true
 
 // Library unique name: <blueprint:defaults>
-final class io.github.ammaralghifary.blueprint.defaults/SduiBox : io.github.ammaralghifary.blueprint.model/SduiComponent { // io.github.ammaralghifary.blueprint.defaults/SduiBox|null[0]
-    constructor <init>(kotlin.collections/List<io.github.ammaralghifary.blueprint.model/SduiComponent> = ..., io.github.ammaralghifary.blueprint.model/SduiModifier? = ...) // io.github.ammaralghifary.blueprint.defaults/SduiBox.<init>|<init>(kotlin.collections.List<io.github.ammaralghifary.blueprint.model.SduiComponent>;io.github.ammaralghifary.blueprint.model.SduiModifier?){}[0]
+final class io.github.ammaralghifary.blueprint.defaults/SduiBox : io.github.ammaralghifary.blueprint.model/SduiComponent, io.github.ammaralghifary.blueprint.model/SduiIdentifiable { // io.github.ammaralghifary.blueprint.defaults/SduiBox|null[0]
+    constructor <init>(kotlin.collections/List<io.github.ammaralghifary.blueprint.model/SduiComponent> = ..., io.github.ammaralghifary.blueprint.model/SduiModifier? = ..., kotlin/String? = ...) // io.github.ammaralghifary.blueprint.defaults/SduiBox.<init>|<init>(kotlin.collections.List<io.github.ammaralghifary.blueprint.model.SduiComponent>;io.github.ammaralghifary.blueprint.model.SduiModifier?;kotlin.String?){}[0]
 
     final val children // io.github.ammaralghifary.blueprint.defaults/SduiBox.children|{}children[0]
         final fun <get-children>(): kotlin.collections/List<io.github.ammaralghifary.blueprint.model/SduiComponent> // io.github.ammaralghifary.blueprint.defaults/SduiBox.children.<get-children>|<get-children>(){}[0]
+    final val id // io.github.ammaralghifary.blueprint.defaults/SduiBox.id|{}id[0]
+        final fun <get-id>(): kotlin/String? // io.github.ammaralghifary.blueprint.defaults/SduiBox.id.<get-id>|<get-id>(){}[0]
     final val modifier // io.github.ammaralghifary.blueprint.defaults/SduiBox.modifier|{}modifier[0]
         final fun <get-modifier>(): io.github.ammaralghifary.blueprint.model/SduiModifier? // io.github.ammaralghifary.blueprint.defaults/SduiBox.modifier.<get-modifier>|<get-modifier>(){}[0]
 
     final fun component1(): kotlin.collections/List<io.github.ammaralghifary.blueprint.model/SduiComponent> // io.github.ammaralghifary.blueprint.defaults/SduiBox.component1|component1(){}[0]
     final fun component2(): io.github.ammaralghifary.blueprint.model/SduiModifier? // io.github.ammaralghifary.blueprint.defaults/SduiBox.component2|component2(){}[0]
-    final fun copy(kotlin.collections/List<io.github.ammaralghifary.blueprint.model/SduiComponent> = ..., io.github.ammaralghifary.blueprint.model/SduiModifier? = ...): io.github.ammaralghifary.blueprint.defaults/SduiBox // io.github.ammaralghifary.blueprint.defaults/SduiBox.copy|copy(kotlin.collections.List<io.github.ammaralghifary.blueprint.model.SduiComponent>;io.github.ammaralghifary.blueprint.model.SduiModifier?){}[0]
+    final fun component3(): kotlin/String? // io.github.ammaralghifary.blueprint.defaults/SduiBox.component3|component3(){}[0]
+    final fun copy(kotlin.collections/List<io.github.ammaralghifary.blueprint.model/SduiComponent> = ..., io.github.ammaralghifary.blueprint.model/SduiModifier? = ..., kotlin/String? = ...): io.github.ammaralghifary.blueprint.defaults/SduiBox // io.github.ammaralghifary.blueprint.defaults/SduiBox.copy|copy(kotlin.collections.List<io.github.ammaralghifary.blueprint.model.SduiComponent>;io.github.ammaralghifary.blueprint.model.SduiModifier?;kotlin.String?){}[0]
     final fun equals(kotlin/Any?): kotlin/Boolean // io.github.ammaralghifary.blueprint.defaults/SduiBox.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // io.github.ammaralghifary.blueprint.defaults/SduiBox.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // io.github.ammaralghifary.blueprint.defaults/SduiBox.toString|toString(){}[0]
@@ -37,11 +40,13 @@ final class io.github.ammaralghifary.blueprint.defaults/SduiBox : io.github.amma
     }
 }
 
-final class io.github.ammaralghifary.blueprint.defaults/SduiButton : io.github.ammaralghifary.blueprint.model/SduiComponent { // io.github.ammaralghifary.blueprint.defaults/SduiButton|null[0]
-    constructor <init>(kotlin/String, io.github.ammaralghifary.blueprint.model/SduiAction? = ..., kotlin/String? = ..., io.github.ammaralghifary.blueprint.model/SduiModifier? = ...) // io.github.ammaralghifary.blueprint.defaults/SduiButton.<init>|<init>(kotlin.String;io.github.ammaralghifary.blueprint.model.SduiAction?;kotlin.String?;io.github.ammaralghifary.blueprint.model.SduiModifier?){}[0]
+final class io.github.ammaralghifary.blueprint.defaults/SduiButton : io.github.ammaralghifary.blueprint.model/SduiComponent, io.github.ammaralghifary.blueprint.model/SduiIdentifiable { // io.github.ammaralghifary.blueprint.defaults/SduiButton|null[0]
+    constructor <init>(kotlin/String, io.github.ammaralghifary.blueprint.model/SduiAction? = ..., kotlin/String? = ..., io.github.ammaralghifary.blueprint.model/SduiModifier? = ..., kotlin/String? = ...) // io.github.ammaralghifary.blueprint.defaults/SduiButton.<init>|<init>(kotlin.String;io.github.ammaralghifary.blueprint.model.SduiAction?;kotlin.String?;io.github.ammaralghifary.blueprint.model.SduiModifier?;kotlin.String?){}[0]
 
     final val action // io.github.ammaralghifary.blueprint.defaults/SduiButton.action|{}action[0]
         final fun <get-action>(): io.github.ammaralghifary.blueprint.model/SduiAction? // io.github.ammaralghifary.blueprint.defaults/SduiButton.action.<get-action>|<get-action>(){}[0]
+    final val id // io.github.ammaralghifary.blueprint.defaults/SduiButton.id|{}id[0]
+        final fun <get-id>(): kotlin/String? // io.github.ammaralghifary.blueprint.defaults/SduiButton.id.<get-id>|<get-id>(){}[0]
     final val modifier // io.github.ammaralghifary.blueprint.defaults/SduiButton.modifier|{}modifier[0]
         final fun <get-modifier>(): io.github.ammaralghifary.blueprint.model/SduiModifier? // io.github.ammaralghifary.blueprint.defaults/SduiButton.modifier.<get-modifier>|<get-modifier>(){}[0]
     final val text // io.github.ammaralghifary.blueprint.defaults/SduiButton.text|{}text[0]
@@ -53,7 +58,8 @@ final class io.github.ammaralghifary.blueprint.defaults/SduiButton : io.github.a
     final fun component2(): io.github.ammaralghifary.blueprint.model/SduiAction? // io.github.ammaralghifary.blueprint.defaults/SduiButton.component2|component2(){}[0]
     final fun component3(): kotlin/String? // io.github.ammaralghifary.blueprint.defaults/SduiButton.component3|component3(){}[0]
     final fun component4(): io.github.ammaralghifary.blueprint.model/SduiModifier? // io.github.ammaralghifary.blueprint.defaults/SduiButton.component4|component4(){}[0]
-    final fun copy(kotlin/String = ..., io.github.ammaralghifary.blueprint.model/SduiAction? = ..., kotlin/String? = ..., io.github.ammaralghifary.blueprint.model/SduiModifier? = ...): io.github.ammaralghifary.blueprint.defaults/SduiButton // io.github.ammaralghifary.blueprint.defaults/SduiButton.copy|copy(kotlin.String;io.github.ammaralghifary.blueprint.model.SduiAction?;kotlin.String?;io.github.ammaralghifary.blueprint.model.SduiModifier?){}[0]
+    final fun component5(): kotlin/String? // io.github.ammaralghifary.blueprint.defaults/SduiButton.component5|component5(){}[0]
+    final fun copy(kotlin/String = ..., io.github.ammaralghifary.blueprint.model/SduiAction? = ..., kotlin/String? = ..., io.github.ammaralghifary.blueprint.model/SduiModifier? = ..., kotlin/String? = ...): io.github.ammaralghifary.blueprint.defaults/SduiButton // io.github.ammaralghifary.blueprint.defaults/SduiButton.copy|copy(kotlin.String;io.github.ammaralghifary.blueprint.model.SduiAction?;kotlin.String?;io.github.ammaralghifary.blueprint.model.SduiModifier?;kotlin.String?){}[0]
     final fun equals(kotlin/Any?): kotlin/Boolean // io.github.ammaralghifary.blueprint.defaults/SduiButton.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // io.github.ammaralghifary.blueprint.defaults/SduiButton.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // io.github.ammaralghifary.blueprint.defaults/SduiButton.toString|toString(){}[0]
@@ -74,20 +80,23 @@ final class io.github.ammaralghifary.blueprint.defaults/SduiButton : io.github.a
     }
 }
 
-final class io.github.ammaralghifary.blueprint.defaults/SduiCard : io.github.ammaralghifary.blueprint.model/SduiComponent { // io.github.ammaralghifary.blueprint.defaults/SduiCard|null[0]
-    constructor <init>(kotlin.collections/List<io.github.ammaralghifary.blueprint.model/SduiComponent> = ..., io.github.ammaralghifary.blueprint.model/SduiAction? = ..., io.github.ammaralghifary.blueprint.model/SduiModifier? = ...) // io.github.ammaralghifary.blueprint.defaults/SduiCard.<init>|<init>(kotlin.collections.List<io.github.ammaralghifary.blueprint.model.SduiComponent>;io.github.ammaralghifary.blueprint.model.SduiAction?;io.github.ammaralghifary.blueprint.model.SduiModifier?){}[0]
+final class io.github.ammaralghifary.blueprint.defaults/SduiCard : io.github.ammaralghifary.blueprint.model/SduiComponent, io.github.ammaralghifary.blueprint.model/SduiIdentifiable { // io.github.ammaralghifary.blueprint.defaults/SduiCard|null[0]
+    constructor <init>(kotlin.collections/List<io.github.ammaralghifary.blueprint.model/SduiComponent> = ..., io.github.ammaralghifary.blueprint.model/SduiAction? = ..., io.github.ammaralghifary.blueprint.model/SduiModifier? = ..., kotlin/String? = ...) // io.github.ammaralghifary.blueprint.defaults/SduiCard.<init>|<init>(kotlin.collections.List<io.github.ammaralghifary.blueprint.model.SduiComponent>;io.github.ammaralghifary.blueprint.model.SduiAction?;io.github.ammaralghifary.blueprint.model.SduiModifier?;kotlin.String?){}[0]
 
     final val action // io.github.ammaralghifary.blueprint.defaults/SduiCard.action|{}action[0]
         final fun <get-action>(): io.github.ammaralghifary.blueprint.model/SduiAction? // io.github.ammaralghifary.blueprint.defaults/SduiCard.action.<get-action>|<get-action>(){}[0]
     final val children // io.github.ammaralghifary.blueprint.defaults/SduiCard.children|{}children[0]
         final fun <get-children>(): kotlin.collections/List<io.github.ammaralghifary.blueprint.model/SduiComponent> // io.github.ammaralghifary.blueprint.defaults/SduiCard.children.<get-children>|<get-children>(){}[0]
+    final val id // io.github.ammaralghifary.blueprint.defaults/SduiCard.id|{}id[0]
+        final fun <get-id>(): kotlin/String? // io.github.ammaralghifary.blueprint.defaults/SduiCard.id.<get-id>|<get-id>(){}[0]
     final val modifier // io.github.ammaralghifary.blueprint.defaults/SduiCard.modifier|{}modifier[0]
         final fun <get-modifier>(): io.github.ammaralghifary.blueprint.model/SduiModifier? // io.github.ammaralghifary.blueprint.defaults/SduiCard.modifier.<get-modifier>|<get-modifier>(){}[0]
 
     final fun component1(): kotlin.collections/List<io.github.ammaralghifary.blueprint.model/SduiComponent> // io.github.ammaralghifary.blueprint.defaults/SduiCard.component1|component1(){}[0]
     final fun component2(): io.github.ammaralghifary.blueprint.model/SduiAction? // io.github.ammaralghifary.blueprint.defaults/SduiCard.component2|component2(){}[0]
     final fun component3(): io.github.ammaralghifary.blueprint.model/SduiModifier? // io.github.ammaralghifary.blueprint.defaults/SduiCard.component3|component3(){}[0]
-    final fun copy(kotlin.collections/List<io.github.ammaralghifary.blueprint.model/SduiComponent> = ..., io.github.ammaralghifary.blueprint.model/SduiAction? = ..., io.github.ammaralghifary.blueprint.model/SduiModifier? = ...): io.github.ammaralghifary.blueprint.defaults/SduiCard // io.github.ammaralghifary.blueprint.defaults/SduiCard.copy|copy(kotlin.collections.List<io.github.ammaralghifary.blueprint.model.SduiComponent>;io.github.ammaralghifary.blueprint.model.SduiAction?;io.github.ammaralghifary.blueprint.model.SduiModifier?){}[0]
+    final fun component4(): kotlin/String? // io.github.ammaralghifary.blueprint.defaults/SduiCard.component4|component4(){}[0]
+    final fun copy(kotlin.collections/List<io.github.ammaralghifary.blueprint.model/SduiComponent> = ..., io.github.ammaralghifary.blueprint.model/SduiAction? = ..., io.github.ammaralghifary.blueprint.model/SduiModifier? = ..., kotlin/String? = ...): io.github.ammaralghifary.blueprint.defaults/SduiCard // io.github.ammaralghifary.blueprint.defaults/SduiCard.copy|copy(kotlin.collections.List<io.github.ammaralghifary.blueprint.model.SduiComponent>;io.github.ammaralghifary.blueprint.model.SduiAction?;io.github.ammaralghifary.blueprint.model.SduiModifier?;kotlin.String?){}[0]
     final fun equals(kotlin/Any?): kotlin/Boolean // io.github.ammaralghifary.blueprint.defaults/SduiCard.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // io.github.ammaralghifary.blueprint.defaults/SduiCard.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // io.github.ammaralghifary.blueprint.defaults/SduiCard.toString|toString(){}[0]
@@ -108,13 +117,15 @@ final class io.github.ammaralghifary.blueprint.defaults/SduiCard : io.github.amm
     }
 }
 
-final class io.github.ammaralghifary.blueprint.defaults/SduiColumn : io.github.ammaralghifary.blueprint.model/SduiComponent { // io.github.ammaralghifary.blueprint.defaults/SduiColumn|null[0]
-    constructor <init>(kotlin.collections/List<io.github.ammaralghifary.blueprint.model/SduiComponent> = ..., kotlin/String? = ..., kotlin/Boolean = ..., io.github.ammaralghifary.blueprint.model/SduiModifier? = ...) // io.github.ammaralghifary.blueprint.defaults/SduiColumn.<init>|<init>(kotlin.collections.List<io.github.ammaralghifary.blueprint.model.SduiComponent>;kotlin.String?;kotlin.Boolean;io.github.ammaralghifary.blueprint.model.SduiModifier?){}[0]
+final class io.github.ammaralghifary.blueprint.defaults/SduiColumn : io.github.ammaralghifary.blueprint.model/SduiComponent, io.github.ammaralghifary.blueprint.model/SduiIdentifiable { // io.github.ammaralghifary.blueprint.defaults/SduiColumn|null[0]
+    constructor <init>(kotlin.collections/List<io.github.ammaralghifary.blueprint.model/SduiComponent> = ..., kotlin/String? = ..., kotlin/Boolean = ..., io.github.ammaralghifary.blueprint.model/SduiModifier? = ..., kotlin/String? = ...) // io.github.ammaralghifary.blueprint.defaults/SduiColumn.<init>|<init>(kotlin.collections.List<io.github.ammaralghifary.blueprint.model.SduiComponent>;kotlin.String?;kotlin.Boolean;io.github.ammaralghifary.blueprint.model.SduiModifier?;kotlin.String?){}[0]
 
     final val arrangement // io.github.ammaralghifary.blueprint.defaults/SduiColumn.arrangement|{}arrangement[0]
         final fun <get-arrangement>(): kotlin/String? // io.github.ammaralghifary.blueprint.defaults/SduiColumn.arrangement.<get-arrangement>|<get-arrangement>(){}[0]
     final val children // io.github.ammaralghifary.blueprint.defaults/SduiColumn.children|{}children[0]
         final fun <get-children>(): kotlin.collections/List<io.github.ammaralghifary.blueprint.model/SduiComponent> // io.github.ammaralghifary.blueprint.defaults/SduiColumn.children.<get-children>|<get-children>(){}[0]
+    final val id // io.github.ammaralghifary.blueprint.defaults/SduiColumn.id|{}id[0]
+        final fun <get-id>(): kotlin/String? // io.github.ammaralghifary.blueprint.defaults/SduiColumn.id.<get-id>|<get-id>(){}[0]
     final val modifier // io.github.ammaralghifary.blueprint.defaults/SduiColumn.modifier|{}modifier[0]
         final fun <get-modifier>(): io.github.ammaralghifary.blueprint.model/SduiModifier? // io.github.ammaralghifary.blueprint.defaults/SduiColumn.modifier.<get-modifier>|<get-modifier>(){}[0]
     final val scrollable // io.github.ammaralghifary.blueprint.defaults/SduiColumn.scrollable|{}scrollable[0]
@@ -124,7 +135,8 @@ final class io.github.ammaralghifary.blueprint.defaults/SduiColumn : io.github.a
     final fun component2(): kotlin/String? // io.github.ammaralghifary.blueprint.defaults/SduiColumn.component2|component2(){}[0]
     final fun component3(): kotlin/Boolean // io.github.ammaralghifary.blueprint.defaults/SduiColumn.component3|component3(){}[0]
     final fun component4(): io.github.ammaralghifary.blueprint.model/SduiModifier? // io.github.ammaralghifary.blueprint.defaults/SduiColumn.component4|component4(){}[0]
-    final fun copy(kotlin.collections/List<io.github.ammaralghifary.blueprint.model/SduiComponent> = ..., kotlin/String? = ..., kotlin/Boolean = ..., io.github.ammaralghifary.blueprint.model/SduiModifier? = ...): io.github.ammaralghifary.blueprint.defaults/SduiColumn // io.github.ammaralghifary.blueprint.defaults/SduiColumn.copy|copy(kotlin.collections.List<io.github.ammaralghifary.blueprint.model.SduiComponent>;kotlin.String?;kotlin.Boolean;io.github.ammaralghifary.blueprint.model.SduiModifier?){}[0]
+    final fun component5(): kotlin/String? // io.github.ammaralghifary.blueprint.defaults/SduiColumn.component5|component5(){}[0]
+    final fun copy(kotlin.collections/List<io.github.ammaralghifary.blueprint.model/SduiComponent> = ..., kotlin/String? = ..., kotlin/Boolean = ..., io.github.ammaralghifary.blueprint.model/SduiModifier? = ..., kotlin/String? = ...): io.github.ammaralghifary.blueprint.defaults/SduiColumn // io.github.ammaralghifary.blueprint.defaults/SduiColumn.copy|copy(kotlin.collections.List<io.github.ammaralghifary.blueprint.model.SduiComponent>;kotlin.String?;kotlin.Boolean;io.github.ammaralghifary.blueprint.model.SduiModifier?;kotlin.String?){}[0]
     final fun equals(kotlin/Any?): kotlin/Boolean // io.github.ammaralghifary.blueprint.defaults/SduiColumn.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // io.github.ammaralghifary.blueprint.defaults/SduiColumn.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // io.github.ammaralghifary.blueprint.defaults/SduiColumn.toString|toString(){}[0]
@@ -145,11 +157,13 @@ final class io.github.ammaralghifary.blueprint.defaults/SduiColumn : io.github.a
     }
 }
 
-final class io.github.ammaralghifary.blueprint.defaults/SduiDialog : io.github.ammaralghifary.blueprint.model/SduiComponent { // io.github.ammaralghifary.blueprint.defaults/SduiDialog|null[0]
-    constructor <init>(kotlin/String? = ..., kotlin/String? = ..., io.github.ammaralghifary.blueprint.defaults/SduiDialogButton, io.github.ammaralghifary.blueprint.defaults/SduiDialogButton? = ..., kotlin/Boolean = ..., io.github.ammaralghifary.blueprint.model/SduiAction? = ..., io.github.ammaralghifary.blueprint.model/SduiModifier? = ...) // io.github.ammaralghifary.blueprint.defaults/SduiDialog.<init>|<init>(kotlin.String?;kotlin.String?;io.github.ammaralghifary.blueprint.defaults.SduiDialogButton;io.github.ammaralghifary.blueprint.defaults.SduiDialogButton?;kotlin.Boolean;io.github.ammaralghifary.blueprint.model.SduiAction?;io.github.ammaralghifary.blueprint.model.SduiModifier?){}[0]
+final class io.github.ammaralghifary.blueprint.defaults/SduiDialog : io.github.ammaralghifary.blueprint.model/SduiComponent, io.github.ammaralghifary.blueprint.model/SduiIdentifiable { // io.github.ammaralghifary.blueprint.defaults/SduiDialog|null[0]
+    constructor <init>(kotlin/String? = ..., kotlin/String? = ..., io.github.ammaralghifary.blueprint.defaults/SduiDialogButton, io.github.ammaralghifary.blueprint.defaults/SduiDialogButton? = ..., kotlin/Boolean = ..., io.github.ammaralghifary.blueprint.model/SduiAction? = ..., io.github.ammaralghifary.blueprint.model/SduiModifier? = ..., kotlin/String? = ...) // io.github.ammaralghifary.blueprint.defaults/SduiDialog.<init>|<init>(kotlin.String?;kotlin.String?;io.github.ammaralghifary.blueprint.defaults.SduiDialogButton;io.github.ammaralghifary.blueprint.defaults.SduiDialogButton?;kotlin.Boolean;io.github.ammaralghifary.blueprint.model.SduiAction?;io.github.ammaralghifary.blueprint.model.SduiModifier?;kotlin.String?){}[0]
 
     final val dismissible // io.github.ammaralghifary.blueprint.defaults/SduiDialog.dismissible|{}dismissible[0]
         final fun <get-dismissible>(): kotlin/Boolean // io.github.ammaralghifary.blueprint.defaults/SduiDialog.dismissible.<get-dismissible>|<get-dismissible>(){}[0]
+    final val id // io.github.ammaralghifary.blueprint.defaults/SduiDialog.id|{}id[0]
+        final fun <get-id>(): kotlin/String? // io.github.ammaralghifary.blueprint.defaults/SduiDialog.id.<get-id>|<get-id>(){}[0]
     final val message // io.github.ammaralghifary.blueprint.defaults/SduiDialog.message|{}message[0]
         final fun <get-message>(): kotlin/String? // io.github.ammaralghifary.blueprint.defaults/SduiDialog.message.<get-message>|<get-message>(){}[0]
     final val modifier // io.github.ammaralghifary.blueprint.defaults/SduiDialog.modifier|{}modifier[0]
@@ -170,7 +184,8 @@ final class io.github.ammaralghifary.blueprint.defaults/SduiDialog : io.github.a
     final fun component5(): kotlin/Boolean // io.github.ammaralghifary.blueprint.defaults/SduiDialog.component5|component5(){}[0]
     final fun component6(): io.github.ammaralghifary.blueprint.model/SduiAction? // io.github.ammaralghifary.blueprint.defaults/SduiDialog.component6|component6(){}[0]
     final fun component7(): io.github.ammaralghifary.blueprint.model/SduiModifier? // io.github.ammaralghifary.blueprint.defaults/SduiDialog.component7|component7(){}[0]
-    final fun copy(kotlin/String? = ..., kotlin/String? = ..., io.github.ammaralghifary.blueprint.defaults/SduiDialogButton = ..., io.github.ammaralghifary.blueprint.defaults/SduiDialogButton? = ..., kotlin/Boolean = ..., io.github.ammaralghifary.blueprint.model/SduiAction? = ..., io.github.ammaralghifary.blueprint.model/SduiModifier? = ...): io.github.ammaralghifary.blueprint.defaults/SduiDialog // io.github.ammaralghifary.blueprint.defaults/SduiDialog.copy|copy(kotlin.String?;kotlin.String?;io.github.ammaralghifary.blueprint.defaults.SduiDialogButton;io.github.ammaralghifary.blueprint.defaults.SduiDialogButton?;kotlin.Boolean;io.github.ammaralghifary.blueprint.model.SduiAction?;io.github.ammaralghifary.blueprint.model.SduiModifier?){}[0]
+    final fun component8(): kotlin/String? // io.github.ammaralghifary.blueprint.defaults/SduiDialog.component8|component8(){}[0]
+    final fun copy(kotlin/String? = ..., kotlin/String? = ..., io.github.ammaralghifary.blueprint.defaults/SduiDialogButton = ..., io.github.ammaralghifary.blueprint.defaults/SduiDialogButton? = ..., kotlin/Boolean = ..., io.github.ammaralghifary.blueprint.model/SduiAction? = ..., io.github.ammaralghifary.blueprint.model/SduiModifier? = ..., kotlin/String? = ...): io.github.ammaralghifary.blueprint.defaults/SduiDialog // io.github.ammaralghifary.blueprint.defaults/SduiDialog.copy|copy(kotlin.String?;kotlin.String?;io.github.ammaralghifary.blueprint.defaults.SduiDialogButton;io.github.ammaralghifary.blueprint.defaults.SduiDialogButton?;kotlin.Boolean;io.github.ammaralghifary.blueprint.model.SduiAction?;io.github.ammaralghifary.blueprint.model.SduiModifier?;kotlin.String?){}[0]
     final fun equals(kotlin/Any?): kotlin/Boolean // io.github.ammaralghifary.blueprint.defaults/SduiDialog.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // io.github.ammaralghifary.blueprint.defaults/SduiDialog.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // io.github.ammaralghifary.blueprint.defaults/SduiDialog.toString|toString(){}[0]
@@ -225,11 +240,13 @@ final class io.github.ammaralghifary.blueprint.defaults/SduiDialogButton { // io
     }
 }
 
-final class io.github.ammaralghifary.blueprint.defaults/SduiDivider : io.github.ammaralghifary.blueprint.model/SduiComponent { // io.github.ammaralghifary.blueprint.defaults/SduiDivider|null[0]
-    constructor <init>(kotlin/Int? = ..., kotlin/String? = ..., io.github.ammaralghifary.blueprint.model/SduiModifier? = ...) // io.github.ammaralghifary.blueprint.defaults/SduiDivider.<init>|<init>(kotlin.Int?;kotlin.String?;io.github.ammaralghifary.blueprint.model.SduiModifier?){}[0]
+final class io.github.ammaralghifary.blueprint.defaults/SduiDivider : io.github.ammaralghifary.blueprint.model/SduiComponent, io.github.ammaralghifary.blueprint.model/SduiIdentifiable { // io.github.ammaralghifary.blueprint.defaults/SduiDivider|null[0]
+    constructor <init>(kotlin/Int? = ..., kotlin/String? = ..., io.github.ammaralghifary.blueprint.model/SduiModifier? = ..., kotlin/String? = ...) // io.github.ammaralghifary.blueprint.defaults/SduiDivider.<init>|<init>(kotlin.Int?;kotlin.String?;io.github.ammaralghifary.blueprint.model.SduiModifier?;kotlin.String?){}[0]
 
     final val color // io.github.ammaralghifary.blueprint.defaults/SduiDivider.color|{}color[0]
         final fun <get-color>(): kotlin/String? // io.github.ammaralghifary.blueprint.defaults/SduiDivider.color.<get-color>|<get-color>(){}[0]
+    final val id // io.github.ammaralghifary.blueprint.defaults/SduiDivider.id|{}id[0]
+        final fun <get-id>(): kotlin/String? // io.github.ammaralghifary.blueprint.defaults/SduiDivider.id.<get-id>|<get-id>(){}[0]
     final val modifier // io.github.ammaralghifary.blueprint.defaults/SduiDivider.modifier|{}modifier[0]
         final fun <get-modifier>(): io.github.ammaralghifary.blueprint.model/SduiModifier? // io.github.ammaralghifary.blueprint.defaults/SduiDivider.modifier.<get-modifier>|<get-modifier>(){}[0]
     final val thickness // io.github.ammaralghifary.blueprint.defaults/SduiDivider.thickness|{}thickness[0]
@@ -238,7 +255,8 @@ final class io.github.ammaralghifary.blueprint.defaults/SduiDivider : io.github.
     final fun component1(): kotlin/Int? // io.github.ammaralghifary.blueprint.defaults/SduiDivider.component1|component1(){}[0]
     final fun component2(): kotlin/String? // io.github.ammaralghifary.blueprint.defaults/SduiDivider.component2|component2(){}[0]
     final fun component3(): io.github.ammaralghifary.blueprint.model/SduiModifier? // io.github.ammaralghifary.blueprint.defaults/SduiDivider.component3|component3(){}[0]
-    final fun copy(kotlin/Int? = ..., kotlin/String? = ..., io.github.ammaralghifary.blueprint.model/SduiModifier? = ...): io.github.ammaralghifary.blueprint.defaults/SduiDivider // io.github.ammaralghifary.blueprint.defaults/SduiDivider.copy|copy(kotlin.Int?;kotlin.String?;io.github.ammaralghifary.blueprint.model.SduiModifier?){}[0]
+    final fun component4(): kotlin/String? // io.github.ammaralghifary.blueprint.defaults/SduiDivider.component4|component4(){}[0]
+    final fun copy(kotlin/Int? = ..., kotlin/String? = ..., io.github.ammaralghifary.blueprint.model/SduiModifier? = ..., kotlin/String? = ...): io.github.ammaralghifary.blueprint.defaults/SduiDivider // io.github.ammaralghifary.blueprint.defaults/SduiDivider.copy|copy(kotlin.Int?;kotlin.String?;io.github.ammaralghifary.blueprint.model.SduiModifier?;kotlin.String?){}[0]
     final fun equals(kotlin/Any?): kotlin/Boolean // io.github.ammaralghifary.blueprint.defaults/SduiDivider.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // io.github.ammaralghifary.blueprint.defaults/SduiDivider.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // io.github.ammaralghifary.blueprint.defaults/SduiDivider.toString|toString(){}[0]
@@ -257,13 +275,84 @@ final class io.github.ammaralghifary.blueprint.defaults/SduiDivider : io.github.
     }
 }
 
-final class io.github.ammaralghifary.blueprint.defaults/SduiIcon : io.github.ammaralghifary.blueprint.model/SduiComponent { // io.github.ammaralghifary.blueprint.defaults/SduiIcon|null[0]
-    constructor <init>(kotlin/String, kotlin/String? = ..., kotlin/String? = ..., io.github.ammaralghifary.blueprint.model/SduiModifier? = ...) // io.github.ammaralghifary.blueprint.defaults/SduiIcon.<init>|<init>(kotlin.String;kotlin.String?;kotlin.String?;io.github.ammaralghifary.blueprint.model.SduiModifier?){}[0]
+final class io.github.ammaralghifary.blueprint.defaults/SduiGradient : io.github.ammaralghifary.blueprint.model/SduiComponent, io.github.ammaralghifary.blueprint.model/SduiIdentifiable { // io.github.ammaralghifary.blueprint.defaults/SduiGradient|null[0]
+    constructor <init>(kotlin/String? = ..., kotlin.collections/List<io.github.ammaralghifary.blueprint.defaults/SduiGradientStop> = ..., io.github.ammaralghifary.blueprint.model/SduiModifier? = ..., kotlin/String? = ...) // io.github.ammaralghifary.blueprint.defaults/SduiGradient.<init>|<init>(kotlin.String?;kotlin.collections.List<io.github.ammaralghifary.blueprint.defaults.SduiGradientStop>;io.github.ammaralghifary.blueprint.model.SduiModifier?;kotlin.String?){}[0]
+
+    final val direction // io.github.ammaralghifary.blueprint.defaults/SduiGradient.direction|{}direction[0]
+        final fun <get-direction>(): kotlin/String? // io.github.ammaralghifary.blueprint.defaults/SduiGradient.direction.<get-direction>|<get-direction>(){}[0]
+    final val id // io.github.ammaralghifary.blueprint.defaults/SduiGradient.id|{}id[0]
+        final fun <get-id>(): kotlin/String? // io.github.ammaralghifary.blueprint.defaults/SduiGradient.id.<get-id>|<get-id>(){}[0]
+    final val modifier // io.github.ammaralghifary.blueprint.defaults/SduiGradient.modifier|{}modifier[0]
+        final fun <get-modifier>(): io.github.ammaralghifary.blueprint.model/SduiModifier? // io.github.ammaralghifary.blueprint.defaults/SduiGradient.modifier.<get-modifier>|<get-modifier>(){}[0]
+    final val stops // io.github.ammaralghifary.blueprint.defaults/SduiGradient.stops|{}stops[0]
+        final fun <get-stops>(): kotlin.collections/List<io.github.ammaralghifary.blueprint.defaults/SduiGradientStop> // io.github.ammaralghifary.blueprint.defaults/SduiGradient.stops.<get-stops>|<get-stops>(){}[0]
+
+    final fun component1(): kotlin/String? // io.github.ammaralghifary.blueprint.defaults/SduiGradient.component1|component1(){}[0]
+    final fun component2(): kotlin.collections/List<io.github.ammaralghifary.blueprint.defaults/SduiGradientStop> // io.github.ammaralghifary.blueprint.defaults/SduiGradient.component2|component2(){}[0]
+    final fun component3(): io.github.ammaralghifary.blueprint.model/SduiModifier? // io.github.ammaralghifary.blueprint.defaults/SduiGradient.component3|component3(){}[0]
+    final fun component4(): kotlin/String? // io.github.ammaralghifary.blueprint.defaults/SduiGradient.component4|component4(){}[0]
+    final fun copy(kotlin/String? = ..., kotlin.collections/List<io.github.ammaralghifary.blueprint.defaults/SduiGradientStop> = ..., io.github.ammaralghifary.blueprint.model/SduiModifier? = ..., kotlin/String? = ...): io.github.ammaralghifary.blueprint.defaults/SduiGradient // io.github.ammaralghifary.blueprint.defaults/SduiGradient.copy|copy(kotlin.String?;kotlin.collections.List<io.github.ammaralghifary.blueprint.defaults.SduiGradientStop>;io.github.ammaralghifary.blueprint.model.SduiModifier?;kotlin.String?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.ammaralghifary.blueprint.defaults/SduiGradient.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.ammaralghifary.blueprint.defaults/SduiGradient.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.ammaralghifary.blueprint.defaults/SduiGradient.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<io.github.ammaralghifary.blueprint.defaults/SduiGradient> { // io.github.ammaralghifary.blueprint.defaults/SduiGradient.$serializer|null[0]
+        final val descriptor // io.github.ammaralghifary.blueprint.defaults/SduiGradient.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // io.github.ammaralghifary.blueprint.defaults/SduiGradient.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // io.github.ammaralghifary.blueprint.defaults/SduiGradient.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): io.github.ammaralghifary.blueprint.defaults/SduiGradient // io.github.ammaralghifary.blueprint.defaults/SduiGradient.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, io.github.ammaralghifary.blueprint.defaults/SduiGradient) // io.github.ammaralghifary.blueprint.defaults/SduiGradient.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;io.github.ammaralghifary.blueprint.defaults.SduiGradient){}[0]
+    }
+
+    final object Companion { // io.github.ammaralghifary.blueprint.defaults/SduiGradient.Companion|null[0]
+        final val $childSerializers // io.github.ammaralghifary.blueprint.defaults/SduiGradient.Companion.$childSerializers|{}$childSerializers[0]
+
+        final fun serializer(): kotlinx.serialization/KSerializer<io.github.ammaralghifary.blueprint.defaults/SduiGradient> // io.github.ammaralghifary.blueprint.defaults/SduiGradient.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class io.github.ammaralghifary.blueprint.defaults/SduiGradientStop { // io.github.ammaralghifary.blueprint.defaults/SduiGradientStop|null[0]
+    constructor <init>(kotlin/Float, kotlin/String, kotlin/Float = ...) // io.github.ammaralghifary.blueprint.defaults/SduiGradientStop.<init>|<init>(kotlin.Float;kotlin.String;kotlin.Float){}[0]
+
+    final val alpha // io.github.ammaralghifary.blueprint.defaults/SduiGradientStop.alpha|{}alpha[0]
+        final fun <get-alpha>(): kotlin/Float // io.github.ammaralghifary.blueprint.defaults/SduiGradientStop.alpha.<get-alpha>|<get-alpha>(){}[0]
+    final val color // io.github.ammaralghifary.blueprint.defaults/SduiGradientStop.color|{}color[0]
+        final fun <get-color>(): kotlin/String // io.github.ammaralghifary.blueprint.defaults/SduiGradientStop.color.<get-color>|<get-color>(){}[0]
+    final val offset // io.github.ammaralghifary.blueprint.defaults/SduiGradientStop.offset|{}offset[0]
+        final fun <get-offset>(): kotlin/Float // io.github.ammaralghifary.blueprint.defaults/SduiGradientStop.offset.<get-offset>|<get-offset>(){}[0]
+
+    final fun component1(): kotlin/Float // io.github.ammaralghifary.blueprint.defaults/SduiGradientStop.component1|component1(){}[0]
+    final fun component2(): kotlin/String // io.github.ammaralghifary.blueprint.defaults/SduiGradientStop.component2|component2(){}[0]
+    final fun component3(): kotlin/Float // io.github.ammaralghifary.blueprint.defaults/SduiGradientStop.component3|component3(){}[0]
+    final fun copy(kotlin/Float = ..., kotlin/String = ..., kotlin/Float = ...): io.github.ammaralghifary.blueprint.defaults/SduiGradientStop // io.github.ammaralghifary.blueprint.defaults/SduiGradientStop.copy|copy(kotlin.Float;kotlin.String;kotlin.Float){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.ammaralghifary.blueprint.defaults/SduiGradientStop.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.ammaralghifary.blueprint.defaults/SduiGradientStop.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.ammaralghifary.blueprint.defaults/SduiGradientStop.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<io.github.ammaralghifary.blueprint.defaults/SduiGradientStop> { // io.github.ammaralghifary.blueprint.defaults/SduiGradientStop.$serializer|null[0]
+        final val descriptor // io.github.ammaralghifary.blueprint.defaults/SduiGradientStop.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // io.github.ammaralghifary.blueprint.defaults/SduiGradientStop.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // io.github.ammaralghifary.blueprint.defaults/SduiGradientStop.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): io.github.ammaralghifary.blueprint.defaults/SduiGradientStop // io.github.ammaralghifary.blueprint.defaults/SduiGradientStop.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, io.github.ammaralghifary.blueprint.defaults/SduiGradientStop) // io.github.ammaralghifary.blueprint.defaults/SduiGradientStop.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;io.github.ammaralghifary.blueprint.defaults.SduiGradientStop){}[0]
+    }
+
+    final object Companion { // io.github.ammaralghifary.blueprint.defaults/SduiGradientStop.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<io.github.ammaralghifary.blueprint.defaults/SduiGradientStop> // io.github.ammaralghifary.blueprint.defaults/SduiGradientStop.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class io.github.ammaralghifary.blueprint.defaults/SduiIcon : io.github.ammaralghifary.blueprint.model/SduiComponent, io.github.ammaralghifary.blueprint.model/SduiIdentifiable { // io.github.ammaralghifary.blueprint.defaults/SduiIcon|null[0]
+    constructor <init>(kotlin/String, kotlin/String? = ..., kotlin/String? = ..., io.github.ammaralghifary.blueprint.model/SduiModifier? = ..., kotlin/String? = ...) // io.github.ammaralghifary.blueprint.defaults/SduiIcon.<init>|<init>(kotlin.String;kotlin.String?;kotlin.String?;io.github.ammaralghifary.blueprint.model.SduiModifier?;kotlin.String?){}[0]
 
     final val contentDescription // io.github.ammaralghifary.blueprint.defaults/SduiIcon.contentDescription|{}contentDescription[0]
         final fun <get-contentDescription>(): kotlin/String? // io.github.ammaralghifary.blueprint.defaults/SduiIcon.contentDescription.<get-contentDescription>|<get-contentDescription>(){}[0]
     final val icon // io.github.ammaralghifary.blueprint.defaults/SduiIcon.icon|{}icon[0]
         final fun <get-icon>(): kotlin/String // io.github.ammaralghifary.blueprint.defaults/SduiIcon.icon.<get-icon>|<get-icon>(){}[0]
+    final val id // io.github.ammaralghifary.blueprint.defaults/SduiIcon.id|{}id[0]
+        final fun <get-id>(): kotlin/String? // io.github.ammaralghifary.blueprint.defaults/SduiIcon.id.<get-id>|<get-id>(){}[0]
     final val modifier // io.github.ammaralghifary.blueprint.defaults/SduiIcon.modifier|{}modifier[0]
         final fun <get-modifier>(): io.github.ammaralghifary.blueprint.model/SduiModifier? // io.github.ammaralghifary.blueprint.defaults/SduiIcon.modifier.<get-modifier>|<get-modifier>(){}[0]
     final val tint // io.github.ammaralghifary.blueprint.defaults/SduiIcon.tint|{}tint[0]
@@ -273,7 +362,8 @@ final class io.github.ammaralghifary.blueprint.defaults/SduiIcon : io.github.amm
     final fun component2(): kotlin/String? // io.github.ammaralghifary.blueprint.defaults/SduiIcon.component2|component2(){}[0]
     final fun component3(): kotlin/String? // io.github.ammaralghifary.blueprint.defaults/SduiIcon.component3|component3(){}[0]
     final fun component4(): io.github.ammaralghifary.blueprint.model/SduiModifier? // io.github.ammaralghifary.blueprint.defaults/SduiIcon.component4|component4(){}[0]
-    final fun copy(kotlin/String = ..., kotlin/String? = ..., kotlin/String? = ..., io.github.ammaralghifary.blueprint.model/SduiModifier? = ...): io.github.ammaralghifary.blueprint.defaults/SduiIcon // io.github.ammaralghifary.blueprint.defaults/SduiIcon.copy|copy(kotlin.String;kotlin.String?;kotlin.String?;io.github.ammaralghifary.blueprint.model.SduiModifier?){}[0]
+    final fun component5(): kotlin/String? // io.github.ammaralghifary.blueprint.defaults/SduiIcon.component5|component5(){}[0]
+    final fun copy(kotlin/String = ..., kotlin/String? = ..., kotlin/String? = ..., io.github.ammaralghifary.blueprint.model/SduiModifier? = ..., kotlin/String? = ...): io.github.ammaralghifary.blueprint.defaults/SduiIcon // io.github.ammaralghifary.blueprint.defaults/SduiIcon.copy|copy(kotlin.String;kotlin.String?;kotlin.String?;io.github.ammaralghifary.blueprint.model.SduiModifier?;kotlin.String?){}[0]
     final fun equals(kotlin/Any?): kotlin/Boolean // io.github.ammaralghifary.blueprint.defaults/SduiIcon.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // io.github.ammaralghifary.blueprint.defaults/SduiIcon.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // io.github.ammaralghifary.blueprint.defaults/SduiIcon.toString|toString(){}[0]
@@ -292,8 +382,8 @@ final class io.github.ammaralghifary.blueprint.defaults/SduiIcon : io.github.amm
     }
 }
 
-final class io.github.ammaralghifary.blueprint.defaults/SduiIconButton : io.github.ammaralghifary.blueprint.model/SduiComponent { // io.github.ammaralghifary.blueprint.defaults/SduiIconButton|null[0]
-    constructor <init>(kotlin/String, kotlin/String, io.github.ammaralghifary.blueprint.model/SduiAction? = ..., kotlin/String? = ..., io.github.ammaralghifary.blueprint.model/SduiModifier? = ...) // io.github.ammaralghifary.blueprint.defaults/SduiIconButton.<init>|<init>(kotlin.String;kotlin.String;io.github.ammaralghifary.blueprint.model.SduiAction?;kotlin.String?;io.github.ammaralghifary.blueprint.model.SduiModifier?){}[0]
+final class io.github.ammaralghifary.blueprint.defaults/SduiIconButton : io.github.ammaralghifary.blueprint.model/SduiComponent, io.github.ammaralghifary.blueprint.model/SduiIdentifiable { // io.github.ammaralghifary.blueprint.defaults/SduiIconButton|null[0]
+    constructor <init>(kotlin/String, kotlin/String, io.github.ammaralghifary.blueprint.model/SduiAction? = ..., kotlin/String? = ..., io.github.ammaralghifary.blueprint.model/SduiModifier? = ..., kotlin/String? = ...) // io.github.ammaralghifary.blueprint.defaults/SduiIconButton.<init>|<init>(kotlin.String;kotlin.String;io.github.ammaralghifary.blueprint.model.SduiAction?;kotlin.String?;io.github.ammaralghifary.blueprint.model.SduiModifier?;kotlin.String?){}[0]
 
     final val action // io.github.ammaralghifary.blueprint.defaults/SduiIconButton.action|{}action[0]
         final fun <get-action>(): io.github.ammaralghifary.blueprint.model/SduiAction? // io.github.ammaralghifary.blueprint.defaults/SduiIconButton.action.<get-action>|<get-action>(){}[0]
@@ -301,6 +391,8 @@ final class io.github.ammaralghifary.blueprint.defaults/SduiIconButton : io.gith
         final fun <get-contentDescription>(): kotlin/String // io.github.ammaralghifary.blueprint.defaults/SduiIconButton.contentDescription.<get-contentDescription>|<get-contentDescription>(){}[0]
     final val icon // io.github.ammaralghifary.blueprint.defaults/SduiIconButton.icon|{}icon[0]
         final fun <get-icon>(): kotlin/String // io.github.ammaralghifary.blueprint.defaults/SduiIconButton.icon.<get-icon>|<get-icon>(){}[0]
+    final val id // io.github.ammaralghifary.blueprint.defaults/SduiIconButton.id|{}id[0]
+        final fun <get-id>(): kotlin/String? // io.github.ammaralghifary.blueprint.defaults/SduiIconButton.id.<get-id>|<get-id>(){}[0]
     final val modifier // io.github.ammaralghifary.blueprint.defaults/SduiIconButton.modifier|{}modifier[0]
         final fun <get-modifier>(): io.github.ammaralghifary.blueprint.model/SduiModifier? // io.github.ammaralghifary.blueprint.defaults/SduiIconButton.modifier.<get-modifier>|<get-modifier>(){}[0]
     final val tint // io.github.ammaralghifary.blueprint.defaults/SduiIconButton.tint|{}tint[0]
@@ -311,7 +403,8 @@ final class io.github.ammaralghifary.blueprint.defaults/SduiIconButton : io.gith
     final fun component3(): io.github.ammaralghifary.blueprint.model/SduiAction? // io.github.ammaralghifary.blueprint.defaults/SduiIconButton.component3|component3(){}[0]
     final fun component4(): kotlin/String? // io.github.ammaralghifary.blueprint.defaults/SduiIconButton.component4|component4(){}[0]
     final fun component5(): io.github.ammaralghifary.blueprint.model/SduiModifier? // io.github.ammaralghifary.blueprint.defaults/SduiIconButton.component5|component5(){}[0]
-    final fun copy(kotlin/String = ..., kotlin/String = ..., io.github.ammaralghifary.blueprint.model/SduiAction? = ..., kotlin/String? = ..., io.github.ammaralghifary.blueprint.model/SduiModifier? = ...): io.github.ammaralghifary.blueprint.defaults/SduiIconButton // io.github.ammaralghifary.blueprint.defaults/SduiIconButton.copy|copy(kotlin.String;kotlin.String;io.github.ammaralghifary.blueprint.model.SduiAction?;kotlin.String?;io.github.ammaralghifary.blueprint.model.SduiModifier?){}[0]
+    final fun component6(): kotlin/String? // io.github.ammaralghifary.blueprint.defaults/SduiIconButton.component6|component6(){}[0]
+    final fun copy(kotlin/String = ..., kotlin/String = ..., io.github.ammaralghifary.blueprint.model/SduiAction? = ..., kotlin/String? = ..., io.github.ammaralghifary.blueprint.model/SduiModifier? = ..., kotlin/String? = ...): io.github.ammaralghifary.blueprint.defaults/SduiIconButton // io.github.ammaralghifary.blueprint.defaults/SduiIconButton.copy|copy(kotlin.String;kotlin.String;io.github.ammaralghifary.blueprint.model.SduiAction?;kotlin.String?;io.github.ammaralghifary.blueprint.model.SduiModifier?;kotlin.String?){}[0]
     final fun equals(kotlin/Any?): kotlin/Boolean // io.github.ammaralghifary.blueprint.defaults/SduiIconButton.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // io.github.ammaralghifary.blueprint.defaults/SduiIconButton.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // io.github.ammaralghifary.blueprint.defaults/SduiIconButton.toString|toString(){}[0]
@@ -332,23 +425,38 @@ final class io.github.ammaralghifary.blueprint.defaults/SduiIconButton : io.gith
     }
 }
 
-final class io.github.ammaralghifary.blueprint.defaults/SduiImage : io.github.ammaralghifary.blueprint.model/SduiComponent { // io.github.ammaralghifary.blueprint.defaults/SduiImage|null[0]
-    constructor <init>(kotlin/String, kotlin/String? = ..., kotlin/String? = ..., io.github.ammaralghifary.blueprint.model/SduiModifier? = ...) // io.github.ammaralghifary.blueprint.defaults/SduiImage.<init>|<init>(kotlin.String;kotlin.String?;kotlin.String?;io.github.ammaralghifary.blueprint.model.SduiModifier?){}[0]
+final class io.github.ammaralghifary.blueprint.defaults/SduiImage : io.github.ammaralghifary.blueprint.model/SduiComponent, io.github.ammaralghifary.blueprint.model/SduiIdentifiable { // io.github.ammaralghifary.blueprint.defaults/SduiImage|null[0]
+    constructor <init>(kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ..., io.github.ammaralghifary.blueprint.model/SduiModifier? = ..., kotlin/Float? = ..., kotlin/String? = ..., io.github.ammaralghifary.blueprint.defaults/SduiImageFallback? = ..., kotlin/String? = ..., kotlin/String? = ...) // io.github.ammaralghifary.blueprint.defaults/SduiImage.<init>|<init>(kotlin.String?;kotlin.String?;kotlin.String?;io.github.ammaralghifary.blueprint.model.SduiModifier?;kotlin.Float?;kotlin.String?;io.github.ammaralghifary.blueprint.defaults.SduiImageFallback?;kotlin.String?;kotlin.String?){}[0]
 
+    final val aspectRatio // io.github.ammaralghifary.blueprint.defaults/SduiImage.aspectRatio|{}aspectRatio[0]
+        final fun <get-aspectRatio>(): kotlin/Float? // io.github.ammaralghifary.blueprint.defaults/SduiImage.aspectRatio.<get-aspectRatio>|<get-aspectRatio>(){}[0]
     final val contentDescription // io.github.ammaralghifary.blueprint.defaults/SduiImage.contentDescription|{}contentDescription[0]
         final fun <get-contentDescription>(): kotlin/String? // io.github.ammaralghifary.blueprint.defaults/SduiImage.contentDescription.<get-contentDescription>|<get-contentDescription>(){}[0]
+    final val fallback // io.github.ammaralghifary.blueprint.defaults/SduiImage.fallback|{}fallback[0]
+        final fun <get-fallback>(): io.github.ammaralghifary.blueprint.defaults/SduiImageFallback? // io.github.ammaralghifary.blueprint.defaults/SduiImage.fallback.<get-fallback>|<get-fallback>(){}[0]
+    final val id // io.github.ammaralghifary.blueprint.defaults/SduiImage.id|{}id[0]
+        final fun <get-id>(): kotlin/String? // io.github.ammaralghifary.blueprint.defaults/SduiImage.id.<get-id>|<get-id>(){}[0]
     final val modifier // io.github.ammaralghifary.blueprint.defaults/SduiImage.modifier|{}modifier[0]
         final fun <get-modifier>(): io.github.ammaralghifary.blueprint.model/SduiModifier? // io.github.ammaralghifary.blueprint.defaults/SduiImage.modifier.<get-modifier>|<get-modifier>(){}[0]
+    final val placeholderColor // io.github.ammaralghifary.blueprint.defaults/SduiImage.placeholderColor|{}placeholderColor[0]
+        final fun <get-placeholderColor>(): kotlin/String? // io.github.ammaralghifary.blueprint.defaults/SduiImage.placeholderColor.<get-placeholderColor>|<get-placeholderColor>(){}[0]
     final val scale // io.github.ammaralghifary.blueprint.defaults/SduiImage.scale|{}scale[0]
         final fun <get-scale>(): kotlin/String? // io.github.ammaralghifary.blueprint.defaults/SduiImage.scale.<get-scale>|<get-scale>(){}[0]
+    final val shape // io.github.ammaralghifary.blueprint.defaults/SduiImage.shape|{}shape[0]
+        final fun <get-shape>(): kotlin/String? // io.github.ammaralghifary.blueprint.defaults/SduiImage.shape.<get-shape>|<get-shape>(){}[0]
     final val url // io.github.ammaralghifary.blueprint.defaults/SduiImage.url|{}url[0]
-        final fun <get-url>(): kotlin/String // io.github.ammaralghifary.blueprint.defaults/SduiImage.url.<get-url>|<get-url>(){}[0]
+        final fun <get-url>(): kotlin/String? // io.github.ammaralghifary.blueprint.defaults/SduiImage.url.<get-url>|<get-url>(){}[0]
 
-    final fun component1(): kotlin/String // io.github.ammaralghifary.blueprint.defaults/SduiImage.component1|component1(){}[0]
+    final fun component1(): kotlin/String? // io.github.ammaralghifary.blueprint.defaults/SduiImage.component1|component1(){}[0]
     final fun component2(): kotlin/String? // io.github.ammaralghifary.blueprint.defaults/SduiImage.component2|component2(){}[0]
     final fun component3(): kotlin/String? // io.github.ammaralghifary.blueprint.defaults/SduiImage.component3|component3(){}[0]
     final fun component4(): io.github.ammaralghifary.blueprint.model/SduiModifier? // io.github.ammaralghifary.blueprint.defaults/SduiImage.component4|component4(){}[0]
-    final fun copy(kotlin/String = ..., kotlin/String? = ..., kotlin/String? = ..., io.github.ammaralghifary.blueprint.model/SduiModifier? = ...): io.github.ammaralghifary.blueprint.defaults/SduiImage // io.github.ammaralghifary.blueprint.defaults/SduiImage.copy|copy(kotlin.String;kotlin.String?;kotlin.String?;io.github.ammaralghifary.blueprint.model.SduiModifier?){}[0]
+    final fun component5(): kotlin/Float? // io.github.ammaralghifary.blueprint.defaults/SduiImage.component5|component5(){}[0]
+    final fun component6(): kotlin/String? // io.github.ammaralghifary.blueprint.defaults/SduiImage.component6|component6(){}[0]
+    final fun component7(): io.github.ammaralghifary.blueprint.defaults/SduiImageFallback? // io.github.ammaralghifary.blueprint.defaults/SduiImage.component7|component7(){}[0]
+    final fun component8(): kotlin/String? // io.github.ammaralghifary.blueprint.defaults/SduiImage.component8|component8(){}[0]
+    final fun component9(): kotlin/String? // io.github.ammaralghifary.blueprint.defaults/SduiImage.component9|component9(){}[0]
+    final fun copy(kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ..., io.github.ammaralghifary.blueprint.model/SduiModifier? = ..., kotlin/Float? = ..., kotlin/String? = ..., io.github.ammaralghifary.blueprint.defaults/SduiImageFallback? = ..., kotlin/String? = ..., kotlin/String? = ...): io.github.ammaralghifary.blueprint.defaults/SduiImage // io.github.ammaralghifary.blueprint.defaults/SduiImage.copy|copy(kotlin.String?;kotlin.String?;kotlin.String?;io.github.ammaralghifary.blueprint.model.SduiModifier?;kotlin.Float?;kotlin.String?;io.github.ammaralghifary.blueprint.defaults.SduiImageFallback?;kotlin.String?;kotlin.String?){}[0]
     final fun equals(kotlin/Any?): kotlin/Boolean // io.github.ammaralghifary.blueprint.defaults/SduiImage.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // io.github.ammaralghifary.blueprint.defaults/SduiImage.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // io.github.ammaralghifary.blueprint.defaults/SduiImage.toString|toString(){}[0]
@@ -367,11 +475,47 @@ final class io.github.ammaralghifary.blueprint.defaults/SduiImage : io.github.am
     }
 }
 
-final class io.github.ammaralghifary.blueprint.defaults/SduiList : io.github.ammaralghifary.blueprint.model/SduiComponent { // io.github.ammaralghifary.blueprint.defaults/SduiList|null[0]
-    constructor <init>(kotlin.collections/List<io.github.ammaralghifary.blueprint.model/SduiComponent> = ..., kotlin/String? = ..., kotlin/Int? = ..., io.github.ammaralghifary.blueprint.model/SduiModifier? = ...) // io.github.ammaralghifary.blueprint.defaults/SduiList.<init>|<init>(kotlin.collections.List<io.github.ammaralghifary.blueprint.model.SduiComponent>;kotlin.String?;kotlin.Int?;io.github.ammaralghifary.blueprint.model.SduiModifier?){}[0]
+final class io.github.ammaralghifary.blueprint.defaults/SduiImageFallback { // io.github.ammaralghifary.blueprint.defaults/SduiImageFallback|null[0]
+    constructor <init>(kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ...) // io.github.ammaralghifary.blueprint.defaults/SduiImageFallback.<init>|<init>(kotlin.String?;kotlin.String?;kotlin.String?){}[0]
+
+    final val color // io.github.ammaralghifary.blueprint.defaults/SduiImageFallback.color|{}color[0]
+        final fun <get-color>(): kotlin/String? // io.github.ammaralghifary.blueprint.defaults/SduiImageFallback.color.<get-color>|<get-color>(){}[0]
+    final val icon // io.github.ammaralghifary.blueprint.defaults/SduiImageFallback.icon|{}icon[0]
+        final fun <get-icon>(): kotlin/String? // io.github.ammaralghifary.blueprint.defaults/SduiImageFallback.icon.<get-icon>|<get-icon>(){}[0]
+    final val text // io.github.ammaralghifary.blueprint.defaults/SduiImageFallback.text|{}text[0]
+        final fun <get-text>(): kotlin/String? // io.github.ammaralghifary.blueprint.defaults/SduiImageFallback.text.<get-text>|<get-text>(){}[0]
+
+    final fun component1(): kotlin/String? // io.github.ammaralghifary.blueprint.defaults/SduiImageFallback.component1|component1(){}[0]
+    final fun component2(): kotlin/String? // io.github.ammaralghifary.blueprint.defaults/SduiImageFallback.component2|component2(){}[0]
+    final fun component3(): kotlin/String? // io.github.ammaralghifary.blueprint.defaults/SduiImageFallback.component3|component3(){}[0]
+    final fun copy(kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ...): io.github.ammaralghifary.blueprint.defaults/SduiImageFallback // io.github.ammaralghifary.blueprint.defaults/SduiImageFallback.copy|copy(kotlin.String?;kotlin.String?;kotlin.String?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.ammaralghifary.blueprint.defaults/SduiImageFallback.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.ammaralghifary.blueprint.defaults/SduiImageFallback.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.ammaralghifary.blueprint.defaults/SduiImageFallback.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<io.github.ammaralghifary.blueprint.defaults/SduiImageFallback> { // io.github.ammaralghifary.blueprint.defaults/SduiImageFallback.$serializer|null[0]
+        final val descriptor // io.github.ammaralghifary.blueprint.defaults/SduiImageFallback.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // io.github.ammaralghifary.blueprint.defaults/SduiImageFallback.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // io.github.ammaralghifary.blueprint.defaults/SduiImageFallback.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): io.github.ammaralghifary.blueprint.defaults/SduiImageFallback // io.github.ammaralghifary.blueprint.defaults/SduiImageFallback.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, io.github.ammaralghifary.blueprint.defaults/SduiImageFallback) // io.github.ammaralghifary.blueprint.defaults/SduiImageFallback.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;io.github.ammaralghifary.blueprint.defaults.SduiImageFallback){}[0]
+    }
+
+    final object Companion { // io.github.ammaralghifary.blueprint.defaults/SduiImageFallback.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<io.github.ammaralghifary.blueprint.defaults/SduiImageFallback> // io.github.ammaralghifary.blueprint.defaults/SduiImageFallback.Companion.serializer|serializer(){}[0]
+    }
+}
+
+final class io.github.ammaralghifary.blueprint.defaults/SduiList : io.github.ammaralghifary.blueprint.model/SduiComponent, io.github.ammaralghifary.blueprint.model/SduiIdentifiable { // io.github.ammaralghifary.blueprint.defaults/SduiList|null[0]
+    constructor <init>(kotlin.collections/List<io.github.ammaralghifary.blueprint.model/SduiComponent> = ..., kotlin/String? = ..., kotlin/Int? = ..., io.github.ammaralghifary.blueprint.model/SduiModifier? = ..., io.github.ammaralghifary.blueprint.model/SduiPadding? = ..., kotlin/String? = ...) // io.github.ammaralghifary.blueprint.defaults/SduiList.<init>|<init>(kotlin.collections.List<io.github.ammaralghifary.blueprint.model.SduiComponent>;kotlin.String?;kotlin.Int?;io.github.ammaralghifary.blueprint.model.SduiModifier?;io.github.ammaralghifary.blueprint.model.SduiPadding?;kotlin.String?){}[0]
 
     final val children // io.github.ammaralghifary.blueprint.defaults/SduiList.children|{}children[0]
         final fun <get-children>(): kotlin.collections/List<io.github.ammaralghifary.blueprint.model/SduiComponent> // io.github.ammaralghifary.blueprint.defaults/SduiList.children.<get-children>|<get-children>(){}[0]
+    final val contentPadding // io.github.ammaralghifary.blueprint.defaults/SduiList.contentPadding|{}contentPadding[0]
+        final fun <get-contentPadding>(): io.github.ammaralghifary.blueprint.model/SduiPadding? // io.github.ammaralghifary.blueprint.defaults/SduiList.contentPadding.<get-contentPadding>|<get-contentPadding>(){}[0]
+    final val id // io.github.ammaralghifary.blueprint.defaults/SduiList.id|{}id[0]
+        final fun <get-id>(): kotlin/String? // io.github.ammaralghifary.blueprint.defaults/SduiList.id.<get-id>|<get-id>(){}[0]
     final val modifier // io.github.ammaralghifary.blueprint.defaults/SduiList.modifier|{}modifier[0]
         final fun <get-modifier>(): io.github.ammaralghifary.blueprint.model/SduiModifier? // io.github.ammaralghifary.blueprint.defaults/SduiList.modifier.<get-modifier>|<get-modifier>(){}[0]
     final val orientation // io.github.ammaralghifary.blueprint.defaults/SduiList.orientation|{}orientation[0]
@@ -383,7 +527,9 @@ final class io.github.ammaralghifary.blueprint.defaults/SduiList : io.github.amm
     final fun component2(): kotlin/String? // io.github.ammaralghifary.blueprint.defaults/SduiList.component2|component2(){}[0]
     final fun component3(): kotlin/Int? // io.github.ammaralghifary.blueprint.defaults/SduiList.component3|component3(){}[0]
     final fun component4(): io.github.ammaralghifary.blueprint.model/SduiModifier? // io.github.ammaralghifary.blueprint.defaults/SduiList.component4|component4(){}[0]
-    final fun copy(kotlin.collections/List<io.github.ammaralghifary.blueprint.model/SduiComponent> = ..., kotlin/String? = ..., kotlin/Int? = ..., io.github.ammaralghifary.blueprint.model/SduiModifier? = ...): io.github.ammaralghifary.blueprint.defaults/SduiList // io.github.ammaralghifary.blueprint.defaults/SduiList.copy|copy(kotlin.collections.List<io.github.ammaralghifary.blueprint.model.SduiComponent>;kotlin.String?;kotlin.Int?;io.github.ammaralghifary.blueprint.model.SduiModifier?){}[0]
+    final fun component5(): io.github.ammaralghifary.blueprint.model/SduiPadding? // io.github.ammaralghifary.blueprint.defaults/SduiList.component5|component5(){}[0]
+    final fun component6(): kotlin/String? // io.github.ammaralghifary.blueprint.defaults/SduiList.component6|component6(){}[0]
+    final fun copy(kotlin.collections/List<io.github.ammaralghifary.blueprint.model/SduiComponent> = ..., kotlin/String? = ..., kotlin/Int? = ..., io.github.ammaralghifary.blueprint.model/SduiModifier? = ..., io.github.ammaralghifary.blueprint.model/SduiPadding? = ..., kotlin/String? = ...): io.github.ammaralghifary.blueprint.defaults/SduiList // io.github.ammaralghifary.blueprint.defaults/SduiList.copy|copy(kotlin.collections.List<io.github.ammaralghifary.blueprint.model.SduiComponent>;kotlin.String?;kotlin.Int?;io.github.ammaralghifary.blueprint.model.SduiModifier?;io.github.ammaralghifary.blueprint.model.SduiPadding?;kotlin.String?){}[0]
     final fun equals(kotlin/Any?): kotlin/Boolean // io.github.ammaralghifary.blueprint.defaults/SduiList.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // io.github.ammaralghifary.blueprint.defaults/SduiList.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // io.github.ammaralghifary.blueprint.defaults/SduiList.toString|toString(){}[0]
@@ -404,20 +550,23 @@ final class io.github.ammaralghifary.blueprint.defaults/SduiList : io.github.amm
     }
 }
 
-final class io.github.ammaralghifary.blueprint.defaults/SduiRow : io.github.ammaralghifary.blueprint.model/SduiComponent { // io.github.ammaralghifary.blueprint.defaults/SduiRow|null[0]
-    constructor <init>(kotlin.collections/List<io.github.ammaralghifary.blueprint.model/SduiComponent> = ..., kotlin/String? = ..., io.github.ammaralghifary.blueprint.model/SduiModifier? = ...) // io.github.ammaralghifary.blueprint.defaults/SduiRow.<init>|<init>(kotlin.collections.List<io.github.ammaralghifary.blueprint.model.SduiComponent>;kotlin.String?;io.github.ammaralghifary.blueprint.model.SduiModifier?){}[0]
+final class io.github.ammaralghifary.blueprint.defaults/SduiRow : io.github.ammaralghifary.blueprint.model/SduiComponent, io.github.ammaralghifary.blueprint.model/SduiIdentifiable { // io.github.ammaralghifary.blueprint.defaults/SduiRow|null[0]
+    constructor <init>(kotlin.collections/List<io.github.ammaralghifary.blueprint.model/SduiComponent> = ..., kotlin/String? = ..., io.github.ammaralghifary.blueprint.model/SduiModifier? = ..., kotlin/String? = ...) // io.github.ammaralghifary.blueprint.defaults/SduiRow.<init>|<init>(kotlin.collections.List<io.github.ammaralghifary.blueprint.model.SduiComponent>;kotlin.String?;io.github.ammaralghifary.blueprint.model.SduiModifier?;kotlin.String?){}[0]
 
     final val arrangement // io.github.ammaralghifary.blueprint.defaults/SduiRow.arrangement|{}arrangement[0]
         final fun <get-arrangement>(): kotlin/String? // io.github.ammaralghifary.blueprint.defaults/SduiRow.arrangement.<get-arrangement>|<get-arrangement>(){}[0]
     final val children // io.github.ammaralghifary.blueprint.defaults/SduiRow.children|{}children[0]
         final fun <get-children>(): kotlin.collections/List<io.github.ammaralghifary.blueprint.model/SduiComponent> // io.github.ammaralghifary.blueprint.defaults/SduiRow.children.<get-children>|<get-children>(){}[0]
+    final val id // io.github.ammaralghifary.blueprint.defaults/SduiRow.id|{}id[0]
+        final fun <get-id>(): kotlin/String? // io.github.ammaralghifary.blueprint.defaults/SduiRow.id.<get-id>|<get-id>(){}[0]
     final val modifier // io.github.ammaralghifary.blueprint.defaults/SduiRow.modifier|{}modifier[0]
         final fun <get-modifier>(): io.github.ammaralghifary.blueprint.model/SduiModifier? // io.github.ammaralghifary.blueprint.defaults/SduiRow.modifier.<get-modifier>|<get-modifier>(){}[0]
 
     final fun component1(): kotlin.collections/List<io.github.ammaralghifary.blueprint.model/SduiComponent> // io.github.ammaralghifary.blueprint.defaults/SduiRow.component1|component1(){}[0]
     final fun component2(): kotlin/String? // io.github.ammaralghifary.blueprint.defaults/SduiRow.component2|component2(){}[0]
     final fun component3(): io.github.ammaralghifary.blueprint.model/SduiModifier? // io.github.ammaralghifary.blueprint.defaults/SduiRow.component3|component3(){}[0]
-    final fun copy(kotlin.collections/List<io.github.ammaralghifary.blueprint.model/SduiComponent> = ..., kotlin/String? = ..., io.github.ammaralghifary.blueprint.model/SduiModifier? = ...): io.github.ammaralghifary.blueprint.defaults/SduiRow // io.github.ammaralghifary.blueprint.defaults/SduiRow.copy|copy(kotlin.collections.List<io.github.ammaralghifary.blueprint.model.SduiComponent>;kotlin.String?;io.github.ammaralghifary.blueprint.model.SduiModifier?){}[0]
+    final fun component4(): kotlin/String? // io.github.ammaralghifary.blueprint.defaults/SduiRow.component4|component4(){}[0]
+    final fun copy(kotlin.collections/List<io.github.ammaralghifary.blueprint.model/SduiComponent> = ..., kotlin/String? = ..., io.github.ammaralghifary.blueprint.model/SduiModifier? = ..., kotlin/String? = ...): io.github.ammaralghifary.blueprint.defaults/SduiRow // io.github.ammaralghifary.blueprint.defaults/SduiRow.copy|copy(kotlin.collections.List<io.github.ammaralghifary.blueprint.model.SduiComponent>;kotlin.String?;io.github.ammaralghifary.blueprint.model.SduiModifier?;kotlin.String?){}[0]
     final fun equals(kotlin/Any?): kotlin/Boolean // io.github.ammaralghifary.blueprint.defaults/SduiRow.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // io.github.ammaralghifary.blueprint.defaults/SduiRow.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // io.github.ammaralghifary.blueprint.defaults/SduiRow.toString|toString(){}[0]
@@ -438,9 +587,11 @@ final class io.github.ammaralghifary.blueprint.defaults/SduiRow : io.github.amma
     }
 }
 
-final class io.github.ammaralghifary.blueprint.defaults/SduiSpacer : io.github.ammaralghifary.blueprint.model/SduiComponent { // io.github.ammaralghifary.blueprint.defaults/SduiSpacer|null[0]
-    constructor <init>(kotlin/Int? = ..., io.github.ammaralghifary.blueprint.model/SduiModifier? = ...) // io.github.ammaralghifary.blueprint.defaults/SduiSpacer.<init>|<init>(kotlin.Int?;io.github.ammaralghifary.blueprint.model.SduiModifier?){}[0]
+final class io.github.ammaralghifary.blueprint.defaults/SduiSpacer : io.github.ammaralghifary.blueprint.model/SduiComponent, io.github.ammaralghifary.blueprint.model/SduiIdentifiable { // io.github.ammaralghifary.blueprint.defaults/SduiSpacer|null[0]
+    constructor <init>(kotlin/Int? = ..., io.github.ammaralghifary.blueprint.model/SduiModifier? = ..., kotlin/String? = ...) // io.github.ammaralghifary.blueprint.defaults/SduiSpacer.<init>|<init>(kotlin.Int?;io.github.ammaralghifary.blueprint.model.SduiModifier?;kotlin.String?){}[0]
 
+    final val id // io.github.ammaralghifary.blueprint.defaults/SduiSpacer.id|{}id[0]
+        final fun <get-id>(): kotlin/String? // io.github.ammaralghifary.blueprint.defaults/SduiSpacer.id.<get-id>|<get-id>(){}[0]
     final val modifier // io.github.ammaralghifary.blueprint.defaults/SduiSpacer.modifier|{}modifier[0]
         final fun <get-modifier>(): io.github.ammaralghifary.blueprint.model/SduiModifier? // io.github.ammaralghifary.blueprint.defaults/SduiSpacer.modifier.<get-modifier>|<get-modifier>(){}[0]
     final val size // io.github.ammaralghifary.blueprint.defaults/SduiSpacer.size|{}size[0]
@@ -448,7 +599,8 @@ final class io.github.ammaralghifary.blueprint.defaults/SduiSpacer : io.github.a
 
     final fun component1(): kotlin/Int? // io.github.ammaralghifary.blueprint.defaults/SduiSpacer.component1|component1(){}[0]
     final fun component2(): io.github.ammaralghifary.blueprint.model/SduiModifier? // io.github.ammaralghifary.blueprint.defaults/SduiSpacer.component2|component2(){}[0]
-    final fun copy(kotlin/Int? = ..., io.github.ammaralghifary.blueprint.model/SduiModifier? = ...): io.github.ammaralghifary.blueprint.defaults/SduiSpacer // io.github.ammaralghifary.blueprint.defaults/SduiSpacer.copy|copy(kotlin.Int?;io.github.ammaralghifary.blueprint.model.SduiModifier?){}[0]
+    final fun component3(): kotlin/String? // io.github.ammaralghifary.blueprint.defaults/SduiSpacer.component3|component3(){}[0]
+    final fun copy(kotlin/Int? = ..., io.github.ammaralghifary.blueprint.model/SduiModifier? = ..., kotlin/String? = ...): io.github.ammaralghifary.blueprint.defaults/SduiSpacer // io.github.ammaralghifary.blueprint.defaults/SduiSpacer.copy|copy(kotlin.Int?;io.github.ammaralghifary.blueprint.model.SduiModifier?;kotlin.String?){}[0]
     final fun equals(kotlin/Any?): kotlin/Boolean // io.github.ammaralghifary.blueprint.defaults/SduiSpacer.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // io.github.ammaralghifary.blueprint.defaults/SduiSpacer.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // io.github.ammaralghifary.blueprint.defaults/SduiSpacer.toString|toString(){}[0]
@@ -467,11 +619,13 @@ final class io.github.ammaralghifary.blueprint.defaults/SduiSpacer : io.github.a
     }
 }
 
-final class io.github.ammaralghifary.blueprint.defaults/SduiText : io.github.ammaralghifary.blueprint.model/SduiComponent { // io.github.ammaralghifary.blueprint.defaults/SduiText|null[0]
-    constructor <init>(kotlin/String, kotlin/String? = ..., kotlin/Int? = ..., kotlin/String? = ..., io.github.ammaralghifary.blueprint.model/SduiModifier? = ...) // io.github.ammaralghifary.blueprint.defaults/SduiText.<init>|<init>(kotlin.String;kotlin.String?;kotlin.Int?;kotlin.String?;io.github.ammaralghifary.blueprint.model.SduiModifier?){}[0]
+final class io.github.ammaralghifary.blueprint.defaults/SduiText : io.github.ammaralghifary.blueprint.model/SduiComponent, io.github.ammaralghifary.blueprint.model/SduiIdentifiable { // io.github.ammaralghifary.blueprint.defaults/SduiText|null[0]
+    constructor <init>(kotlin/String, kotlin/String? = ..., kotlin/Int? = ..., kotlin/String? = ..., io.github.ammaralghifary.blueprint.model/SduiModifier? = ..., kotlin/String? = ...) // io.github.ammaralghifary.blueprint.defaults/SduiText.<init>|<init>(kotlin.String;kotlin.String?;kotlin.Int?;kotlin.String?;io.github.ammaralghifary.blueprint.model.SduiModifier?;kotlin.String?){}[0]
 
     final val align // io.github.ammaralghifary.blueprint.defaults/SduiText.align|{}align[0]
         final fun <get-align>(): kotlin/String? // io.github.ammaralghifary.blueprint.defaults/SduiText.align.<get-align>|<get-align>(){}[0]
+    final val id // io.github.ammaralghifary.blueprint.defaults/SduiText.id|{}id[0]
+        final fun <get-id>(): kotlin/String? // io.github.ammaralghifary.blueprint.defaults/SduiText.id.<get-id>|<get-id>(){}[0]
     final val maxLines // io.github.ammaralghifary.blueprint.defaults/SduiText.maxLines|{}maxLines[0]
         final fun <get-maxLines>(): kotlin/Int? // io.github.ammaralghifary.blueprint.defaults/SduiText.maxLines.<get-maxLines>|<get-maxLines>(){}[0]
     final val modifier // io.github.ammaralghifary.blueprint.defaults/SduiText.modifier|{}modifier[0]
@@ -486,7 +640,8 @@ final class io.github.ammaralghifary.blueprint.defaults/SduiText : io.github.amm
     final fun component3(): kotlin/Int? // io.github.ammaralghifary.blueprint.defaults/SduiText.component3|component3(){}[0]
     final fun component4(): kotlin/String? // io.github.ammaralghifary.blueprint.defaults/SduiText.component4|component4(){}[0]
     final fun component5(): io.github.ammaralghifary.blueprint.model/SduiModifier? // io.github.ammaralghifary.blueprint.defaults/SduiText.component5|component5(){}[0]
-    final fun copy(kotlin/String = ..., kotlin/String? = ..., kotlin/Int? = ..., kotlin/String? = ..., io.github.ammaralghifary.blueprint.model/SduiModifier? = ...): io.github.ammaralghifary.blueprint.defaults/SduiText // io.github.ammaralghifary.blueprint.defaults/SduiText.copy|copy(kotlin.String;kotlin.String?;kotlin.Int?;kotlin.String?;io.github.ammaralghifary.blueprint.model.SduiModifier?){}[0]
+    final fun component6(): kotlin/String? // io.github.ammaralghifary.blueprint.defaults/SduiText.component6|component6(){}[0]
+    final fun copy(kotlin/String = ..., kotlin/String? = ..., kotlin/Int? = ..., kotlin/String? = ..., io.github.ammaralghifary.blueprint.model/SduiModifier? = ..., kotlin/String? = ...): io.github.ammaralghifary.blueprint.defaults/SduiText // io.github.ammaralghifary.blueprint.defaults/SduiText.copy|copy(kotlin.String;kotlin.String?;kotlin.Int?;kotlin.String?;io.github.ammaralghifary.blueprint.model.SduiModifier?;kotlin.String?){}[0]
     final fun equals(kotlin/Any?): kotlin/Boolean // io.github.ammaralghifary.blueprint.defaults/SduiText.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // io.github.ammaralghifary.blueprint.defaults/SduiText.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // io.github.ammaralghifary.blueprint.defaults/SduiText.toString|toString(){}[0]
@@ -505,10 +660,61 @@ final class io.github.ammaralghifary.blueprint.defaults/SduiText : io.github.amm
     }
 }
 
+final class io.github.ammaralghifary.blueprint.defaults/SduiTopBar : io.github.ammaralghifary.blueprint.model/SduiComponent, io.github.ammaralghifary.blueprint.model/SduiIdentifiable { // io.github.ammaralghifary.blueprint.defaults/SduiTopBar|null[0]
+    constructor <init>(io.github.ammaralghifary.blueprint.model/SduiComponent? = ..., io.github.ammaralghifary.blueprint.model/SduiComponent? = ..., kotlin.collections/List<io.github.ammaralghifary.blueprint.model/SduiComponent> = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ..., io.github.ammaralghifary.blueprint.model/SduiModifier? = ..., kotlin/String? = ...) // io.github.ammaralghifary.blueprint.defaults/SduiTopBar.<init>|<init>(io.github.ammaralghifary.blueprint.model.SduiComponent?;io.github.ammaralghifary.blueprint.model.SduiComponent?;kotlin.collections.List<io.github.ammaralghifary.blueprint.model.SduiComponent>;kotlin.String?;kotlin.String?;kotlin.String?;io.github.ammaralghifary.blueprint.model.SduiModifier?;kotlin.String?){}[0]
+
+    final val actions // io.github.ammaralghifary.blueprint.defaults/SduiTopBar.actions|{}actions[0]
+        final fun <get-actions>(): kotlin.collections/List<io.github.ammaralghifary.blueprint.model/SduiComponent> // io.github.ammaralghifary.blueprint.defaults/SduiTopBar.actions.<get-actions>|<get-actions>(){}[0]
+    final val alignment // io.github.ammaralghifary.blueprint.defaults/SduiTopBar.alignment|{}alignment[0]
+        final fun <get-alignment>(): kotlin/String? // io.github.ammaralghifary.blueprint.defaults/SduiTopBar.alignment.<get-alignment>|<get-alignment>(){}[0]
+    final val backgroundColor // io.github.ammaralghifary.blueprint.defaults/SduiTopBar.backgroundColor|{}backgroundColor[0]
+        final fun <get-backgroundColor>(): kotlin/String? // io.github.ammaralghifary.blueprint.defaults/SduiTopBar.backgroundColor.<get-backgroundColor>|<get-backgroundColor>(){}[0]
+    final val contentColor // io.github.ammaralghifary.blueprint.defaults/SduiTopBar.contentColor|{}contentColor[0]
+        final fun <get-contentColor>(): kotlin/String? // io.github.ammaralghifary.blueprint.defaults/SduiTopBar.contentColor.<get-contentColor>|<get-contentColor>(){}[0]
+    final val id // io.github.ammaralghifary.blueprint.defaults/SduiTopBar.id|{}id[0]
+        final fun <get-id>(): kotlin/String? // io.github.ammaralghifary.blueprint.defaults/SduiTopBar.id.<get-id>|<get-id>(){}[0]
+    final val modifier // io.github.ammaralghifary.blueprint.defaults/SduiTopBar.modifier|{}modifier[0]
+        final fun <get-modifier>(): io.github.ammaralghifary.blueprint.model/SduiModifier? // io.github.ammaralghifary.blueprint.defaults/SduiTopBar.modifier.<get-modifier>|<get-modifier>(){}[0]
+    final val navigationIcon // io.github.ammaralghifary.blueprint.defaults/SduiTopBar.navigationIcon|{}navigationIcon[0]
+        final fun <get-navigationIcon>(): io.github.ammaralghifary.blueprint.model/SduiComponent? // io.github.ammaralghifary.blueprint.defaults/SduiTopBar.navigationIcon.<get-navigationIcon>|<get-navigationIcon>(){}[0]
+    final val title // io.github.ammaralghifary.blueprint.defaults/SduiTopBar.title|{}title[0]
+        final fun <get-title>(): io.github.ammaralghifary.blueprint.model/SduiComponent? // io.github.ammaralghifary.blueprint.defaults/SduiTopBar.title.<get-title>|<get-title>(){}[0]
+
+    final fun component1(): io.github.ammaralghifary.blueprint.model/SduiComponent? // io.github.ammaralghifary.blueprint.defaults/SduiTopBar.component1|component1(){}[0]
+    final fun component2(): io.github.ammaralghifary.blueprint.model/SduiComponent? // io.github.ammaralghifary.blueprint.defaults/SduiTopBar.component2|component2(){}[0]
+    final fun component3(): kotlin.collections/List<io.github.ammaralghifary.blueprint.model/SduiComponent> // io.github.ammaralghifary.blueprint.defaults/SduiTopBar.component3|component3(){}[0]
+    final fun component4(): kotlin/String? // io.github.ammaralghifary.blueprint.defaults/SduiTopBar.component4|component4(){}[0]
+    final fun component5(): kotlin/String? // io.github.ammaralghifary.blueprint.defaults/SduiTopBar.component5|component5(){}[0]
+    final fun component6(): kotlin/String? // io.github.ammaralghifary.blueprint.defaults/SduiTopBar.component6|component6(){}[0]
+    final fun component7(): io.github.ammaralghifary.blueprint.model/SduiModifier? // io.github.ammaralghifary.blueprint.defaults/SduiTopBar.component7|component7(){}[0]
+    final fun component8(): kotlin/String? // io.github.ammaralghifary.blueprint.defaults/SduiTopBar.component8|component8(){}[0]
+    final fun copy(io.github.ammaralghifary.blueprint.model/SduiComponent? = ..., io.github.ammaralghifary.blueprint.model/SduiComponent? = ..., kotlin.collections/List<io.github.ammaralghifary.blueprint.model/SduiComponent> = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ..., io.github.ammaralghifary.blueprint.model/SduiModifier? = ..., kotlin/String? = ...): io.github.ammaralghifary.blueprint.defaults/SduiTopBar // io.github.ammaralghifary.blueprint.defaults/SduiTopBar.copy|copy(io.github.ammaralghifary.blueprint.model.SduiComponent?;io.github.ammaralghifary.blueprint.model.SduiComponent?;kotlin.collections.List<io.github.ammaralghifary.blueprint.model.SduiComponent>;kotlin.String?;kotlin.String?;kotlin.String?;io.github.ammaralghifary.blueprint.model.SduiModifier?;kotlin.String?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.ammaralghifary.blueprint.defaults/SduiTopBar.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.ammaralghifary.blueprint.defaults/SduiTopBar.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.ammaralghifary.blueprint.defaults/SduiTopBar.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<io.github.ammaralghifary.blueprint.defaults/SduiTopBar> { // io.github.ammaralghifary.blueprint.defaults/SduiTopBar.$serializer|null[0]
+        final val descriptor // io.github.ammaralghifary.blueprint.defaults/SduiTopBar.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // io.github.ammaralghifary.blueprint.defaults/SduiTopBar.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // io.github.ammaralghifary.blueprint.defaults/SduiTopBar.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): io.github.ammaralghifary.blueprint.defaults/SduiTopBar // io.github.ammaralghifary.blueprint.defaults/SduiTopBar.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, io.github.ammaralghifary.blueprint.defaults/SduiTopBar) // io.github.ammaralghifary.blueprint.defaults/SduiTopBar.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;io.github.ammaralghifary.blueprint.defaults.SduiTopBar){}[0]
+    }
+
+    final object Companion { // io.github.ammaralghifary.blueprint.defaults/SduiTopBar.Companion|null[0]
+        final val $childSerializers // io.github.ammaralghifary.blueprint.defaults/SduiTopBar.Companion.$childSerializers|{}$childSerializers[0]
+
+        final fun serializer(): kotlinx.serialization/KSerializer<io.github.ammaralghifary.blueprint.defaults/SduiTopBar> // io.github.ammaralghifary.blueprint.defaults/SduiTopBar.Companion.serializer|serializer(){}[0]
+    }
+}
+
 final val io.github.ammaralghifary.blueprint.defaults/DefaultSduiRegistry // io.github.ammaralghifary.blueprint.defaults/DefaultSduiRegistry|{}DefaultSduiRegistry[0]
     final fun <get-DefaultSduiRegistry>(): io.github.ammaralghifary.blueprint.registry/SduiRegistry // io.github.ammaralghifary.blueprint.defaults/DefaultSduiRegistry.<get-DefaultSduiRegistry>|<get-DefaultSduiRegistry>(){}[0]
 final val io.github.ammaralghifary.blueprint.defaults/LocalSduiIcons // io.github.ammaralghifary.blueprint.defaults/LocalSduiIcons|{}LocalSduiIcons[0]
     final fun <get-LocalSduiIcons>(): androidx.compose.runtime/ProvidableCompositionLocal<kotlin.collections/Map<kotlin/String, androidx.compose.ui.graphics.vector/ImageVector>> // io.github.ammaralghifary.blueprint.defaults/LocalSduiIcons.<get-LocalSduiIcons>|<get-LocalSduiIcons>(){}[0]
+final val io.github.ammaralghifary.blueprint.defaults/LocalSduiShowNavigationIcon // io.github.ammaralghifary.blueprint.defaults/LocalSduiShowNavigationIcon|{}LocalSduiShowNavigationIcon[0]
+    final fun <get-LocalSduiShowNavigationIcon>(): androidx.compose.runtime/ProvidableCompositionLocal<kotlin/Boolean> // io.github.ammaralghifary.blueprint.defaults/LocalSduiShowNavigationIcon.<get-LocalSduiShowNavigationIcon>|<get-LocalSduiShowNavigationIcon>(){}[0]
 final val io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiBox$stableprop // io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiBox$stableprop|#static{}io_github_ammaralghifary_blueprint_defaults_SduiBox$stableprop[0]
 final val io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiBox_$serializer$stableprop // io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiBox_$serializer$stableprop|#static{}io_github_ammaralghifary_blueprint_defaults_SduiBox_$serializer$stableprop[0]
 final val io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiButton$stableprop // io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiButton$stableprop|#static{}io_github_ammaralghifary_blueprint_defaults_SduiButton$stableprop[0]
@@ -523,11 +729,17 @@ final val io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_b
 final val io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiDialog_$serializer$stableprop // io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiDialog_$serializer$stableprop|#static{}io_github_ammaralghifary_blueprint_defaults_SduiDialog_$serializer$stableprop[0]
 final val io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiDivider$stableprop // io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiDivider$stableprop|#static{}io_github_ammaralghifary_blueprint_defaults_SduiDivider$stableprop[0]
 final val io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiDivider_$serializer$stableprop // io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiDivider_$serializer$stableprop|#static{}io_github_ammaralghifary_blueprint_defaults_SduiDivider_$serializer$stableprop[0]
+final val io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiGradient$stableprop // io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiGradient$stableprop|#static{}io_github_ammaralghifary_blueprint_defaults_SduiGradient$stableprop[0]
+final val io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiGradientStop$stableprop // io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiGradientStop$stableprop|#static{}io_github_ammaralghifary_blueprint_defaults_SduiGradientStop$stableprop[0]
+final val io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiGradientStop_$serializer$stableprop // io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiGradientStop_$serializer$stableprop|#static{}io_github_ammaralghifary_blueprint_defaults_SduiGradientStop_$serializer$stableprop[0]
+final val io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiGradient_$serializer$stableprop // io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiGradient_$serializer$stableprop|#static{}io_github_ammaralghifary_blueprint_defaults_SduiGradient_$serializer$stableprop[0]
 final val io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiIcon$stableprop // io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiIcon$stableprop|#static{}io_github_ammaralghifary_blueprint_defaults_SduiIcon$stableprop[0]
 final val io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiIconButton$stableprop // io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiIconButton$stableprop|#static{}io_github_ammaralghifary_blueprint_defaults_SduiIconButton$stableprop[0]
 final val io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiIconButton_$serializer$stableprop // io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiIconButton_$serializer$stableprop|#static{}io_github_ammaralghifary_blueprint_defaults_SduiIconButton_$serializer$stableprop[0]
 final val io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiIcon_$serializer$stableprop // io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiIcon_$serializer$stableprop|#static{}io_github_ammaralghifary_blueprint_defaults_SduiIcon_$serializer$stableprop[0]
 final val io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiImage$stableprop // io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiImage$stableprop|#static{}io_github_ammaralghifary_blueprint_defaults_SduiImage$stableprop[0]
+final val io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiImageFallback$stableprop // io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiImageFallback$stableprop|#static{}io_github_ammaralghifary_blueprint_defaults_SduiImageFallback$stableprop[0]
+final val io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiImageFallback_$serializer$stableprop // io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiImageFallback_$serializer$stableprop|#static{}io_github_ammaralghifary_blueprint_defaults_SduiImageFallback_$serializer$stableprop[0]
 final val io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiImage_$serializer$stableprop // io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiImage_$serializer$stableprop|#static{}io_github_ammaralghifary_blueprint_defaults_SduiImage_$serializer$stableprop[0]
 final val io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiList$stableprop // io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiList$stableprop|#static{}io_github_ammaralghifary_blueprint_defaults_SduiList$stableprop[0]
 final val io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiList_$serializer$stableprop // io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiList_$serializer$stableprop|#static{}io_github_ammaralghifary_blueprint_defaults_SduiList_$serializer$stableprop[0]
@@ -537,6 +749,8 @@ final val io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_b
 final val io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiSpacer_$serializer$stableprop // io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiSpacer_$serializer$stableprop|#static{}io_github_ammaralghifary_blueprint_defaults_SduiSpacer_$serializer$stableprop[0]
 final val io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiText$stableprop // io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiText$stableprop|#static{}io_github_ammaralghifary_blueprint_defaults_SduiText$stableprop[0]
 final val io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiText_$serializer$stableprop // io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiText_$serializer$stableprop|#static{}io_github_ammaralghifary_blueprint_defaults_SduiText_$serializer$stableprop[0]
+final val io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiTopBar$stableprop // io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiTopBar$stableprop|#static{}io_github_ammaralghifary_blueprint_defaults_SduiTopBar$stableprop[0]
+final val io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiTopBar_$serializer$stableprop // io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiTopBar_$serializer$stableprop|#static{}io_github_ammaralghifary_blueprint_defaults_SduiTopBar_$serializer$stableprop[0]
 
 final fun (androidx.compose.material3/ColorScheme).io.github.ammaralghifary.blueprint.defaults/toSduiColorResolver(): io.github.ammaralghifary.blueprint.modifier/SduiColorResolver // io.github.ammaralghifary.blueprint.defaults/toSduiColorResolver|toSduiColorResolver@androidx.compose.material3.ColorScheme(){}[0]
 final fun io.github.ammaralghifary.blueprint.defaults/BlueprintDialog(io.github.ammaralghifary.blueprint.defaults/SduiDialog, kotlin/Function0<kotlin/Unit>, kotlin/Function1<io.github.ammaralghifary.blueprint.model/SduiAction, kotlin/Unit>?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // io.github.ammaralghifary.blueprint.defaults/BlueprintDialog|BlueprintDialog(io.github.ammaralghifary.blueprint.defaults.SduiDialog;kotlin.Function0<kotlin.Unit>;kotlin.Function1<io.github.ammaralghifary.blueprint.model.SduiAction,kotlin.Unit>?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
@@ -555,11 +769,17 @@ final fun io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_b
 final fun io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiDialog_$serializer$stableprop_getter(): kotlin/Int // io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiDialog_$serializer$stableprop_getter|io_github_ammaralghifary_blueprint_defaults_SduiDialog_$serializer$stableprop_getter(){}[0]
 final fun io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiDivider$stableprop_getter(): kotlin/Int // io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiDivider$stableprop_getter|io_github_ammaralghifary_blueprint_defaults_SduiDivider$stableprop_getter(){}[0]
 final fun io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiDivider_$serializer$stableprop_getter(): kotlin/Int // io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiDivider_$serializer$stableprop_getter|io_github_ammaralghifary_blueprint_defaults_SduiDivider_$serializer$stableprop_getter(){}[0]
+final fun io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiGradient$stableprop_getter(): kotlin/Int // io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiGradient$stableprop_getter|io_github_ammaralghifary_blueprint_defaults_SduiGradient$stableprop_getter(){}[0]
+final fun io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiGradientStop$stableprop_getter(): kotlin/Int // io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiGradientStop$stableprop_getter|io_github_ammaralghifary_blueprint_defaults_SduiGradientStop$stableprop_getter(){}[0]
+final fun io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiGradientStop_$serializer$stableprop_getter(): kotlin/Int // io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiGradientStop_$serializer$stableprop_getter|io_github_ammaralghifary_blueprint_defaults_SduiGradientStop_$serializer$stableprop_getter(){}[0]
+final fun io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiGradient_$serializer$stableprop_getter(): kotlin/Int // io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiGradient_$serializer$stableprop_getter|io_github_ammaralghifary_blueprint_defaults_SduiGradient_$serializer$stableprop_getter(){}[0]
 final fun io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiIcon$stableprop_getter(): kotlin/Int // io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiIcon$stableprop_getter|io_github_ammaralghifary_blueprint_defaults_SduiIcon$stableprop_getter(){}[0]
 final fun io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiIconButton$stableprop_getter(): kotlin/Int // io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiIconButton$stableprop_getter|io_github_ammaralghifary_blueprint_defaults_SduiIconButton$stableprop_getter(){}[0]
 final fun io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiIconButton_$serializer$stableprop_getter(): kotlin/Int // io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiIconButton_$serializer$stableprop_getter|io_github_ammaralghifary_blueprint_defaults_SduiIconButton_$serializer$stableprop_getter(){}[0]
 final fun io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiIcon_$serializer$stableprop_getter(): kotlin/Int // io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiIcon_$serializer$stableprop_getter|io_github_ammaralghifary_blueprint_defaults_SduiIcon_$serializer$stableprop_getter(){}[0]
 final fun io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiImage$stableprop_getter(): kotlin/Int // io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiImage$stableprop_getter|io_github_ammaralghifary_blueprint_defaults_SduiImage$stableprop_getter(){}[0]
+final fun io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiImageFallback$stableprop_getter(): kotlin/Int // io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiImageFallback$stableprop_getter|io_github_ammaralghifary_blueprint_defaults_SduiImageFallback$stableprop_getter(){}[0]
+final fun io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiImageFallback_$serializer$stableprop_getter(): kotlin/Int // io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiImageFallback_$serializer$stableprop_getter|io_github_ammaralghifary_blueprint_defaults_SduiImageFallback_$serializer$stableprop_getter(){}[0]
 final fun io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiImage_$serializer$stableprop_getter(): kotlin/Int // io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiImage_$serializer$stableprop_getter|io_github_ammaralghifary_blueprint_defaults_SduiImage_$serializer$stableprop_getter(){}[0]
 final fun io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiList$stableprop_getter(): kotlin/Int // io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiList$stableprop_getter|io_github_ammaralghifary_blueprint_defaults_SduiList$stableprop_getter(){}[0]
 final fun io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiList_$serializer$stableprop_getter(): kotlin/Int // io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiList_$serializer$stableprop_getter|io_github_ammaralghifary_blueprint_defaults_SduiList_$serializer$stableprop_getter(){}[0]
@@ -569,3 +789,5 @@ final fun io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_b
 final fun io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiSpacer_$serializer$stableprop_getter(): kotlin/Int // io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiSpacer_$serializer$stableprop_getter|io_github_ammaralghifary_blueprint_defaults_SduiSpacer_$serializer$stableprop_getter(){}[0]
 final fun io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiText$stableprop_getter(): kotlin/Int // io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiText$stableprop_getter|io_github_ammaralghifary_blueprint_defaults_SduiText$stableprop_getter(){}[0]
 final fun io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiText_$serializer$stableprop_getter(): kotlin/Int // io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiText_$serializer$stableprop_getter|io_github_ammaralghifary_blueprint_defaults_SduiText_$serializer$stableprop_getter(){}[0]
+final fun io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiTopBar$stableprop_getter(): kotlin/Int // io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiTopBar$stableprop_getter|io_github_ammaralghifary_blueprint_defaults_SduiTopBar$stableprop_getter(){}[0]
+final fun io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiTopBar_$serializer$stableprop_getter(): kotlin/Int // io.github.ammaralghifary.blueprint.defaults/io_github_ammaralghifary_blueprint_defaults_SduiTopBar_$serializer$stableprop_getter|io_github_ammaralghifary_blueprint_defaults_SduiTopBar_$serializer$stableprop_getter(){}[0]

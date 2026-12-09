@@ -20,6 +20,10 @@
     },
     "body": {
       "$ref": "#/$defs/Component"
+    },
+    "top_bar": {
+      "$ref": "#/$defs/Component",
+      "description": "Drawn above body and outside its scrolling. Normally the stock top_bar."
     }
   },
   "required": [
@@ -314,8 +318,68 @@
         "value"
       ]
     },
+    "ApiCallAction": {
+      "description": "Registered by blueprint-actions. Asks the host to call endpoint on its own server. A 2xx answer may carry a patch (PatchResponse).",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "api_call"
+        },
+        "method": {
+          "type": "string",
+          "enum": [
+            "GET",
+            "POST",
+            "PUT",
+            "PATCH",
+            "DELETE"
+          ]
+        },
+        "endpoint": {
+          "type": "string",
+          "pattern": "^(?![/])(?![^/?]*:)(?!.*(//|\\.\\.|%2[5eEfF]|%5[cC]))[^\\s\\\\@#]+$",
+          "description": "A path relative to the app's base URL."
+        },
+        "body": {
+          "type": "object",
+          "description": "Sent as it is."
+        }
+      },
+      "required": [
+        "type",
+        "method",
+        "endpoint"
+      ]
+    },
+    "PatchResponse": {
+      "description": "What a 2xx answer to api_call may carry. Other keys are ignored. At most 50 entries and 1 MiB (UTF-8).",
+      "type": "object",
+      "properties": {
+        "patch": {
+          "type": "array",
+          "maxItems": 50,
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "The id of the node to replace."
+              },
+              "node": {
+                "$ref": "#/$defs/Component",
+                "description": "Same type as the node it replaces, with the same id."
+              }
+            },
+            "required": [
+              "id",
+              "node"
+            ]
+          }
+        }
+      }
+    },
     "Action": {
-      "description": "Something a component fires when tapped. The stock pack registers 'navigate'; blueprint-actions registers 'open_url', 'submit' and 'set_state'. Any other 'type' is accepted: the host may register its own, and an unknown one becomes an UnknownAction that is still delivered to the host.",
+      "description": "Something a component fires when tapped. The stock pack registers 'navigate'; blueprint-actions registers 'open_url', 'submit', 'set_state' and 'api_call'. Any other 'type' is accepted: the host may register its own, and an unknown one becomes an UnknownAction that is still delivered to the host.",
       "type": "object",
       "properties": {
         "type": {
@@ -385,6 +449,21 @@
           "then": {
             "$ref": "#/$defs/SetStateAction"
           }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "api_call"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "$ref": "#/$defs/ApiCallAction"
+          }
         }
       ]
     },
@@ -422,6 +501,10 @@
           ],
           "description": "Text alignment. Unknown falls back to the default."
         },
+        "id": {
+          "type": "string",
+          "description": "Optional name of the node, unique per screen."
+        },
         "modifier": {
           "$ref": "#/$defs/Modifier"
         }
@@ -431,6 +514,21 @@
         "text"
       ]
     },
+    "ImageFallback": {
+      "description": "What an image shows without a picture: text, or else the icon, on color.",
+      "type": "object",
+      "properties": {
+        "color": {
+          "$ref": "#/$defs/Color"
+        },
+        "text": {
+          "type": "string"
+        },
+        "icon": {
+          "type": "string"
+        }
+      }
+    },
     "Image": {
       "description": "Stock component (:defaults). A remote image.",
       "type": "object",
@@ -439,7 +537,11 @@
           "const": "image"
         },
         "url": {
-          "type": "string"
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Null, blank or absent shows the fallback."
         },
         "content_description": {
           "type": "string",
@@ -454,13 +556,36 @@
           ],
           "description": "Unknown falls back to fit."
         },
+        "aspect_ratio": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 10,
+          "description": "Width over height. Ignored outside this range."
+        },
+        "shape": {
+          "type": "string",
+          "enum": [
+            "rectangle",
+            "circle"
+          ],
+          "description": "Unknown falls back to rectangle. Round corners with modifier.corner_radius."
+        },
+        "fallback": {
+          "$ref": "#/$defs/ImageFallback"
+        },
+        "placeholder_color": {
+          "$ref": "#/$defs/Color"
+        },
+        "id": {
+          "type": "string",
+          "description": "Optional name of the node, unique per screen."
+        },
         "modifier": {
           "$ref": "#/$defs/Modifier"
         }
       },
       "required": [
-        "type",
-        "url"
+        "type"
       ]
     },
     "Button": {
@@ -484,6 +609,10 @@
             "text"
           ],
           "description": "Unknown falls back to filled."
+        },
+        "id": {
+          "type": "string",
+          "description": "Optional name of the node, unique per screen."
         },
         "modifier": {
           "$ref": "#/$defs/Modifier"
@@ -510,6 +639,10 @@
         },
         "action": {
           "$ref": "#/$defs/Action"
+        },
+        "id": {
+          "type": "string",
+          "description": "Optional name of the node, unique per screen."
         },
         "modifier": {
           "$ref": "#/$defs/Modifier"
@@ -550,6 +683,10 @@
           "default": false,
           "description": "Scrolls vertically when true."
         },
+        "id": {
+          "type": "string",
+          "description": "Optional name of the node, unique per screen."
+        },
         "modifier": {
           "$ref": "#/$defs/Modifier"
         }
@@ -584,6 +721,10 @@
           ],
           "description": "Unknown falls back to start."
         },
+        "id": {
+          "type": "string",
+          "description": "Optional name of the node, unique per screen."
+        },
         "modifier": {
           "$ref": "#/$defs/Modifier"
         }
@@ -605,6 +746,10 @@
             "$ref": "#/$defs/Component"
           },
           "description": "Child components, rendered in order. Each child decodes on its own."
+        },
+        "id": {
+          "type": "string",
+          "description": "Optional name of the node, unique per screen."
         },
         "modifier": {
           "$ref": "#/$defs/Modifier"
@@ -640,6 +785,13 @@
           "$ref": "#/$defs/int32",
           "description": "Gap between items in dp."
         },
+        "content_padding": {
+          "$ref": "#/$defs/Padding"
+        },
+        "id": {
+          "type": "string",
+          "description": "Optional name of the node, unique per screen."
+        },
         "modifier": {
           "$ref": "#/$defs/Modifier"
         }
@@ -658,6 +810,10 @@
         "size": {
           "$ref": "#/$defs/int32",
           "description": "dp. Default 8. A string such as 'medium' is not accepted."
+        },
+        "id": {
+          "type": "string",
+          "description": "Optional name of the node, unique per screen."
         },
         "modifier": {
           "$ref": "#/$defs/Modifier"
@@ -680,6 +836,10 @@
         },
         "color": {
           "$ref": "#/$defs/Color"
+        },
+        "id": {
+          "type": "string",
+          "description": "Optional name of the node, unique per screen."
         },
         "modifier": {
           "$ref": "#/$defs/Modifier"
@@ -736,6 +896,10 @@
           "$ref": "#/$defs/Action",
           "description": "Fired when it is dismissed that way, not when a button closes it."
         },
+        "id": {
+          "type": "string",
+          "description": "Optional name of the node, unique per screen."
+        },
         "modifier": {
           "$ref": "#/$defs/Modifier",
           "description": "Accepted like on every component, but a dialog does not use it."
@@ -762,6 +926,10 @@
         },
         "tint": {
           "$ref": "#/$defs/Color"
+        },
+        "id": {
+          "type": "string",
+          "description": "Optional name of the node, unique per screen."
         },
         "modifier": {
           "$ref": "#/$defs/Modifier"
@@ -791,6 +959,10 @@
         "tint": {
           "$ref": "#/$defs/Color"
         },
+        "id": {
+          "type": "string",
+          "description": "Optional name of the node, unique per screen."
+        },
         "modifier": {
           "$ref": "#/$defs/Modifier"
         }
@@ -801,12 +973,119 @@
         "content_description"
       ]
     },
+    "TopBar": {
+      "description": "Stock component (:defaults). An app bar, normally the screen's top_bar.",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "top_bar"
+        },
+        "title": {
+          "$ref": "#/$defs/Component"
+        },
+        "navigation_icon": {
+          "$ref": "#/$defs/Component"
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Component"
+          }
+        },
+        "alignment": {
+          "type": "string",
+          "enum": [
+            "start",
+            "center"
+          ],
+          "description": "Of the title. Unknown falls back to start."
+        },
+        "background_color": {
+          "$ref": "#/$defs/Color"
+        },
+        "content_color": {
+          "$ref": "#/$defs/Color"
+        },
+        "id": {
+          "type": "string",
+          "description": "Optional name of the node, unique per screen."
+        },
+        "modifier": {
+          "$ref": "#/$defs/Modifier"
+        }
+      },
+      "required": [
+        "type"
+      ]
+    },
+    "GradientStop": {
+      "description": "One colour of a gradient.",
+      "type": "object",
+      "properties": {
+        "offset": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "color": {
+          "$ref": "#/$defs/Color"
+        },
+        "alpha": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Default 1."
+        }
+      },
+      "required": [
+        "offset",
+        "color"
+      ]
+    },
+    "Gradient": {
+      "description": "Stock component (:defaults). A linear gradient; in a box it covers the box unless sized.",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "gradient"
+        },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "vertical",
+            "horizontal"
+          ],
+          "description": "Unknown falls back to vertical."
+        },
+        "stops": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/GradientStop"
+          },
+          "description": "Fewer than two draw nothing."
+        },
+        "id": {
+          "type": "string",
+          "description": "Optional name of the node, unique per screen."
+        },
+        "modifier": {
+          "$ref": "#/$defs/Modifier"
+        }
+      },
+      "required": [
+        "type"
+      ]
+    },
     "Component": {
-      "description": "One node of the tree. The thirteen stock types are checked in full. Any other 'type' is accepted and left to the host's registry; an app that does not know it shows a placeholder in debug builds and nothing in release, and the rest of the screen still renders.",
+      "description": "One node of the tree. The fifteen stock types are checked in full. Any other 'type' is accepted and left to the host's registry; an app that does not know it shows a placeholder in debug builds and nothing in release, and the rest of the screen still renders.",
       "type": "object",
       "properties": {
         "type": {
           "type": "string"
+        },
+        "id": {
+          "type": "string",
+          "description": "Optional name of the node, unique per screen."
         },
         "modifier": {
           "$ref": "#/$defs/Modifier"
@@ -1009,6 +1288,36 @@
           },
           "then": {
             "$ref": "#/$defs/IconButton"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "top_bar"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "$ref": "#/$defs/TopBar"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "gradient"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "$ref": "#/$defs/Gradient"
           }
         }
       ]

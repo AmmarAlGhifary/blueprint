@@ -22,6 +22,42 @@ abstract fun interface io.github.ammaralghifary.blueprint.actions/SduiActionHand
     abstract suspend fun handle(io.github.ammaralghifary.blueprint.model/ActionEvent): io.github.ammaralghifary.blueprint.actions/ActionResult // io.github.ammaralghifary.blueprint.actions/SduiActionHandler.handle|handle(io.github.ammaralghifary.blueprint.model.ActionEvent){}[0]
 }
 
+abstract fun interface io.github.ammaralghifary.blueprint.actions/SduiApiExecutor { // io.github.ammaralghifary.blueprint.actions/SduiApiExecutor|null[0]
+    abstract suspend fun execute(io.github.ammaralghifary.blueprint.actions/ApiCallAction): io.github.ammaralghifary.blueprint.actions/SduiApiResponse // io.github.ammaralghifary.blueprint.actions/SduiApiExecutor.execute|execute(io.github.ammaralghifary.blueprint.actions.ApiCallAction){}[0]
+}
+
+final class io.github.ammaralghifary.blueprint.actions/ApiCallAction : io.github.ammaralghifary.blueprint.model/SduiAction { // io.github.ammaralghifary.blueprint.actions/ApiCallAction|null[0]
+    constructor <init>(kotlin/String, kotlin/String, kotlinx.serialization.json/JsonObject? = ...) // io.github.ammaralghifary.blueprint.actions/ApiCallAction.<init>|<init>(kotlin.String;kotlin.String;kotlinx.serialization.json.JsonObject?){}[0]
+
+    final val body // io.github.ammaralghifary.blueprint.actions/ApiCallAction.body|{}body[0]
+        final fun <get-body>(): kotlinx.serialization.json/JsonObject? // io.github.ammaralghifary.blueprint.actions/ApiCallAction.body.<get-body>|<get-body>(){}[0]
+    final val endpoint // io.github.ammaralghifary.blueprint.actions/ApiCallAction.endpoint|{}endpoint[0]
+        final fun <get-endpoint>(): kotlin/String // io.github.ammaralghifary.blueprint.actions/ApiCallAction.endpoint.<get-endpoint>|<get-endpoint>(){}[0]
+    final val method // io.github.ammaralghifary.blueprint.actions/ApiCallAction.method|{}method[0]
+        final fun <get-method>(): kotlin/String // io.github.ammaralghifary.blueprint.actions/ApiCallAction.method.<get-method>|<get-method>(){}[0]
+
+    final fun component1(): kotlin/String // io.github.ammaralghifary.blueprint.actions/ApiCallAction.component1|component1(){}[0]
+    final fun component2(): kotlin/String // io.github.ammaralghifary.blueprint.actions/ApiCallAction.component2|component2(){}[0]
+    final fun component3(): kotlinx.serialization.json/JsonObject? // io.github.ammaralghifary.blueprint.actions/ApiCallAction.component3|component3(){}[0]
+    final fun copy(kotlin/String = ..., kotlin/String = ..., kotlinx.serialization.json/JsonObject? = ...): io.github.ammaralghifary.blueprint.actions/ApiCallAction // io.github.ammaralghifary.blueprint.actions/ApiCallAction.copy|copy(kotlin.String;kotlin.String;kotlinx.serialization.json.JsonObject?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // io.github.ammaralghifary.blueprint.actions/ApiCallAction.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // io.github.ammaralghifary.blueprint.actions/ApiCallAction.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // io.github.ammaralghifary.blueprint.actions/ApiCallAction.toString|toString(){}[0]
+
+    final object $serializer : kotlinx.serialization.internal/GeneratedSerializer<io.github.ammaralghifary.blueprint.actions/ApiCallAction> { // io.github.ammaralghifary.blueprint.actions/ApiCallAction.$serializer|null[0]
+        final val descriptor // io.github.ammaralghifary.blueprint.actions/ApiCallAction.$serializer.descriptor|{}descriptor[0]
+            final fun <get-descriptor>(): kotlinx.serialization.descriptors/SerialDescriptor // io.github.ammaralghifary.blueprint.actions/ApiCallAction.$serializer.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
+
+        final fun childSerializers(): kotlin/Array<kotlinx.serialization/KSerializer<*>> // io.github.ammaralghifary.blueprint.actions/ApiCallAction.$serializer.childSerializers|childSerializers(){}[0]
+        final fun deserialize(kotlinx.serialization.encoding/Decoder): io.github.ammaralghifary.blueprint.actions/ApiCallAction // io.github.ammaralghifary.blueprint.actions/ApiCallAction.$serializer.deserialize|deserialize(kotlinx.serialization.encoding.Decoder){}[0]
+        final fun serialize(kotlinx.serialization.encoding/Encoder, io.github.ammaralghifary.blueprint.actions/ApiCallAction) // io.github.ammaralghifary.blueprint.actions/ApiCallAction.$serializer.serialize|serialize(kotlinx.serialization.encoding.Encoder;io.github.ammaralghifary.blueprint.actions.ApiCallAction){}[0]
+    }
+
+    final object Companion { // io.github.ammaralghifary.blueprint.actions/ApiCallAction.Companion|null[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<io.github.ammaralghifary.blueprint.actions/ApiCallAction> // io.github.ammaralghifary.blueprint.actions/ApiCallAction.Companion.serializer|serializer(){}[0]
+    }
+}
+
 final class io.github.ammaralghifary.blueprint.actions/OpenUrlAction : io.github.ammaralghifary.blueprint.model/SduiAction { // io.github.ammaralghifary.blueprint.actions/OpenUrlAction|null[0]
     constructor <init>(kotlin/String) // io.github.ammaralghifary.blueprint.actions/OpenUrlAction.<init>|<init>(kotlin.String){}[0]
 
@@ -48,17 +84,35 @@ final class io.github.ammaralghifary.blueprint.actions/OpenUrlAction : io.github
     }
 }
 
-final class io.github.ammaralghifary.blueprint.actions/SduiActionController : io.github.ammaralghifary.blueprint.render/SduiActionContext { // io.github.ammaralghifary.blueprint.actions/SduiActionController|null[0]
+final class io.github.ammaralghifary.blueprint.actions/SduiActionController : io.github.ammaralghifary.blueprint.render/SduiActionContext, io.github.ammaralghifary.blueprint.render/SduiPatchSource { // io.github.ammaralghifary.blueprint.actions/SduiActionController|null[0]
+    constructor <init>(kotlinx.coroutines/CoroutineScope, io.github.ammaralghifary.blueprint.actions/SduiActionHandler, io.github.ammaralghifary.blueprint/Blueprint, io.github.ammaralghifary.blueprint.actions/SduiApiExecutor, kotlin/Function2<io.github.ammaralghifary.blueprint.model/ActionEvent, io.github.ammaralghifary.blueprint.actions/SduiApiResponse, kotlin/Unit> = ..., kotlin/Function2<kotlin/String?, kotlin/String, kotlin/Unit> = ..., kotlin/Function2<io.github.ammaralghifary.blueprint.model/ActionEvent, kotlin/Throwable, kotlin/Unit> = ...) // io.github.ammaralghifary.blueprint.actions/SduiActionController.<init>|<init>(kotlinx.coroutines.CoroutineScope;io.github.ammaralghifary.blueprint.actions.SduiActionHandler;io.github.ammaralghifary.blueprint.Blueprint;io.github.ammaralghifary.blueprint.actions.SduiApiExecutor;kotlin.Function2<io.github.ammaralghifary.blueprint.model.ActionEvent,io.github.ammaralghifary.blueprint.actions.SduiApiResponse,kotlin.Unit>;kotlin.Function2<kotlin.String?,kotlin.String,kotlin.Unit>;kotlin.Function2<io.github.ammaralghifary.blueprint.model.ActionEvent,kotlin.Throwable,kotlin.Unit>){}[0]
     constructor <init>(kotlinx.coroutines/CoroutineScope, io.github.ammaralghifary.blueprint.actions/SduiActionHandler, kotlin/Function2<io.github.ammaralghifary.blueprint.model/ActionEvent, kotlin/Throwable, kotlin/Unit> = ...) // io.github.ammaralghifary.blueprint.actions/SduiActionController.<init>|<init>(kotlinx.coroutines.CoroutineScope;io.github.ammaralghifary.blueprint.actions.SduiActionHandler;kotlin.Function2<io.github.ammaralghifary.blueprint.model.ActionEvent,kotlin.Throwable,kotlin.Unit>){}[0]
 
     final val stateValues // io.github.ammaralghifary.blueprint.actions/SduiActionController.stateValues|{}stateValues[0]
         final fun <get-stateValues>(): kotlin.collections/Map<kotlin/String, kotlinx.serialization.json/JsonPrimitive> // io.github.ammaralghifary.blueprint.actions/SduiActionController.stateValues.<get-stateValues>|<get-stateValues>(){}[0]
 
+    final fun clearPatches() // io.github.ammaralghifary.blueprint.actions/SduiActionController.clearPatches|clearPatches(){}[0]
     final fun onActionEvent(io.github.ammaralghifary.blueprint.model/ActionEvent) // io.github.ammaralghifary.blueprint.actions/SduiActionController.onActionEvent|onActionEvent(io.github.ammaralghifary.blueprint.model.ActionEvent){}[0]
+    final fun patchFor(kotlin/String): io.github.ammaralghifary.blueprint.render/SduiPatch? // io.github.ammaralghifary.blueprint.actions/SduiActionController.patchFor|patchFor(kotlin.String){}[0]
+    final fun reject(kotlin/String, io.github.ammaralghifary.blueprint.render/SduiPatch) // io.github.ammaralghifary.blueprint.actions/SduiActionController.reject|reject(kotlin.String;io.github.ammaralghifary.blueprint.render.SduiPatch){}[0]
     final fun reset() // io.github.ammaralghifary.blueprint.actions/SduiActionController.reset|reset(){}[0]
     final fun setState(kotlin/String, kotlinx.serialization.json/JsonPrimitive?) // io.github.ammaralghifary.blueprint.actions/SduiActionController.setState|setState(kotlin.String;kotlinx.serialization.json.JsonPrimitive?){}[0]
     final fun stateValue(kotlin/String): kotlinx.serialization.json/JsonPrimitive? // io.github.ammaralghifary.blueprint.actions/SduiActionController.stateValue|stateValue(kotlin.String){}[0]
     final fun statusOf(io.github.ammaralghifary.blueprint.model/SduiAction): io.github.ammaralghifary.blueprint.model/ActionStatus // io.github.ammaralghifary.blueprint.actions/SduiActionController.statusOf|statusOf(io.github.ammaralghifary.blueprint.model.SduiAction){}[0]
+}
+
+final class io.github.ammaralghifary.blueprint.actions/SduiApiResponse { // io.github.ammaralghifary.blueprint.actions/SduiApiResponse|null[0]
+    constructor <init>(kotlin/Int, kotlin.collections/Map<kotlin/String, kotlin.collections/List<kotlin/String>> = ..., kotlin/String = ...) // io.github.ammaralghifary.blueprint.actions/SduiApiResponse.<init>|<init>(kotlin.Int;kotlin.collections.Map<kotlin.String,kotlin.collections.List<kotlin.String>>;kotlin.String){}[0]
+
+    final val body // io.github.ammaralghifary.blueprint.actions/SduiApiResponse.body|{}body[0]
+        final fun <get-body>(): kotlin/String // io.github.ammaralghifary.blueprint.actions/SduiApiResponse.body.<get-body>|<get-body>(){}[0]
+    final val headers // io.github.ammaralghifary.blueprint.actions/SduiApiResponse.headers|{}headers[0]
+        final fun <get-headers>(): kotlin.collections/Map<kotlin/String, kotlin.collections/List<kotlin/String>> // io.github.ammaralghifary.blueprint.actions/SduiApiResponse.headers.<get-headers>|<get-headers>(){}[0]
+    final val status // io.github.ammaralghifary.blueprint.actions/SduiApiResponse.status|{}status[0]
+        final fun <get-status>(): kotlin/Int // io.github.ammaralghifary.blueprint.actions/SduiApiResponse.status.<get-status>|<get-status>(){}[0]
+
+    final fun header(kotlin/String): kotlin/String? // io.github.ammaralghifary.blueprint.actions/SduiApiResponse.header|header(kotlin.String){}[0]
+    final fun toString(): kotlin/String // io.github.ammaralghifary.blueprint.actions/SduiApiResponse.toString|toString(){}[0]
 }
 
 final class io.github.ammaralghifary.blueprint.actions/SetStateAction : io.github.ammaralghifary.blueprint.model/SduiAction { // io.github.ammaralghifary.blueprint.actions/SetStateAction|null[0]
@@ -121,9 +175,12 @@ final class io.github.ammaralghifary.blueprint.actions/SubmitAction : io.github.
     }
 }
 
+final val io.github.ammaralghifary.blueprint.actions/io_github_ammaralghifary_blueprint_actions_ApiCallAction$stableprop // io.github.ammaralghifary.blueprint.actions/io_github_ammaralghifary_blueprint_actions_ApiCallAction$stableprop|#static{}io_github_ammaralghifary_blueprint_actions_ApiCallAction$stableprop[0]
+final val io.github.ammaralghifary.blueprint.actions/io_github_ammaralghifary_blueprint_actions_ApiCallAction_$serializer$stableprop // io.github.ammaralghifary.blueprint.actions/io_github_ammaralghifary_blueprint_actions_ApiCallAction_$serializer$stableprop|#static{}io_github_ammaralghifary_blueprint_actions_ApiCallAction_$serializer$stableprop[0]
 final val io.github.ammaralghifary.blueprint.actions/io_github_ammaralghifary_blueprint_actions_OpenUrlAction$stableprop // io.github.ammaralghifary.blueprint.actions/io_github_ammaralghifary_blueprint_actions_OpenUrlAction$stableprop|#static{}io_github_ammaralghifary_blueprint_actions_OpenUrlAction$stableprop[0]
 final val io.github.ammaralghifary.blueprint.actions/io_github_ammaralghifary_blueprint_actions_OpenUrlAction_$serializer$stableprop // io.github.ammaralghifary.blueprint.actions/io_github_ammaralghifary_blueprint_actions_OpenUrlAction_$serializer$stableprop|#static{}io_github_ammaralghifary_blueprint_actions_OpenUrlAction_$serializer$stableprop[0]
 final val io.github.ammaralghifary.blueprint.actions/io_github_ammaralghifary_blueprint_actions_SduiActionController$stableprop // io.github.ammaralghifary.blueprint.actions/io_github_ammaralghifary_blueprint_actions_SduiActionController$stableprop|#static{}io_github_ammaralghifary_blueprint_actions_SduiActionController$stableprop[0]
+final val io.github.ammaralghifary.blueprint.actions/io_github_ammaralghifary_blueprint_actions_SduiApiResponse$stableprop // io.github.ammaralghifary.blueprint.actions/io_github_ammaralghifary_blueprint_actions_SduiApiResponse$stableprop|#static{}io_github_ammaralghifary_blueprint_actions_SduiApiResponse$stableprop[0]
 final val io.github.ammaralghifary.blueprint.actions/io_github_ammaralghifary_blueprint_actions_SetStateAction$stableprop // io.github.ammaralghifary.blueprint.actions/io_github_ammaralghifary_blueprint_actions_SetStateAction$stableprop|#static{}io_github_ammaralghifary_blueprint_actions_SetStateAction$stableprop[0]
 final val io.github.ammaralghifary.blueprint.actions/io_github_ammaralghifary_blueprint_actions_SetStateAction_$serializer$stableprop // io.github.ammaralghifary.blueprint.actions/io_github_ammaralghifary_blueprint_actions_SetStateAction_$serializer$stableprop|#static{}io_github_ammaralghifary_blueprint_actions_SetStateAction_$serializer$stableprop[0]
 final val io.github.ammaralghifary.blueprint.actions/io_github_ammaralghifary_blueprint_actions_SubmitAction$stableprop // io.github.ammaralghifary.blueprint.actions/io_github_ammaralghifary_blueprint_actions_SubmitAction$stableprop|#static{}io_github_ammaralghifary_blueprint_actions_SubmitAction$stableprop[0]
@@ -131,9 +188,12 @@ final val io.github.ammaralghifary.blueprint.actions/io_github_ammaralghifary_bl
 
 final fun (io.github.ammaralghifary.blueprint.registry/SduiRegistryBuilder).io.github.ammaralghifary.blueprint.actions/sduiActions() // io.github.ammaralghifary.blueprint.actions/sduiActions|sduiActions@io.github.ammaralghifary.blueprint.registry.SduiRegistryBuilder(){}[0]
 final fun io.github.ammaralghifary.blueprint.actions/ProvideSduiActions(io.github.ammaralghifary.blueprint.actions/SduiActionController, kotlin/Function2<androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>, androidx.compose.runtime/Composer?, kotlin/Int) // io.github.ammaralghifary.blueprint.actions/ProvideSduiActions|ProvideSduiActions(io.github.ammaralghifary.blueprint.actions.SduiActionController;kotlin.Function2<androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>;androidx.compose.runtime.Composer?;kotlin.Int){}[0]
+final fun io.github.ammaralghifary.blueprint.actions/io_github_ammaralghifary_blueprint_actions_ApiCallAction$stableprop_getter(): kotlin/Int // io.github.ammaralghifary.blueprint.actions/io_github_ammaralghifary_blueprint_actions_ApiCallAction$stableprop_getter|io_github_ammaralghifary_blueprint_actions_ApiCallAction$stableprop_getter(){}[0]
+final fun io.github.ammaralghifary.blueprint.actions/io_github_ammaralghifary_blueprint_actions_ApiCallAction_$serializer$stableprop_getter(): kotlin/Int // io.github.ammaralghifary.blueprint.actions/io_github_ammaralghifary_blueprint_actions_ApiCallAction_$serializer$stableprop_getter|io_github_ammaralghifary_blueprint_actions_ApiCallAction_$serializer$stableprop_getter(){}[0]
 final fun io.github.ammaralghifary.blueprint.actions/io_github_ammaralghifary_blueprint_actions_OpenUrlAction$stableprop_getter(): kotlin/Int // io.github.ammaralghifary.blueprint.actions/io_github_ammaralghifary_blueprint_actions_OpenUrlAction$stableprop_getter|io_github_ammaralghifary_blueprint_actions_OpenUrlAction$stableprop_getter(){}[0]
 final fun io.github.ammaralghifary.blueprint.actions/io_github_ammaralghifary_blueprint_actions_OpenUrlAction_$serializer$stableprop_getter(): kotlin/Int // io.github.ammaralghifary.blueprint.actions/io_github_ammaralghifary_blueprint_actions_OpenUrlAction_$serializer$stableprop_getter|io_github_ammaralghifary_blueprint_actions_OpenUrlAction_$serializer$stableprop_getter(){}[0]
 final fun io.github.ammaralghifary.blueprint.actions/io_github_ammaralghifary_blueprint_actions_SduiActionController$stableprop_getter(): kotlin/Int // io.github.ammaralghifary.blueprint.actions/io_github_ammaralghifary_blueprint_actions_SduiActionController$stableprop_getter|io_github_ammaralghifary_blueprint_actions_SduiActionController$stableprop_getter(){}[0]
+final fun io.github.ammaralghifary.blueprint.actions/io_github_ammaralghifary_blueprint_actions_SduiApiResponse$stableprop_getter(): kotlin/Int // io.github.ammaralghifary.blueprint.actions/io_github_ammaralghifary_blueprint_actions_SduiApiResponse$stableprop_getter|io_github_ammaralghifary_blueprint_actions_SduiApiResponse$stableprop_getter(){}[0]
 final fun io.github.ammaralghifary.blueprint.actions/io_github_ammaralghifary_blueprint_actions_SetStateAction$stableprop_getter(): kotlin/Int // io.github.ammaralghifary.blueprint.actions/io_github_ammaralghifary_blueprint_actions_SetStateAction$stableprop_getter|io_github_ammaralghifary_blueprint_actions_SetStateAction$stableprop_getter(){}[0]
 final fun io.github.ammaralghifary.blueprint.actions/io_github_ammaralghifary_blueprint_actions_SetStateAction_$serializer$stableprop_getter(): kotlin/Int // io.github.ammaralghifary.blueprint.actions/io_github_ammaralghifary_blueprint_actions_SetStateAction_$serializer$stableprop_getter|io_github_ammaralghifary_blueprint_actions_SetStateAction_$serializer$stableprop_getter(){}[0]
 final fun io.github.ammaralghifary.blueprint.actions/io_github_ammaralghifary_blueprint_actions_SubmitAction$stableprop_getter(): kotlin/Int // io.github.ammaralghifary.blueprint.actions/io_github_ammaralghifary_blueprint_actions_SubmitAction$stableprop_getter|io_github_ammaralghifary_blueprint_actions_SubmitAction$stableprop_getter(){}[0]

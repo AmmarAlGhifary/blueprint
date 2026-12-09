@@ -20,6 +20,7 @@ import androidx.compose.ui.window.DialogProperties
 import io.github.ammaralghifary.blueprint.model.ActionStatus
 import io.github.ammaralghifary.blueprint.model.SduiAction
 import io.github.ammaralghifary.blueprint.model.SduiComponent
+import io.github.ammaralghifary.blueprint.model.SduiIdentifiable
 import io.github.ammaralghifary.blueprint.model.SduiModifier
 import io.github.ammaralghifary.blueprint.render.LocalSduiActionContext
 import io.github.ammaralghifary.blueprint.render.SduiScope
@@ -53,7 +54,8 @@ public data class SduiDialog(
     val dismissible: Boolean = true,
     @SerialName("on_dismiss") val onDismiss: SduiAction? = null,
     override val modifier: SduiModifier? = null,
-) : SduiComponent
+    @SerialName("id") override val id: String? = null,
+) : SduiComponent, SduiIdentifiable
 
 /**
  * A button of a [SduiDialog]. [disabledSeconds] keeps it disabled that long from when the dialog appears,

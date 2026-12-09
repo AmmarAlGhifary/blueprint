@@ -5,6 +5,75 @@ All notable changes to Blueprint are recorded here. The format follows
 [Semantic Versioning](https://semver.org/) once 0.1.0 is published. The version number lives in
 `gradle.properties` (`VERSION_NAME`).
 
+## [Unreleased]
+
+## [0.7.0] - 2026-12-09
+
+### Upgrading from 0.6.0
+
+- Recompile everything that uses `blueprint-core` or `blueprint-defaults`; see the binary items below.
+- If you registered `gradient`, `top_bar` or `api_call` yourself, add `replace = true` to your registration,
+  after the `include` or `sduiActions()`.
+- If the screen sits in your own `Scaffold`, mark the padding as handled with `consumeWindowInsets`; the top
+  bar pads for the status bar itself. If you drew your own bar from the root `top_bar` key, drop it.
+- The backend must send `"type": "top_bar"` inside the `top_bar` object.
+
+### Added
+
+- `image` takes `aspect_ratio`, `shape` (`circle`), a `fallback` (colour with text or an icon) and
+  `placeholder_color`; `list` takes `content_padding`; and there is a stock `gradient` component
+  (`blueprint-defaults`).
+  An `aspect_ratio` outside 0.1..10 is ignored, because Compose cannot lay out such extremes.
+- Components take an optional `id`. `blueprint-core` has `SduiIdentifiable`, which the stock components
+  and `UnknownComponent` implement.
+- A screen takes a `top_bar` next to `body`, kept outside the body's scrolling (`SduiScreen.topBar`,
+  `blueprint-core`), and `blueprint-defaults` has a stock `top_bar` component with
+  `LocalSduiShowNavigationIcon`.
+- `api_call` action (`blueprint-actions`): the app performs the request through `SduiApiExecutor`, and a
+  `patch` in the answer replaces nodes by `id` without reloading. `blueprint-core` has `SduiPatchSource`,
+  `Blueprint.decodeNode` and `Blueprint.parseJson`.
+  `SduiActionController` has a new constructor, `(scope, handler, blueprint, executor, onApiError,
+  onPatchRejected, onHandlerError)`, and `clearPatches()`. The existing `(scope, handler, onHandlerError)`
+  constructor is unchanged.
+- `DecodeErrorKind.FieldIgnored`: a malformed optional field was dropped and the node kept.
+
+### Changed
+
+- A malformed optional field on an identifiable component now costs only that field, reported as
+  `FieldIgnored`: a non-string or blank `id`, and a malformed optional object of plain values such as
+  `image.fallback` or `list.content_padding`.
+- The renderer draws at most 100 nodes deep, also for screens built in code.
+
+### Breaking
+
+Binary (recompile):
+
+- Every stock component model in `blueprint-defaults` has a new last constructor parameter, `id`. Ordinary
+  constructor calls keep compiling; code compiled against 0.6.0 that constructs or copies these models must be
+  recompiled.
+- `SduiImage` and `SduiList` have further new constructor parameters, and `SduiScreen` has a new last
+  constructor parameter, `topBar`.
+
+Source:
+
+- `SduiImage.url` is now `String?`.
+- Constructor references such as `::SduiText` no longer fit the old function type.
+- An exhaustive `when` over `DecodeErrorKind` needs a `FieldIgnored` branch.
+
+Behaviour:
+
+- `DefaultSduiRegistry` now registers `gradient` and `top_bar`, and `sduiActions()` registers `api_call`. A
+  host's own registration of the same type throws unless it passes `replace = true`.
+- Blueprint now draws a root `top_bar`, so an app that drew its own bar from that key gets two.
+- An `image` without a `url` (null or blank) is no longer degraded: it draws its `fallback`, or an empty box at
+  its modifier size when it has none. A load error shows the `fallback` only when one is set.
+- `id` now takes part in `equals`, `hashCode` and `toString` of the stock models.
+- The optional-field check runs before decoding, on every `SduiIdentifiable` model. A host field that relies
+  on a lenient or shorthand serializer (such as a `JsonTransformingSerializer` accepting `"pad": 5`) is
+  dropped too; send the full object, or do not implement `SduiIdentifiable` on that model. Models that do not
+  implement it decode as before.
+- Nodes nested more than 100 deep are not rendered (they go to the fallback and are reported once).
+
 ## [0.6.0] - 2026-12-08
 
 The public API changes are additive only; there are no breaking changes.

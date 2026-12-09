@@ -1,6 +1,8 @@
 package io.github.ammaralghifary.blueprint.defaults
 
 import io.github.ammaralghifary.blueprint.Blueprint
+import io.github.ammaralghifary.blueprint.model.DecodeError
+import io.github.ammaralghifary.blueprint.model.DecodeErrorKind
 import io.github.ammaralghifary.blueprint.model.NavigateAction
 import io.github.ammaralghifary.blueprint.model.SduiComponent
 import io.github.ammaralghifary.blueprint.model.UnknownComponent
@@ -90,10 +92,42 @@ class DefaultsDecodeTest {
     }
 
     @Test
-    fun missingRequiredImageUrlDegradesAlone() {
-        val kids = childrenOf("""{"type":"column","children":[{"type":"image"},{"type":"spacer"}]}""")
-        assertDegraded(kids[0])
-        assertTrue(kids[1] is SduiSpacer)
+    fun imageNeedsNoUrlAndDecodesItsNewFields() {
+        assertNull((body("""{"type":"image"}""") as SduiImage).url)
+        assertEquals(
+            SduiImage(null, aspectRatio = 0.5f, shape = "circle", fallback = SduiImageFallback("@primary", "AB", "person"), placeholderColor = "#000000"),
+            body(
+                """{"type":"image","url":null,"aspect_ratio":0.5,"shape":"circle","placeholder_color":"#000000",
+                    "fallback":{"color":"@primary","text":"AB","icon":"person"}}""",
+            ),
+        )
+    }
+
+    @Test
+    fun aMalformedFallbackOrContentPaddingCostsOnlyThatField() {
+        val errors = mutableListOf<DecodeError>()
+        val tolerant = Blueprint(DefaultSduiRegistry, onDecodeError = { errors += it })
+        for (bad in listOf("\"x\"", "[]", "7", """{"text":{}}""")) {
+            val image = tolerant.decodeScreen("""{"body":{"type":"image","url":"u","fallback":$bad}}""").body
+            assertEquals(SduiImage("u"), image, bad)
+        }
+        for (bad in listOf("16", """{"start":"wide"}""", """{"start":1.5}""", """{"start":[]}""")) {
+            val list = tolerant.decodeScreen("""{"body":{"type":"list","spacing":2,"content_padding":$bad}}""").body
+            assertEquals(SduiList(spacing = 2), list, bad)
+        }
+        assertEquals(List(8) { DecodeErrorKind.FieldIgnored }, errors.map { it.kind })
+        assertEquals("Ignored 'fallback': expected an object of the documented shape", errors.first().message)
+    }
+
+    @Test
+    fun gradientAndContentPaddingDecode() {
+        assertEquals(
+            SduiGradient("horizontal", listOf(SduiGradientStop(0f, "#000000", 0f), SduiGradientStop(1f, "#000000"))),
+            body("""{"type":"gradient","direction":"horizontal","stops":[{"offset":0,"color":"#000000","alpha":0},{"offset":1,"color":"#000000"}]}"""),
+        )
+        val list = body("""{"type":"list","content_padding":{"start":16,"end":8}}""") as SduiList
+        assertEquals(16, list.contentPadding?.resolvedStart)
+        assertEquals(8, list.contentPadding?.resolvedEnd)
     }
 
     @Test

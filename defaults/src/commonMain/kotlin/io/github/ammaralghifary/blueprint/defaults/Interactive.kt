@@ -10,12 +10,14 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import io.github.ammaralghifary.blueprint.modifier.LocalSduiColorResolver
 import io.github.ammaralghifary.blueprint.model.SduiAction
 import io.github.ammaralghifary.blueprint.model.SduiComponent
+import io.github.ammaralghifary.blueprint.model.SduiIdentifiable
 import io.github.ammaralghifary.blueprint.model.SduiModifier
+import io.github.ammaralghifary.blueprint.modifier.LocalSduiColorResolver
 import io.github.ammaralghifary.blueprint.modifier.toTextStyle
 import io.github.ammaralghifary.blueprint.render.SduiScope
+import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 /**
@@ -31,7 +33,8 @@ public data class SduiButton(
     val action: SduiAction? = null,
     val variant: String? = null,
     override val modifier: SduiModifier? = null,
-) : SduiComponent
+    @SerialName("id") override val id: String? = null,
+) : SduiComponent, SduiIdentifiable
 
 /**
  * `card`: a container that dispatches [action] when tapped, except while
@@ -44,7 +47,8 @@ public data class SduiCard(
     val children: List<SduiComponent> = emptyList(),
     val action: SduiAction? = null,
     override val modifier: SduiModifier? = null,
-) : SduiComponent
+    @SerialName("id") override val id: String? = null,
+) : SduiComponent, SduiIdentifiable
 
 @Composable
 internal fun RenderButton(c: SduiButton, mod: Modifier, scope: SduiScope) {

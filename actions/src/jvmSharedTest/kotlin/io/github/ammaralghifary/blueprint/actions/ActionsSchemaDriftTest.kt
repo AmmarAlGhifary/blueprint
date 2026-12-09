@@ -31,6 +31,7 @@ class ActionsSchemaDriftTest {
         "open_url" to OpenUrlAction.serializer(),
         "submit" to SubmitAction.serializer(),
         "set_state" to SetStateAction.serializer(),
+        "api_call" to ApiCallAction.serializer(),
     )
 
     private fun def(name: String): JsonObject = schema["\$defs"]!!.jsonObject[name]!!.jsonObject
@@ -62,6 +63,7 @@ class ActionsSchemaDriftTest {
             "open_url" to "\"url\":\"u\"",
             "submit" to "\"target\":\"t\"",
             "set_state" to "\"key\":\"k\",\"value\":1",
+            "api_call" to "\"method\":\"GET\",\"endpoint\":\"a\"",
         )
         val blueprint = Blueprint(sduiRegistry { component<Trigger>("trigger") { _, _, _ -> }; sduiActions() })
         for ((type, fields) in samples) {
