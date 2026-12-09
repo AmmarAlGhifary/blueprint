@@ -15,11 +15,11 @@ public final class io/github/ammaralghifary/blueprint/defaults/ComposableSinglet
 	public final fun getLambda$-622758269$defaults_release ()Lkotlin/jvm/functions/Function5;
 	public final fun getLambda$-767317821$defaults_release ()Lkotlin/jvm/functions/Function5;
 	public final fun getLambda$-979875332$defaults_release ()Lkotlin/jvm/functions/Function5;
-	public final fun getLambda$1496725493$defaults_release ()Lkotlin/jvm/functions/Function5;
 	public final fun getLambda$1634860111$defaults_release ()Lkotlin/jvm/functions/Function5;
 	public final fun getLambda$2095874371$defaults_release ()Lkotlin/jvm/functions/Function5;
 	public final fun getLambda$56634416$defaults_release ()Lkotlin/jvm/functions/Function5;
 	public final fun getLambda$676198300$defaults_release ()Lkotlin/jvm/functions/Function5;
+	public final fun getLambda$792862518$defaults_release ()Lkotlin/jvm/functions/Function5;
 	public final fun getLambda$850826255$defaults_release ()Lkotlin/jvm/functions/Function5;
 }
 
