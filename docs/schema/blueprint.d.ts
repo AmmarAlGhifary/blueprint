@@ -295,6 +295,19 @@ export interface IconButtonComponent<A extends { type: string } = never> extends
   tint?: BlueprintColor;
 }
 
+/** An app bar, normally the screen's `top_bar`. */
+export interface TopBarComponent<C extends CustomComponent = never, A extends { type: string } = never>
+  extends ComponentBase {
+  type: "top_bar";
+  title?: BlueprintComponent<C, A>;
+  navigation_icon?: BlueprintComponent<C, A>;
+  actions?: BlueprintComponent<C, A>[];
+  /** Of the title. Unknown falls back to `start`. */
+  alignment?: "start" | "center";
+  background_color?: BlueprintColor;
+  content_color?: BlueprintColor;
+}
+
 /** A button of a dialog. Without an `action` it only closes the dialog. */
 export interface DialogButton<A extends { type: string } = never> {
   label: string;
@@ -345,11 +358,12 @@ export type BlueprintComponent<C extends CustomComponent = never, A extends { ty
   | DialogComponent<A>
   | IconComponent
   | IconButtonComponent<A>
+  | TopBarComponent<C, A>
   | C;
 
 /**
- * The root of a payload. Blueprint draws no scaffold or app bar, so any other root key (an `app_bar`,
- * a `type: "screen"`) is ignored; the host app can read it itself.
+ * The root of a payload. Blueprint draws no scaffold, and any root key not listed here (a
+ * `bottom_bar`, a `type: "screen"`) is ignored; the host app can read it itself.
  */
 export interface BlueprintScreen<C extends CustomComponent = never, A extends { type: string } = never> {
   /** Kept as sent; Blueprint does not act on it. */
@@ -358,5 +372,7 @@ export interface BlueprintScreen<C extends CustomComponent = never, A extends { 
   version?: number;
   /** Major version of this schema the screen was written for. Absent means 1. */
   schema_version?: 1;
+  /** Drawn above `body` and outside its scrolling. Normally a `top_bar` component. */
+  top_bar?: BlueprintComponent<C, A>;
   body: BlueprintComponent<C, A>;
 }

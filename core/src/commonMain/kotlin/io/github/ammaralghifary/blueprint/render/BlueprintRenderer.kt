@@ -1,5 +1,6 @@
 package io.github.ammaralghifary.blueprint.render
 
+import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -22,7 +23,8 @@ import io.github.ammaralghifary.blueprint.registry.SduiRegistry
 import kotlinx.serialization.json.JsonObject
 
 /**
- * Renders [screen].body recursively through [blueprint]'s registry.
+ * Renders [screen].body recursively through [blueprint]'s registry. When the screen has a
+ * [SduiScreen.topBar], it is drawn above the body in a column that takes [modifier]; no Scaffold is used.
  *
  * Actions fired by components reach the host through [onActionEvent] (which also says which
  * component fired it) and [onAction] (the action alone). Both are called when both are given, so an
@@ -37,7 +39,15 @@ public fun BlueprintRenderer(
     onActionEvent: ((ActionEvent) -> Unit)? = null,
     onAction: (SduiAction) -> Unit = {},
 ) {
-    BlueprintRenderer(screen.body, blueprint, modifier, onActionEvent, onAction)
+    val topBar = screen.topBar
+    if (topBar == null) {
+        BlueprintRenderer(screen.body, blueprint, modifier, onActionEvent, onAction)
+    } else {
+        Column(modifier) {
+            BlueprintRenderer(topBar, blueprint, Modifier, onActionEvent, onAction)
+            BlueprintRenderer(screen.body, blueprint, Modifier, onActionEvent, onAction)
+        }
+    }
 }
 
 /** Renders a single [component] subtree. Callbacks as for the [SduiScreen] overload. */

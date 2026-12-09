@@ -20,6 +20,10 @@
     },
     "body": {
       "$ref": "#/$defs/Component"
+    },
+    "top_bar": {
+      "$ref": "#/$defs/Component",
+      "description": "Drawn above body and outside its scrolling. Normally the stock top_bar."
     }
   },
   "required": [
@@ -928,8 +932,53 @@
         "content_description"
       ]
     },
+    "TopBar": {
+      "description": "Stock component (:defaults). An app bar, normally the screen's top_bar.",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "top_bar"
+        },
+        "title": {
+          "$ref": "#/$defs/Component"
+        },
+        "navigation_icon": {
+          "$ref": "#/$defs/Component"
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Component"
+          }
+        },
+        "alignment": {
+          "type": "string",
+          "enum": [
+            "start",
+            "center"
+          ],
+          "description": "Of the title. Unknown falls back to start."
+        },
+        "background_color": {
+          "$ref": "#/$defs/Color"
+        },
+        "content_color": {
+          "$ref": "#/$defs/Color"
+        },
+        "id": {
+          "type": "string",
+          "description": "Optional name of the node, unique per screen."
+        },
+        "modifier": {
+          "$ref": "#/$defs/Modifier"
+        }
+      },
+      "required": [
+        "type"
+      ]
+    },
     "Component": {
-      "description": "One node of the tree. The thirteen stock types are checked in full. Any other 'type' is accepted and left to the host's registry; an app that does not know it shows a placeholder in debug builds and nothing in release, and the rest of the screen still renders.",
+      "description": "One node of the tree. The fourteen stock types are checked in full. Any other 'type' is accepted and left to the host's registry; an app that does not know it shows a placeholder in debug builds and nothing in release, and the rest of the screen still renders.",
       "type": "object",
       "properties": {
         "type": {
@@ -1140,6 +1189,21 @@
           },
           "then": {
             "$ref": "#/$defs/IconButton"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "top_bar"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "$ref": "#/$defs/TopBar"
           }
         }
       ]

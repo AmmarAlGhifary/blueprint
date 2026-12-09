@@ -44,6 +44,7 @@ class DefaultsSchemaDriftTest {
         "dialog" to SduiDialog.serializer(),
         "icon" to SduiIcon.serializer(),
         "icon_button" to SduiIconButton.serializer(),
+        "top_bar" to SduiTopBar.serializer(),
     )
 
     private fun def(name: String): JsonObject = schema["\$defs"]!!.jsonObject[name]!!.jsonObject

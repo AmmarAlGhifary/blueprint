@@ -248,7 +248,7 @@ final class io.github.ammaralghifary.blueprint.model/SduiPadding { // io.github.
 }
 
 final class io.github.ammaralghifary.blueprint.model/SduiScreen { // io.github.ammaralghifary.blueprint.model/SduiScreen|null[0]
-    constructor <init>(kotlin/String? = ..., io.github.ammaralghifary.blueprint.model/SduiComponent, kotlin/Int? = ..., kotlin/Int? = ...) // io.github.ammaralghifary.blueprint.model/SduiScreen.<init>|<init>(kotlin.String?;io.github.ammaralghifary.blueprint.model.SduiComponent;kotlin.Int?;kotlin.Int?){}[0]
+    constructor <init>(kotlin/String? = ..., io.github.ammaralghifary.blueprint.model/SduiComponent, kotlin/Int? = ..., kotlin/Int? = ..., io.github.ammaralghifary.blueprint.model/SduiComponent? = ...) // io.github.ammaralghifary.blueprint.model/SduiScreen.<init>|<init>(kotlin.String?;io.github.ammaralghifary.blueprint.model.SduiComponent;kotlin.Int?;kotlin.Int?;io.github.ammaralghifary.blueprint.model.SduiComponent?){}[0]
 
     final val body // io.github.ammaralghifary.blueprint.model/SduiScreen.body|{}body[0]
         final fun <get-body>(): io.github.ammaralghifary.blueprint.model/SduiComponent // io.github.ammaralghifary.blueprint.model/SduiScreen.body.<get-body>|<get-body>(){}[0]
@@ -256,6 +256,8 @@ final class io.github.ammaralghifary.blueprint.model/SduiScreen { // io.github.a
         final fun <get-id>(): kotlin/String? // io.github.ammaralghifary.blueprint.model/SduiScreen.id.<get-id>|<get-id>(){}[0]
     final val schemaVersion // io.github.ammaralghifary.blueprint.model/SduiScreen.schemaVersion|{}schemaVersion[0]
         final fun <get-schemaVersion>(): kotlin/Int? // io.github.ammaralghifary.blueprint.model/SduiScreen.schemaVersion.<get-schemaVersion>|<get-schemaVersion>(){}[0]
+    final val topBar // io.github.ammaralghifary.blueprint.model/SduiScreen.topBar|{}topBar[0]
+        final fun <get-topBar>(): io.github.ammaralghifary.blueprint.model/SduiComponent? // io.github.ammaralghifary.blueprint.model/SduiScreen.topBar.<get-topBar>|<get-topBar>(){}[0]
     final val version // io.github.ammaralghifary.blueprint.model/SduiScreen.version|{}version[0]
         final fun <get-version>(): kotlin/Int? // io.github.ammaralghifary.blueprint.model/SduiScreen.version.<get-version>|<get-version>(){}[0]
 
@@ -263,7 +265,8 @@ final class io.github.ammaralghifary.blueprint.model/SduiScreen { // io.github.a
     final fun component2(): io.github.ammaralghifary.blueprint.model/SduiComponent // io.github.ammaralghifary.blueprint.model/SduiScreen.component2|component2(){}[0]
     final fun component3(): kotlin/Int? // io.github.ammaralghifary.blueprint.model/SduiScreen.component3|component3(){}[0]
     final fun component4(): kotlin/Int? // io.github.ammaralghifary.blueprint.model/SduiScreen.component4|component4(){}[0]
-    final fun copy(kotlin/String? = ..., io.github.ammaralghifary.blueprint.model/SduiComponent = ..., kotlin/Int? = ..., kotlin/Int? = ...): io.github.ammaralghifary.blueprint.model/SduiScreen // io.github.ammaralghifary.blueprint.model/SduiScreen.copy|copy(kotlin.String?;io.github.ammaralghifary.blueprint.model.SduiComponent;kotlin.Int?;kotlin.Int?){}[0]
+    final fun component5(): io.github.ammaralghifary.blueprint.model/SduiComponent? // io.github.ammaralghifary.blueprint.model/SduiScreen.component5|component5(){}[0]
+    final fun copy(kotlin/String? = ..., io.github.ammaralghifary.blueprint.model/SduiComponent = ..., kotlin/Int? = ..., kotlin/Int? = ..., io.github.ammaralghifary.blueprint.model/SduiComponent? = ...): io.github.ammaralghifary.blueprint.model/SduiScreen // io.github.ammaralghifary.blueprint.model/SduiScreen.copy|copy(kotlin.String?;io.github.ammaralghifary.blueprint.model.SduiComponent;kotlin.Int?;kotlin.Int?;io.github.ammaralghifary.blueprint.model.SduiComponent?){}[0]
     final fun equals(kotlin/Any?): kotlin/Boolean // io.github.ammaralghifary.blueprint.model/SduiScreen.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // io.github.ammaralghifary.blueprint.model/SduiScreen.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // io.github.ammaralghifary.blueprint.model/SduiScreen.toString|toString(){}[0]

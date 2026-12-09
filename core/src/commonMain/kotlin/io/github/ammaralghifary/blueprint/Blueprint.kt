@@ -189,19 +189,12 @@ public class Blueprint(
 
     /**
      * The envelope failed to decode. Keep whatever is still usable: a bad `screen_id`, `version` or
-     * `schema_version` must not throw away a perfectly good body.
+     * `schema_version` must not throw away a perfectly good body, and `body` and `top_bar` stand or fall alone.
      */
     private fun salvageScreen(root: JsonObject, error: IllegalArgumentException): SduiScreen {
         val message = describeFailure(error, sink.fieldNames)
-        val body = (root["body"] as? JsonObject)?.let {
-            val mark = sink.mark()
-            try {
-                json.decodeFromJsonElement(PolymorphicSerializer(SduiComponent::class), it)
-            } catch (_: IllegalArgumentException) {
-                sink.rollback(mark)
-                null
-            }
-        }
+        val body = salvageNode(root["body"])
+        val topBar = salvageNode(root["top_bar"])
         val reported = if (body == null) message else "Ignored invalid screen metadata: $message"
         sink.report(DecodeError(DecodeErrorKind.InvalidPayload, null, reported, root))
         return SduiScreen(
@@ -209,7 +202,19 @@ public class Blueprint(
             body = body ?: UnknownComponent(null, root, error = message),
             version = (root["version"] as? JsonPrimitive)?.intOrNull,
             schemaVersion = (root["schema_version"] as? JsonPrimitive)?.intOrNull,
+            topBar = topBar,
         )
+    }
+
+    private fun salvageNode(element: JsonElement?): SduiComponent? {
+        if (element !is JsonObject) return null
+        val mark = sink.mark()
+        return try {
+            json.decodeFromJsonElement(PolymorphicSerializer(SduiComponent::class), element)
+        } catch (_: IllegalArgumentException) {
+            sink.rollback(mark)
+            null
+        }
     }
 
     private fun invalid(root: JsonObject, message: String?): SduiScreen {
