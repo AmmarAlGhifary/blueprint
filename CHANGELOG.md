@@ -26,6 +26,8 @@ All notable changes to Blueprint are recorded here. The format follows
 
 ### Changed
 
+- A malformed optional object of plain values on an identifiable component (`image.fallback`,
+  `list.content_padding`) now costs only that field, reported as `FieldIgnored`.
 - **Breaking (behaviour)**: `DefaultSduiRegistry` now registers `gradient`, so a host's own `gradient`
   registration on top of it throws unless it passes `replace = true`.
 - **Breaking (binary)**: `SduiImage` and `SduiList` have new constructor parameters; code compiled against

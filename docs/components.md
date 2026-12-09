@@ -95,7 +95,8 @@ Action: `{"type": "navigate", "destination": "…", "params": {"k": "v"}}` → `
 
 `fallback` is shown when `url` is null, absent or blank, or fails to load. It draws `text` as sent, or else
 the [icon](#icons) named `icon`, on `color`. `placeholder_color` shows while the picture loads.
-`aspect_ratio` is width over height; give the image a width or let it take the room it has. `circle` makes
+A malformed `fallback` (like a list's `content_padding`) is dropped and reported; the node stays.
+`aspect_ratio` is width over height, ignored outside 0.1 to 10; give the image a width or let it take the room it has. `circle` makes
 it square unless `aspect_ratio` says otherwise; for round corners use `modifier.corner_radius`.
 
 ## Gradients

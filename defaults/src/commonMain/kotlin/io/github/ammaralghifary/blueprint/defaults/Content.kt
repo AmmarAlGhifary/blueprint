@@ -52,7 +52,7 @@ public data class SduiText(
 
 /**
  * `image`: a remote image. [scale] is `fit|crop|fill` (unknown → fit); a null [contentDescription]
- * marks it decorative. [aspectRatio] is width over height, ignored unless positive. [shape] `circle` clips to
+ * marks it decorative. [aspectRatio] is width over height, ignored outside 0.1..10. [shape] `circle` clips to
  * a circle (square unless [aspectRatio] says otherwise); round corners with `modifier.corner_radius`.
  * [fallback] is shown when [url] is null or blank or fails to load, [placeholderColor] (hex or `@role`) while
  * it loads.
@@ -98,10 +98,13 @@ internal fun RenderText(c: SduiText, mod: Modifier) {
     )
 }
 
+// Far outside this, the other side no longer fits in layout Constraints, which throws.
+private val ASPECT_RATIOS = 0.1f..10f
+
 @Composable
 internal fun RenderImage(c: SduiImage, mod: Modifier) {
     val circle = c.shape == "circle"
-    val ratio = c.aspectRatio?.takeIf { it > 0f && it.isFinite() } ?: if (circle) 1f else null
+    val ratio = c.aspectRatio?.takeIf { it in ASPECT_RATIOS } ?: if (circle) 1f else null
     var shaped = if (ratio != null) mod.aspectRatio(ratio) else mod
     if (circle) shaped = shaped.clip(CircleShape)
 

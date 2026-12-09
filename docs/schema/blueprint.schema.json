@@ -558,8 +558,9 @@
         },
         "aspect_ratio": {
           "type": "number",
-          "exclusiveMinimum": 0,
-          "description": "Width over height."
+          "minimum": 0.1,
+          "maximum": 10,
+          "description": "Width over height. Ignored outside this range."
         },
         "shape": {
           "type": "string",

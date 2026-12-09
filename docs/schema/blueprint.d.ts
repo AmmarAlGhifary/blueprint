@@ -201,7 +201,7 @@ export interface ImageComponent extends ComponentBase {
   content_description?: string;
   /** Unknown falls back to `fit`. */
   scale?: "fit" | "crop" | "fill";
-  /** Width over height; ignored unless positive. */
+  /** Width over height; ignored outside 0.1 to 10. */
   aspect_ratio?: number;
   /** Unknown falls back to `rectangle`. Round corners with `modifier.corner_radius`. */
   shape?: "rectangle" | "circle";

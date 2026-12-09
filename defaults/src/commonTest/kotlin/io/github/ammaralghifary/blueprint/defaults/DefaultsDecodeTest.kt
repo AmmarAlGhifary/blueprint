@@ -1,6 +1,8 @@
 package io.github.ammaralghifary.blueprint.defaults
 
 import io.github.ammaralghifary.blueprint.Blueprint
+import io.github.ammaralghifary.blueprint.model.DecodeError
+import io.github.ammaralghifary.blueprint.model.DecodeErrorKind
 import io.github.ammaralghifary.blueprint.model.NavigateAction
 import io.github.ammaralghifary.blueprint.model.SduiComponent
 import io.github.ammaralghifary.blueprint.model.UnknownComponent
@@ -99,6 +101,22 @@ class DefaultsDecodeTest {
                     "fallback":{"color":"@primary","text":"AB","icon":"person"}}""",
             ),
         )
+    }
+
+    @Test
+    fun aMalformedFallbackOrContentPaddingCostsOnlyThatField() {
+        val errors = mutableListOf<DecodeError>()
+        val tolerant = Blueprint(DefaultSduiRegistry, onDecodeError = { errors += it })
+        for (bad in listOf("\"x\"", "[]", "7", """{"text":{}}""")) {
+            val image = tolerant.decodeScreen("""{"body":{"type":"image","url":"u","fallback":$bad}}""").body
+            assertEquals(SduiImage("u"), image, bad)
+        }
+        for (bad in listOf("16", """{"start":"wide"}""", """{"start":1.5}""", """{"start":[]}""")) {
+            val list = tolerant.decodeScreen("""{"body":{"type":"list","spacing":2,"content_padding":$bad}}""").body
+            assertEquals(SduiList(spacing = 2), list, bad)
+        }
+        assertEquals(List(8) { DecodeErrorKind.FieldIgnored }, errors.map { it.kind })
+        assertEquals("Ignored 'fallback': expected an object of the documented shape", errors.first().message)
     }
 
     @Test

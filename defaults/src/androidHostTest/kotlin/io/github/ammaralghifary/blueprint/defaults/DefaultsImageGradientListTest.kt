@@ -75,6 +75,19 @@ class DefaultsImageGradientListTest {
         compose.waitUntil(5_000) { compose.onAllNodes(androidx.compose.ui.test.hasText("AB")).fetchSemanticsNodes().isNotEmpty() }
     }
 
+    @Test
+    fun aTinyAspectRatioInAScrollableColumnIsIgnored() {
+        show("""{"type":"column","scrollable":true,"children":[
+            {"type":"image","aspect_ratio":0.000001},{"type":"text","text":"after"}]}""")
+        compose.onNodeWithText("after").assertExists()
+    }
+
+    @Test
+    fun aHugeAspectRatioInARowIsIgnored() {
+        show("""{"type":"row","children":[{"type":"image","aspect_ratio":1e30},{"type":"text","text":"after"}]}""")
+        compose.onNodeWithText("after").assertExists()
+    }
+
     private fun scrim(stops: String) = """{"type":"box","children":[
         {"type":"spacer","size":100},
         {"type":"gradient","stops":[$stops]}]}"""
