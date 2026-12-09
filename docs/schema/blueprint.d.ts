@@ -6,7 +6,7 @@
  * or action 'type' it does not know, so one new server component never breaks a screen. These types
  * are stricter on purpose, so the compiler catches a typo or a missing required field before it ships.
  *
- * The stock components and the 'navigate', 'open_url', 'submit' and 'set_state' actions are typed in full. To send a component or action of
+ * The stock components and the 'navigate', 'open_url', 'submit', 'set_state' and 'api_call' actions are typed in full. To send a component or action of
  * your own (one the host app registered), pass its interface as a type argument:
  *
  *     interface ScheduleCard { type: "schedule_card"; title: string; time: string }
@@ -147,12 +147,32 @@ export interface SetStateAction {
   value: string | number | boolean | null;
 }
 
+/**
+ * Asks the app to call `endpoint` on its own server. Needs `blueprint-actions`. A 2xx answer may be a
+ * `BlueprintPatchResponse`.
+ */
+export interface ApiCallAction {
+  type: "api_call";
+  method: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
+  /** Relative to the app's base URL: no scheme, leading `/`, `//`, `..`, `@`, `#`, backslash, spaces or `%25`. */
+  endpoint: string;
+  /** Sent as it is. */
+  body?: { [key: string]: unknown };
+}
+
+/** At most 50 entries and 1 MiB (UTF-8). Other keys are ignored. */
+export interface BlueprintPatchResponse<C extends CustomComponent = never, A extends { type: string } = never> {
+  /** `node` has the same `id` and `type` as the node it replaces. */
+  patch?: { id: string; node: BlueprintComponent<C, A> }[];
+}
+
 /** The built-in actions, plus any action of your own: `BlueprintAction<{ type: "share"; text: string }>`. */
 export type BlueprintAction<A extends { type: string } = never> =
   | NavigateAction
   | OpenUrlAction
   | SubmitAction
   | SetStateAction
+  | ApiCallAction
   | A;
 
 interface ComponentBase {
@@ -275,6 +295,19 @@ export interface IconButtonComponent<A extends { type: string } = never> extends
   tint?: BlueprintColor;
 }
 
+/** An app bar, normally the screen's `top_bar`. */
+export interface TopBarComponent<C extends CustomComponent = never, A extends { type: string } = never>
+  extends ComponentBase {
+  type: "top_bar";
+  title?: BlueprintComponent<C, A>;
+  navigation_icon?: BlueprintComponent<C, A>;
+  actions?: BlueprintComponent<C, A>[];
+  /** Of the title. Unknown falls back to `start`. */
+  alignment?: "start" | "center";
+  background_color?: BlueprintColor;
+  content_color?: BlueprintColor;
+}
+
 /** A button of a dialog. Without an `action` it only closes the dialog. */
 export interface DialogButton<A extends { type: string } = never> {
   label: string;
@@ -325,11 +358,12 @@ export type BlueprintComponent<C extends CustomComponent = never, A extends { ty
   | DialogComponent<A>
   | IconComponent
   | IconButtonComponent<A>
+  | TopBarComponent<C, A>
   | C;
 
 /**
- * The root of a payload. Blueprint draws no scaffold or app bar, so any other root key (an `app_bar`,
- * a `type: "screen"`) is ignored; the host app can read it itself.
+ * The root of a payload. Blueprint draws no scaffold, and any root key not listed here (a
+ * `bottom_bar`, a `type: "screen"`) is ignored; the host app can read it itself.
  */
 export interface BlueprintScreen<C extends CustomComponent = never, A extends { type: string } = never> {
   /** Kept as sent; Blueprint does not act on it. */
@@ -338,5 +372,7 @@ export interface BlueprintScreen<C extends CustomComponent = never, A extends { 
   version?: number;
   /** Major version of this schema the screen was written for. Absent means 1. */
   schema_version?: 1;
+  /** Drawn above `body` and outside its scrolling. Normally a `top_bar` component. */
+  top_bar?: BlueprintComponent<C, A>;
   body: BlueprintComponent<C, A>;
 }

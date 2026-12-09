@@ -20,6 +20,10 @@
     },
     "body": {
       "$ref": "#/$defs/Component"
+    },
+    "top_bar": {
+      "$ref": "#/$defs/Component",
+      "description": "Drawn above body and outside its scrolling. Normally the stock top_bar."
     }
   },
   "required": [
@@ -314,8 +318,68 @@
         "value"
       ]
     },
+    "ApiCallAction": {
+      "description": "Registered by blueprint-actions. Asks the host to call endpoint on its own server. A 2xx answer may carry a patch (PatchResponse).",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "api_call"
+        },
+        "method": {
+          "type": "string",
+          "enum": [
+            "GET",
+            "POST",
+            "PUT",
+            "PATCH",
+            "DELETE"
+          ]
+        },
+        "endpoint": {
+          "type": "string",
+          "pattern": "^(?![/])(?![^/?]*:)(?!.*(//|\\.\\.|%2[5eEfF]|%5[cC]))[^\\s\\\\@#]+$",
+          "description": "A path relative to the app's base URL."
+        },
+        "body": {
+          "type": "object",
+          "description": "Sent as it is."
+        }
+      },
+      "required": [
+        "type",
+        "method",
+        "endpoint"
+      ]
+    },
+    "PatchResponse": {
+      "description": "What a 2xx answer to api_call may carry. Other keys are ignored. At most 50 entries and 1 MiB (UTF-8).",
+      "type": "object",
+      "properties": {
+        "patch": {
+          "type": "array",
+          "maxItems": 50,
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "The id of the node to replace."
+              },
+              "node": {
+                "$ref": "#/$defs/Component",
+                "description": "Same type as the node it replaces, with the same id."
+              }
+            },
+            "required": [
+              "id",
+              "node"
+            ]
+          }
+        }
+      }
+    },
     "Action": {
-      "description": "Something a component fires when tapped. The stock pack registers 'navigate'; blueprint-actions registers 'open_url', 'submit' and 'set_state'. Any other 'type' is accepted: the host may register its own, and an unknown one becomes an UnknownAction that is still delivered to the host.",
+      "description": "Something a component fires when tapped. The stock pack registers 'navigate'; blueprint-actions registers 'open_url', 'submit', 'set_state' and 'api_call'. Any other 'type' is accepted: the host may register its own, and an unknown one becomes an UnknownAction that is still delivered to the host.",
       "type": "object",
       "properties": {
         "type": {
@@ -384,6 +448,21 @@
           },
           "then": {
             "$ref": "#/$defs/SetStateAction"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "api_call"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "$ref": "#/$defs/ApiCallAction"
           }
         }
       ]
@@ -853,8 +932,53 @@
         "content_description"
       ]
     },
+    "TopBar": {
+      "description": "Stock component (:defaults). An app bar, normally the screen's top_bar.",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "top_bar"
+        },
+        "title": {
+          "$ref": "#/$defs/Component"
+        },
+        "navigation_icon": {
+          "$ref": "#/$defs/Component"
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Component"
+          }
+        },
+        "alignment": {
+          "type": "string",
+          "enum": [
+            "start",
+            "center"
+          ],
+          "description": "Of the title. Unknown falls back to start."
+        },
+        "background_color": {
+          "$ref": "#/$defs/Color"
+        },
+        "content_color": {
+          "$ref": "#/$defs/Color"
+        },
+        "id": {
+          "type": "string",
+          "description": "Optional name of the node, unique per screen."
+        },
+        "modifier": {
+          "$ref": "#/$defs/Modifier"
+        }
+      },
+      "required": [
+        "type"
+      ]
+    },
     "Component": {
-      "description": "One node of the tree. The thirteen stock types are checked in full. Any other 'type' is accepted and left to the host's registry; an app that does not know it shows a placeholder in debug builds and nothing in release, and the rest of the screen still renders.",
+      "description": "One node of the tree. The fourteen stock types are checked in full. Any other 'type' is accepted and left to the host's registry; an app that does not know it shows a placeholder in debug builds and nothing in release, and the rest of the screen still renders.",
       "type": "object",
       "properties": {
         "type": {
@@ -1065,6 +1189,21 @@
           },
           "then": {
             "$ref": "#/$defs/IconButton"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "top_bar"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "$ref": "#/$defs/TopBar"
           }
         }
       ]

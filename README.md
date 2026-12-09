@@ -72,8 +72,10 @@ A payload for the registry above:
 - [Stock components](docs/components.md#vocabulary): text, image, button, card, layouts, list, dialog, icons.
 - [Theme colour roles](docs/components.md#colours) such as `"@on_surface"`, once you wrap your content in
   `ProvideMaterialColorRoles`.
-- [Actions](docs/components.md#actions): `open_url`, `submit` and `set_state`, with running and failed states.
-  Your handler decides what happens; the library never opens or sends anything.
+- [Actions](docs/components.md#actions): `open_url`, `submit`, `set_state` and `api_call`, with running and
+  failed states. Your handler decides what happens; the library never opens or sends anything.
+- [Node ids and patching](docs/components.md#api-calls-and-patching): an `api_call` answer can replace nodes by
+  `id`. A [top bar](docs/components.md#top-bar) stays put above a scrolling body.
 - [Tolerant decoding](docs/components.md#tolerant-decoding): `decodeScreen` never throws, and a node it cannot
   use degrades alone.
 

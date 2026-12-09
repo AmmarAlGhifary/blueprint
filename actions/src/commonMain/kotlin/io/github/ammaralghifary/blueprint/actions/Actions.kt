@@ -62,12 +62,13 @@ public data class SetStateAction(
 }
 
 /**
- * Registers [OpenUrlAction] as `open_url`, [SubmitAction] as `submit` and [SetStateAction] as
- * `set_state`. `navigate` is not included; the stock pack in `blueprint-defaults` registers it. Like
+ * Registers [OpenUrlAction] as `open_url`, [SubmitAction] as `submit`, [SetStateAction] as
+ * `set_state` and [ApiCallAction] as `api_call`. `navigate` is not included; the stock pack in `blueprint-defaults` registers it. Like
  * any registration, a type that is already taken throws.
  */
 public fun SduiRegistryBuilder.sduiActions() {
     action<OpenUrlAction>("open_url")
     action<SubmitAction>("submit")
     action<SetStateAction>("set_state")
+    action<ApiCallAction>("api_call")
 }

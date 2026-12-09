@@ -5,8 +5,8 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 /**
- * Root of a payload. A plain holder for [body]: Blueprint draws no Scaffold, app bar or dialogs,
- * those belong to the host app (or to components you register).
+ * Root of a payload. A plain holder for [body]: Blueprint draws no Scaffold; that and any other
+ * chrome belong to the host app (or to components you register).
  *
  * @author Ammar Al Ghifary
  */
@@ -23,4 +23,6 @@ public data class SduiScreen(
      * [Blueprint.supportedSchemaVersions] is kept here and reported while decoding.
      */
     @SerialName("schema_version") val schemaVersion: Int? = null,
+    /** The `top_bar` node, drawn above [body] and outside its scrolling. The type is a registered component. */
+    @SerialName("top_bar") val topBar: SduiComponent? = null,
 )

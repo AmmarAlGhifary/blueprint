@@ -13,6 +13,13 @@ All notable changes to Blueprint are recorded here. The format follows
   and `UnknownComponent` implement.
 - `DecodeErrorKind.FieldIgnored`: a malformed optional field was dropped and the node kept. A non-string or
   blank `id` is reported this way.
+- A screen takes a `top_bar` next to `body`, kept outside the body's scrolling (`SduiScreen.topBar`,
+  `blueprint-core`), and `blueprint-defaults` has a stock `top_bar` component with
+  `LocalSduiShowNavigationIcon`.
+- `api_call` action (`blueprint-actions`): the app performs the request through `SduiApiExecutor`, and a
+  `patch` in the answer replaces nodes by `id` without reloading. `blueprint-core` has `SduiPatchSource`,
+  `Blueprint.decodeNode` and `Blueprint.parseJson`.
+- The renderer draws at most 100 nodes deep. This also applies to screens built in code.
 
 ### Changed
 
@@ -21,6 +28,14 @@ All notable changes to Blueprint are recorded here. The format follows
   models must be recompiled. Constructor references such as `::SduiText` no longer fit the old function type,
   and `id` now takes part in `equals`, `hashCode` and `toString`.
 - **Breaking (source)**: an exhaustive `when` over `DecodeErrorKind` needs a `FieldIgnored` branch.
+- **Breaking (behaviour)**: `DefaultSduiRegistry` now registers `top_bar`, so a host's own `top_bar`
+  registration on top of it throws unless it passes `replace = true`.
+- **Breaking (behaviour)**: Blueprint now draws a root `top_bar`, so an app that drew its own bar from that
+  key gets two.
+- **Breaking (binary)**: `SduiScreen` has a new last constructor parameter, `topBar`. Code compiled against 0.6.0 must be
+  recompiled.
+- **Breaking** for apps that register an `api_call` action themselves: `sduiActions()` now registers it. Add
+  `replace = true` to your registration.
 
 ## [0.6.0] - 2026-12-08
 

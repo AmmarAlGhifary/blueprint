@@ -81,6 +81,7 @@ Read by `text` and `button`. Host components can reuse them with `modifier.toTex
 | `dialog` | **`primary`**, `secondary`, `title`, `message`, `dismissible` (default true), `on_dismiss` | a modal [dialog](#dialogs); `modifier` is not used |
 | `icon` | **`icon`**, `content_description`, `tint` (hex or a theme role such as `@primary`) | 24dp unless `modifier` sizes it; see [icons](#icons) |
 | `icon_button` | **`icon`**, **`content_description`**, `action`, `tint` (hex or a theme role such as `@primary`) | disabled when `action` is absent or [running](#actions); see [icons](#icons) |
+| `top_bar` | `title`, `navigation_icon`, `actions`, `alignment` `start\|center` (default `start`), `background_color`, `content_color` | see [top bar](#top-bar) |
 
 Action: `{"type": "navigate", "destination": "…", "params": {"k": "v"}}` → `NavigateAction`.
 
@@ -105,6 +106,35 @@ CompositionLocalProvider(LocalSduiIcons provides mapOf("logo" to Logo)) {
     BlueprintRenderer(screen, blueprint)
 }
 ```
+
+## Top bar
+
+Send it as the screen's `top_bar`, next to `body`, so that it stays put while the body scrolls. The object **must**
+carry `"type": "top_bar"`: without it the bar decodes as `UnknownComponent`, and release builds show nothing:
+
+```json
+{
+  "top_bar": {
+    "type": "top_bar",
+    "title": {"type": "text", "text": "Details", "style": "title"},
+    "navigation_icon": {"type": "icon_button", "icon": "back", "content_description": "Back",
+      "action": {"type": "navigate", "destination": "back"}},
+    "actions": [{"type": "icon_button", "icon": "share", "content_description": "Share",
+      "action": {"type": "navigate", "destination": "share"}}],
+    "background_color": "@surface"
+  },
+  "body": {"type": "column", "children": []}
+}
+```
+
+`title`, `navigation_icon` and each of `actions` are ordinary components. The two colours take hex or a
+theme role; set the bar's colour with `background_color` here, not on `modifier`, which the bar covers.
+
+- `BlueprintRenderer(screen, …)` draws the bar above the body. It uses no Scaffold.
+- The bar pads for the status bar. Inside your own `Scaffold`, mark its padding as handled with
+  `Modifier.padding(padding).consumeWindowInsets(padding)`, or the inset is applied twice.
+- To hide the navigation icon, for example under gesture navigation, provide
+  `LocalSduiShowNavigationIcon provides false`.
 
 ## Dialogs
 
@@ -182,7 +212,7 @@ fun LoadErrorDialog(error: LoadError?, onReload: () -> Unit, onBack: () -> Unit,
 
 ## Actions
 
-`blueprint-actions` is an optional module with three more actions and a controller that follows each action
+`blueprint-actions` is an optional module with four more actions and a controller that follows each action
 while the app handles it.
 
 | `type` | Fields (**required** in bold) | Kotlin |
@@ -190,6 +220,7 @@ while the app handles it.
 | `open_url` | **`url`** | `OpenUrlAction` |
 | `submit` | **`target`**, `params` (string values) | `SubmitAction` |
 | `set_state` | **`key`**, **`value`** (string, number, boolean, or `null` to remove) | `SetStateAction` |
+| `api_call` | **`method`** `GET\|POST\|PUT\|PATCH\|DELETE`, **`endpoint`** (relative), `body` (object) | `ApiCallAction` |
 
 ```kotlin
 import androidx.compose.runtime.Composable
@@ -211,7 +242,7 @@ import io.github.ammaralghifary.blueprint.render.BlueprintRenderer
 val blueprint = Blueprint(
     sduiRegistry {
         include(DefaultSduiRegistry)
-        sduiActions()                                     // open_url, submit, set_state
+        sduiActions()                                     // open_url, submit, set_state, api_call
     },
 )
 
@@ -250,7 +281,7 @@ fun ActionScreen(
 ```
 
 **Your handler has the final say, and the library does nothing outside the app.** It never navigates, opens a
-URL or sends data. Check a server-sent URL before you open it.
+URL or sends data itself (`api_call` goes through your executor). Check a server-sent URL before you open it.
 
 | What happens | Status of the action |
 |---|---|
@@ -262,7 +293,7 @@ URL or sends data. Check a server-sent URL before you open it.
 
 - While an action is `Running`, a stock `button`, `card` or [dialog](#dialogs) button that carries it is
   disabled, and a button shows a small progress indicator if it is still running after about 300 ms.
-- Actions that are equal share one status, since the payload has no node id yet: two buttons with the same
+- Actions that are equal share one status: two buttons with the same
   action are busy together. Make your own action classes data classes.
 - `set_state` writes flat keys into one store per controller, which is not persisted. Your own components read
   it with `LocalSduiActionContext.current?.stateValue("key")`; no stock component does. `controller.setState`
@@ -271,8 +302,42 @@ URL or sends data. Check a server-sent URL before you open it.
 - `onAction` on `BlueprintRenderer` is still called for every dispatch. Handle each action in one place, the
   handler or `onAction`, not both.
 - Without a controller nothing changes: actions reach your callbacks as before and have no status.
-- **Privacy:** URLs, params, keys and values are payload text. The three actions leave them out of
+- **Privacy:** URLs, params, keys and values are payload text. These actions leave them out of
   `toString()`, and the library logs nothing.
+
+### API calls and patching
+
+Build the controller with your `Blueprint` and an executor. The executor owns the base URL, credentials and
+headers.
+
+```kotlin
+SduiActionController(
+    scope,
+    handler = { ActionResult.NotHandled },   // anything but NotHandled for api_call skips the executor
+    blueprint = blueprint,
+    executor = { call -> api.send(call.method, call.endpoint, call.body) }, // returns SduiApiResponse
+    onApiError = { _, response -> if (response.status == 401) signOut() },
+)
+```
+
+A 2xx answer may replace nodes, wherever they are on the screen:
+
+```json
+{ "patch": [ { "id": "favorite_550", "node": { "type": "icon_button", "id": "favorite_550", "icon": "favorite",
+  "content_description": "Remove from favorites",
+  "action": { "type": "api_call", "method": "DELETE", "endpoint": "api/favorite/550" } } } ] }
+```
+
+- The node must carry the entry's `id` and have the type of the node it replaces, or the old node stays and
+  `onPatchRejected` is told. An unknown `id` does nothing.
+- Your own components can be patched when they implement `SduiIdentifiable`.
+- Patches live in the controller. Call `controller.clearPatches()` when you load a screen; answers still on
+  their way are then dropped.
+- Any other status patches nothing and fails the action.
+- Entries of one response do not apply inside each other's new nodes: a child patched together with its parent
+  does not show in the new parent, so put the new child inside the parent's node.
+- An `endpoint` may not contain `%25`, so a literal percent sign is refused.
+- Nodes nested more than 100 deep are not rendered.
 
 **Lists in unbounded space:** a lazy `list` needs bounded room on its scroll axis. Inside a `column` with
 `"scrollable": true`, or inside another list's item, it renders as a plain stack instead (every item is
@@ -355,5 +420,5 @@ BlueprintRenderer(
 
 ## Non-goals
 
-Icons, forms and inputs, server-driven reading of state, grids, tabs, app bars, theming tokens, and KSP
+Icons, forms and inputs, server-driven reading of state, grids, tabs, bottom bars, theming tokens, and KSP
 codegen for custom components.

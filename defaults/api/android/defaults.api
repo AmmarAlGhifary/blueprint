@@ -13,6 +13,7 @@ public final class io/github/ammaralghifary/blueprint/defaults/ComposableSinglet
 	public final fun getLambda$-2062967962$defaults_release ()Lkotlin/jvm/functions/Function5;
 	public final fun getLambda$-498683015$defaults_release ()Lkotlin/jvm/functions/Function5;
 	public final fun getLambda$-622758269$defaults_release ()Lkotlin/jvm/functions/Function5;
+	public final fun getLambda$-767317821$defaults_release ()Lkotlin/jvm/functions/Function5;
 	public final fun getLambda$-979875332$defaults_release ()Lkotlin/jvm/functions/Function5;
 	public final fun getLambda$1634860111$defaults_release ()Lkotlin/jvm/functions/Function5;
 	public final fun getLambda$2095874371$defaults_release ()Lkotlin/jvm/functions/Function5;
@@ -562,5 +563,54 @@ public final synthetic class io/github/ammaralghifary/blueprint/defaults/SduiTex
 
 public final class io/github/ammaralghifary/blueprint/defaults/SduiText$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/ammaralghifary/blueprint/defaults/SduiTopBar : io/github/ammaralghifary/blueprint/model/SduiComponent, io/github/ammaralghifary/blueprint/model/SduiIdentifiable {
+	public static final field $stable I
+	public static final field Companion Lio/github/ammaralghifary/blueprint/defaults/SduiTopBar$Companion;
+	public fun <init> ()V
+	public fun <init> (Lio/github/ammaralghifary/blueprint/model/SduiComponent;Lio/github/ammaralghifary/blueprint/model/SduiComponent;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/github/ammaralghifary/blueprint/model/SduiModifier;Ljava/lang/String;)V
+	public synthetic fun <init> (Lio/github/ammaralghifary/blueprint/model/SduiComponent;Lio/github/ammaralghifary/blueprint/model/SduiComponent;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/github/ammaralghifary/blueprint/model/SduiModifier;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lio/github/ammaralghifary/blueprint/model/SduiComponent;
+	public final fun component2 ()Lio/github/ammaralghifary/blueprint/model/SduiComponent;
+	public final fun component3 ()Ljava/util/List;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()Lio/github/ammaralghifary/blueprint/model/SduiModifier;
+	public final fun component8 ()Ljava/lang/String;
+	public final fun copy (Lio/github/ammaralghifary/blueprint/model/SduiComponent;Lio/github/ammaralghifary/blueprint/model/SduiComponent;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/github/ammaralghifary/blueprint/model/SduiModifier;Ljava/lang/String;)Lio/github/ammaralghifary/blueprint/defaults/SduiTopBar;
+	public static synthetic fun copy$default (Lio/github/ammaralghifary/blueprint/defaults/SduiTopBar;Lio/github/ammaralghifary/blueprint/model/SduiComponent;Lio/github/ammaralghifary/blueprint/model/SduiComponent;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/github/ammaralghifary/blueprint/model/SduiModifier;Ljava/lang/String;ILjava/lang/Object;)Lio/github/ammaralghifary/blueprint/defaults/SduiTopBar;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getActions ()Ljava/util/List;
+	public final fun getAlignment ()Ljava/lang/String;
+	public final fun getBackgroundColor ()Ljava/lang/String;
+	public final fun getContentColor ()Ljava/lang/String;
+	public fun getId ()Ljava/lang/String;
+	public fun getModifier ()Lio/github/ammaralghifary/blueprint/model/SduiModifier;
+	public final fun getNavigationIcon ()Lio/github/ammaralghifary/blueprint/model/SduiComponent;
+	public final fun getTitle ()Lio/github/ammaralghifary/blueprint/model/SduiComponent;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/ammaralghifary/blueprint/defaults/SduiTopBar$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
+	public static final field INSTANCE Lio/github/ammaralghifary/blueprint/defaults/SduiTopBar$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/ammaralghifary/blueprint/defaults/SduiTopBar;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/ammaralghifary/blueprint/defaults/SduiTopBar;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/ammaralghifary/blueprint/defaults/SduiTopBar$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/ammaralghifary/blueprint/defaults/TopBarKt {
+	public static final fun getLocalSduiShowNavigationIcon ()Landroidx/compose/runtime/ProvidableCompositionLocal;
 }
 

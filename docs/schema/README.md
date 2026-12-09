@@ -46,6 +46,7 @@ see the header of `blueprint.d.ts`.
 | `open_url` action | `url` |
 | `submit` action | `target` |
 | `set_state` action | `key`, and `value` (which may be `null`) |
+| `api_call` action | `method`, `endpoint` |
 | `modifier.width` / `height` | `type`, and `value` when `type` is `exact` |
 
 Everything else is optional. A missing required field degrades only that node; its siblings still render.
@@ -57,7 +58,7 @@ Blueprint accepts more than this schema does. That is deliberate: the library mu
 while the schema exists to catch mistakes.
 
 **Both accept**
-- unknown fields anywhere (ignored), for example an `app_bar` next to `body`;
+- unknown fields anywhere (ignored), for example a `bottom_bar` next to `body`;
 - a component or action `type` they do not know. An app that has not registered it shows a placeholder
   in debug builds and nothing in release, and the rest of the screen still renders. This covers custom
   components, and host-specific `carousel`, `accordion` or form types, which the stock pack does not provide.
@@ -104,12 +105,13 @@ between your app and your backend. Blueprint does no networking, so it neither s
 
 ## Where each part lives
 
-- **`:core`**: the screen envelope (`screen_id`, `version`, `schema_version`, `body`), the `modifier` box
+- **`:core`**: the screen envelope (`screen_id`, `version`, `schema_version`, `top_bar`, `body`), the `modifier` box
   model, and the model of the `navigate` action.
-- **`:defaults`**: the thirteen stock components (`text`, `image`, `button`, `card`, `column`, `row`, `box`,
-  `list`, `spacer`, `divider`, `dialog`, `icon`, `icon_button`) and the registration of `navigate`.
-- **`:actions`**: the `open_url`, `submit` and `set_state` actions, registered with `sduiActions()`. An app
-  without it treats them as unknown actions.
+- **`:defaults`**: the fourteen stock components (`text`, `image`, `button`, `card`, `column`, `row`, `box`,
+  `list`, `spacer`, `divider`, `dialog`, `icon`, `icon_button`,
+  `top_bar`) and the registration of `navigate`.
+- **`:actions`**: the `open_url`, `submit`, `set_state` and `api_call` actions, registered with `sduiActions()`.
+  An app without it treats them as unknown actions. The host app executes `api_call`; Blueprint sends nothing.
 - **Your app**: any other `type`. Register it with `component<T>("type") { … }` and add its interface to
   `BlueprintScreen<…>`.
 
@@ -132,11 +134,11 @@ Keys are `snake_case` in JSON and `camelCase` in Kotlin (`corner_radius` is `cor
 These tests compare the schema with the code, so changing a model without updating the schema fails the build.
 `SchemaDriftTest` (in `:core`) covers the screen, `modifier`, `padding`, `size` and `navigate` models, and
 that the `schema_version` limits equal `Blueprint.supportedSchemaVersions`.
-`DefaultsSchemaDriftTest` (in `:defaults`) covers the thirteen stock components and the dialog button: their field names, which are
+`DefaultsSchemaDriftTest` (in `:defaults`) covers the fourteen stock components and the dialog button: their field names, which are
 required, each field's JSON type, that the registry and the schema list the same types, that `navigate`
 decodes to a real action, and the enum values of `text.style`, `text.align`, `image.scale`, `column` and `row`
 `arrangement` and `modifier.alignment` against what the token mappers recognise.
-`ActionsSchemaDriftTest` (in `:actions`) covers the three actions it registers: their field names, which are
+`ActionsSchemaDriftTest` (in `:actions`) covers the four actions it registers: their field names, which are
 required, each field's JSON type, and that every action type in the schema decodes to a real action.
 
 `DefaultsTypeScriptDriftTest` and `ActionsTypeScriptDriftTest` check that `blueprint.d.ts` lists the same
