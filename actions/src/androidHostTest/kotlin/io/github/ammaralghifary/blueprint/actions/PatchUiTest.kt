@@ -5,6 +5,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.runtime.remember
@@ -41,8 +42,9 @@ class PatchUiTest {
     private val rejected = mutableListOf<String?>()
     private lateinit var controller: SduiActionController
 
-    private fun show(body: String) {
-        val screen = blueprint.decodeScreen("""{"body":$body}""")
+    private fun show(body: String, topBar: String? = null) {
+        val root = if (topBar == null) "" else """"top_bar":$topBar,"""
+        val screen = blueprint.decodeScreen("""{$root"body":$body}""")
         compose.setContent {
             val scope = rememberCoroutineScope()
             controller = remember {
@@ -69,6 +71,21 @@ class PatchUiTest {
         val entries = patch.joinToString(",") { (id, node) -> """{"id":"$id","node":$node}""" }
         compose.runOnIdle { answers.removeFirst().complete(SduiApiResponse(200, body = """{"patch":[$entries]}""")) }
         compose.waitForIdle()
+    }
+
+    @Test
+    fun anIconButtonInTheRootTopBarIsReplaced() {
+        val favorite = { description: String ->
+            """{"type":"icon_button","id":"fav","icon":"favorite","content_description":"$description",
+                "action":{"type":"api_call","method":"POST","endpoint":"api/favorite"}}"""
+        }
+        show("""{"type":"column"}""", topBar = """{"type":"top_bar","actions":[${favorite("Add")}]}""")
+        compose.onNodeWithContentDescription("Add").performClick()
+        compose.runOnIdle {
+            answers.removeFirst().complete(SduiApiResponse(200, body = """{"patch":[{"id":"fav","node":${favorite("Remove")}}]}"""))
+        }
+        compose.waitForIdle()
+        compose.onNodeWithContentDescription("Remove").assertIsDisplayed()
     }
 
     @Test
