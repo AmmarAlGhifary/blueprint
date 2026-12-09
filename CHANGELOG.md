@@ -5,6 +5,23 @@ All notable changes to Blueprint are recorded here. The format follows
 [Semantic Versioning](https://semver.org/) once 0.1.0 is published. The version number lives in
 `gradle.properties` (`VERSION_NAME`).
 
+## [Unreleased]
+
+### Added
+
+- Components take an optional `id`. `blueprint-core` has `SduiIdentifiable`, which the stock components
+  and `UnknownComponent` implement.
+- `DecodeErrorKind.FieldIgnored`: a malformed optional field was dropped and the node kept. A non-string or
+  blank `id` is reported this way.
+
+### Changed
+
+- **Breaking (binary)**: every stock component model in `blueprint-defaults` has a new last constructor
+  parameter, `id`. Ordinary constructor calls keep compiling; code compiled against 0.6.0 that constructs or copies these
+  models must be recompiled. Constructor references such as `::SduiText` no longer fit the old function type,
+  and `id` now takes part in `equals`, `hashCode` and `toString`.
+- **Breaking (source)**: an exhaustive `when` over `DecodeErrorKind` needs a `FieldIgnored` branch.
+
 ## [0.6.0] - 2026-12-08
 
 The public API changes are additive only; there are no breaking changes.

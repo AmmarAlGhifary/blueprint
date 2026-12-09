@@ -20,6 +20,7 @@ final enum class io.github.ammaralghifary.blueprint.model/ActionStatus : kotlin/
 }
 
 final enum class io.github.ammaralghifary.blueprint.model/DecodeErrorKind : kotlin/Enum<io.github.ammaralghifary.blueprint.model/DecodeErrorKind> { // io.github.ammaralghifary.blueprint.model/DecodeErrorKind|null[0]
+    enum entry FieldIgnored // io.github.ammaralghifary.blueprint.model/DecodeErrorKind.FieldIgnored|null[0]
     enum entry InvalidAction // io.github.ammaralghifary.blueprint.model/DecodeErrorKind.InvalidAction|null[0]
     enum entry InvalidComponent // io.github.ammaralghifary.blueprint.model/DecodeErrorKind.InvalidComponent|null[0]
     enum entry InvalidPayload // io.github.ammaralghifary.blueprint.model/DecodeErrorKind.InvalidPayload|null[0]
@@ -43,6 +44,11 @@ abstract interface io.github.ammaralghifary.blueprint.model/SduiAction // io.git
 abstract interface io.github.ammaralghifary.blueprint.model/SduiComponent { // io.github.ammaralghifary.blueprint.model/SduiComponent|null[0]
     abstract val modifier // io.github.ammaralghifary.blueprint.model/SduiComponent.modifier|{}modifier[0]
         abstract fun <get-modifier>(): io.github.ammaralghifary.blueprint.model/SduiModifier? // io.github.ammaralghifary.blueprint.model/SduiComponent.modifier.<get-modifier>|<get-modifier>(){}[0]
+}
+
+abstract interface io.github.ammaralghifary.blueprint.model/SduiIdentifiable { // io.github.ammaralghifary.blueprint.model/SduiIdentifiable|null[0]
+    abstract val id // io.github.ammaralghifary.blueprint.model/SduiIdentifiable.id|{}id[0]
+        abstract fun <get-id>(): kotlin/String? // io.github.ammaralghifary.blueprint.model/SduiIdentifiable.id.<get-id>|<get-id>(){}[0]
 }
 
 abstract interface io.github.ammaralghifary.blueprint.render/SduiActionContext { // io.github.ammaralghifary.blueprint.render/SduiActionContext|null[0]
@@ -313,11 +319,13 @@ final class io.github.ammaralghifary.blueprint.model/UnknownAction : io.github.a
         final fun <get-type>(): kotlin/String? // io.github.ammaralghifary.blueprint.model/UnknownAction.type.<get-type>|<get-type>(){}[0]
 }
 
-final class io.github.ammaralghifary.blueprint.model/UnknownComponent : io.github.ammaralghifary.blueprint.model/SduiComponent { // io.github.ammaralghifary.blueprint.model/UnknownComponent|null[0]
+final class io.github.ammaralghifary.blueprint.model/UnknownComponent : io.github.ammaralghifary.blueprint.model/SduiComponent, io.github.ammaralghifary.blueprint.model/SduiIdentifiable { // io.github.ammaralghifary.blueprint.model/UnknownComponent|null[0]
     constructor <init>(kotlin/String?, kotlinx.serialization.json/JsonObject, io.github.ammaralghifary.blueprint.model/SduiModifier? = ..., kotlin/String? = ...) // io.github.ammaralghifary.blueprint.model/UnknownComponent.<init>|<init>(kotlin.String?;kotlinx.serialization.json.JsonObject;io.github.ammaralghifary.blueprint.model.SduiModifier?;kotlin.String?){}[0]
 
     final val error // io.github.ammaralghifary.blueprint.model/UnknownComponent.error|{}error[0]
         final fun <get-error>(): kotlin/String? // io.github.ammaralghifary.blueprint.model/UnknownComponent.error.<get-error>|<get-error>(){}[0]
+    final val id // io.github.ammaralghifary.blueprint.model/UnknownComponent.id|{}id[0]
+        final fun <get-id>(): kotlin/String? // io.github.ammaralghifary.blueprint.model/UnknownComponent.id.<get-id>|<get-id>(){}[0]
     final val modifier // io.github.ammaralghifary.blueprint.model/UnknownComponent.modifier|{}modifier[0]
         final fun <get-modifier>(): io.github.ammaralghifary.blueprint.model/SduiModifier? // io.github.ammaralghifary.blueprint.model/UnknownComponent.modifier.<get-modifier>|<get-modifier>(){}[0]
     final val raw // io.github.ammaralghifary.blueprint.model/UnknownComponent.raw|{}raw[0]

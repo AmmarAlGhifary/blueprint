@@ -2,6 +2,7 @@ package io.github.ammaralghifary.blueprint.model
 
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.SerializationException
+import kotlinx.serialization.descriptors.PrimitiveKind
 import kotlinx.serialization.descriptors.SerialDescriptor
 import kotlinx.serialization.descriptors.buildClassSerialDescriptor
 import kotlinx.serialization.encoding.Decoder
@@ -10,6 +11,7 @@ import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonDecoder
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonEncoder
+import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.contentOrNull
@@ -30,7 +32,10 @@ public class UnknownComponent(
     override val modifier: SduiModifier? = null,
     /** Why this node degraded (never contains payload values), or null when its type is simply unregistered. */
     public val error: String? = null,
-) : SduiComponent
+) : SduiComponent, SduiIdentifiable {
+    override val id: String?
+        get() = (raw["id"] as? JsonPrimitive)?.takeIf { it.isString && it.content.isNotBlank() }?.content
+}
 
 private const val JSON_ONLY_MESSAGE = "Blueprint only supports JSON"
 
@@ -116,18 +121,35 @@ internal class LenientComponentSerializer(
     override fun deserialize(decoder: Decoder): SduiComponent {
         val input = decoder.asJsonDecoder()
         val raw = input.decodeJsonObject()
+        // Only the decoder's input is changed: raw stays what the server sent.
+        val usable = if (sink?.ownsId(delegate) == true) raw else raw.withUnreadableIdNulled(delegate.descriptor)
+        val mark = sink?.mark() ?: 0
+        val component = decode(input.json, raw, usable)
+        if (usable === raw || component is UnknownComponent) return component
+        if (component !is SduiIdentifiable) {
+            // The `id` is the host model's own business, so it gets the payload as sent.
+            sink?.markOwnsId(delegate)
+            sink?.rollback(mark)
+            return decode(input.json, raw, raw)
+        }
+        val message = "Ignored 'id': expected a non-blank string"
+        sink?.report(DecodeError(DecodeErrorKind.FieldIgnored, raw.typeName(), message, raw))
+        return component
+    }
+
+    private fun decode(json: Json, raw: JsonObject, usable: JsonObject): SduiComponent {
         val mark = sink?.mark() ?: 0
         return try {
-            input.json.decodeFromJsonElement(delegate, raw)
+            json.decodeFromJsonElement(delegate, usable)
         } catch (e: IllegalArgumentException) { // SerializationException extends it
             sink?.rollback(mark)
             val message = describeFailure(e, sink?.fieldNames.orEmpty())
-            withoutModifier(input.json, raw)?.also {
+            withoutModifier(json, usable)?.also {
                 sink?.report(DecodeError(DecodeErrorKind.ModifierIgnored, raw.typeName(), message, raw))
             } ?: run {
                 sink?.rollback(mark)
                 sink?.report(DecodeError(DecodeErrorKind.InvalidComponent, raw.typeName(), message, raw))
-                unknownComponent(input.json, raw, message)
+                unknownComponent(json, raw, message)
             }
         }
     }
@@ -179,6 +201,17 @@ private fun Decoder.asJsonDecoder(): JsonDecoder =
 private fun JsonDecoder.decodeJsonObject(): JsonObject {
     val element: JsonElement = decodeJsonElement()
     return element as? JsonObject ?: throw SerializationException("Expected a JSON object but got $element")
+}
+
+/** Nulled rather than removed, so a model that requires a nullable `id` still decodes. */
+private fun JsonObject.withUnreadableIdNulled(model: SerialDescriptor): JsonObject {
+    val sent = this["id"] ?: return this
+    if (sent === JsonNull) return this
+    if (sent is JsonPrimitive && sent.isString && sent.content.isNotBlank()) return this
+    val index = model.getElementIndex("id")
+    if (index < 0) return this
+    val declared = model.getElementDescriptor(index)
+    return if (declared.kind == PrimitiveKind.STRING && declared.isNullable) JsonObject(this + ("id" to JsonNull)) else this
 }
 
 private fun JsonObject.typeName(): String? = (this["type"] as? JsonPrimitive)?.contentOrNull

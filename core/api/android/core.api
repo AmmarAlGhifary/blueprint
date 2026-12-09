@@ -46,6 +46,7 @@ public final class io/github/ammaralghifary/blueprint/model/DecodeError {
 }
 
 public final class io/github/ammaralghifary/blueprint/model/DecodeErrorKind : java/lang/Enum {
+	public static final field FieldIgnored Lio/github/ammaralghifary/blueprint/model/DecodeErrorKind;
 	public static final field InvalidAction Lio/github/ammaralghifary/blueprint/model/DecodeErrorKind;
 	public static final field InvalidComponent Lio/github/ammaralghifary/blueprint/model/DecodeErrorKind;
 	public static final field InvalidPayload Lio/github/ammaralghifary/blueprint/model/DecodeErrorKind;
@@ -94,6 +95,10 @@ public abstract interface class io/github/ammaralghifary/blueprint/model/SduiAct
 
 public abstract interface class io/github/ammaralghifary/blueprint/model/SduiComponent {
 	public abstract fun getModifier ()Lio/github/ammaralghifary/blueprint/model/SduiModifier;
+}
+
+public abstract interface class io/github/ammaralghifary/blueprint/model/SduiIdentifiable {
+	public abstract fun getId ()Ljava/lang/String;
 }
 
 public final class io/github/ammaralghifary/blueprint/model/SduiModifier {
@@ -277,11 +282,12 @@ public final class io/github/ammaralghifary/blueprint/model/UnknownAction : io/g
 	public final fun getType ()Ljava/lang/String;
 }
 
-public final class io/github/ammaralghifary/blueprint/model/UnknownComponent : io/github/ammaralghifary/blueprint/model/SduiComponent {
+public final class io/github/ammaralghifary/blueprint/model/UnknownComponent : io/github/ammaralghifary/blueprint/model/SduiComponent, io/github/ammaralghifary/blueprint/model/SduiIdentifiable {
 	public static final field $stable I
 	public fun <init> (Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;Lio/github/ammaralghifary/blueprint/model/SduiModifier;Ljava/lang/String;)V
 	public synthetic fun <init> (Ljava/lang/String;Lkotlinx/serialization/json/JsonObject;Lio/github/ammaralghifary/blueprint/model/SduiModifier;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getError ()Ljava/lang/String;
+	public fun getId ()Ljava/lang/String;
 	public fun getModifier ()Lio/github/ammaralghifary/blueprint/model/SduiModifier;
 	public final fun getRaw ()Lkotlinx/serialization/json/JsonObject;
 	public final fun getType ()Ljava/lang/String;
