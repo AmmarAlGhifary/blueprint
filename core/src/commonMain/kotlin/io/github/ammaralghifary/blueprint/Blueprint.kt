@@ -39,7 +39,8 @@ import kotlinx.serialization.modules.polymorphic
  *
  * Tolerating is silent in release builds, so [onDecodeError] is how you find out: it is called once
  * per tolerated problem, after [decodeScreen] has finished, on the calling thread. Log it, count it,
- * send it to your crash reporter. It is not called for decoding done directly through [json].
+ * send it to your crash reporter. It is not called for decoding done directly through [json]. One report
+ * comes from the renderer instead, at render time: a node left out because it is nested too deep.
  *
  * [onDecoded] is the per-call summary: once per [decodeScreen], after the errors above were delivered,
  * it receives the screen and every error of that call (an empty list for a clean payload). Use it to
@@ -106,6 +107,54 @@ public class Blueprint(
         val (screen, errors) = sink.collect { decodeGuarded(element) }
         // Read from the payload, outside the sink, so a salvage rollback cannot drop or repeat it.
         return finish(screen, listOfNotNull(unsupportedVersion(element)) + errors)
+    }
+
+    /**
+     * Decodes one component, for example the node of a patch. Never throws: what cannot be used comes
+     * back as an [UnknownComponent]. Problems go to `onDecodeError`; `onDecoded` is about screens only.
+     */
+    public fun decodeNode(element: JsonElement): SduiComponent {
+        val (node, errors) = sink.collect { decodeNodeGuarded(element) }
+        deliver(errors)
+        return node
+    }
+
+    /** Parses [jsonString] under the same nesting limit as [decodeScreen]; null when it cannot be read. */
+    public fun parseJson(jsonString: String): JsonElement? {
+        if (isNestedDeeperThan(jsonString, MAX_DEPTH)) return null
+        return try {
+            json.parseToJsonElement(jsonString)
+        } catch (_: IllegalArgumentException) {
+            null
+        } catch (e: Throwable) {
+            if (!e.isStackOverflow()) throw e
+            null
+        }
+    }
+
+    /** Called by the renderer at render time, on its thread, not as part of a decode call. */
+    internal fun reportTooDeep() {
+        val message = "A node was not rendered: nested deeper than $MAX_DEPTH nodes"
+        deliver(listOf(DecodeError(DecodeErrorKind.InvalidPayload, null, message, null)))
+    }
+
+    private fun decodeNodeGuarded(element: JsonElement): SduiComponent {
+        val raw = element as? JsonObject ?: JsonObject(emptyMap())
+        fun broken(message: String?): SduiComponent {
+            sink.rollback(0)
+            sink.report(DecodeError(DecodeErrorKind.InvalidPayload, null, message, raw))
+            return UnknownComponent(null, raw, error = message)
+        }
+        if (element !is JsonObject) return broken("A node must be a JSON object")
+        if (isNestedDeeperThan(element, MAX_DEPTH)) return broken("Node is nested deeper than $MAX_DEPTH levels")
+        return try {
+            json.decodeFromJsonElement(PolymorphicSerializer(SduiComponent::class), element)
+        } catch (e: IllegalArgumentException) {
+            broken(describeFailure(e, sink.fieldNames))
+        } catch (e: Throwable) {
+            if (!e.isStackOverflow()) throw e
+            broken("Node exhausted the stack while decoding")
+        }
     }
 
     private fun unsupportedVersion(element: JsonElement): DecodeError? {

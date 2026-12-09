@@ -16,6 +16,10 @@ All notable changes to Blueprint are recorded here. The format follows
 - A screen takes a `top_bar` next to `body`, kept outside the body's scrolling (`SduiScreen.topBar`,
   `blueprint-core`), and `blueprint-defaults` has a stock `top_bar` component with
   `LocalSduiShowNavigationIcon`.
+- `api_call` action (`blueprint-actions`): the app performs the request through `SduiApiExecutor`, and a
+  `patch` in the answer replaces nodes by `id` without reloading. `blueprint-core` has `SduiPatchSource`,
+  `Blueprint.decodeNode` and `Blueprint.parseJson`.
+- The renderer draws at most 100 nodes deep. This also applies to screens built in code.
 
 ### Changed
 
@@ -30,6 +34,8 @@ All notable changes to Blueprint are recorded here. The format follows
   key gets two.
 - **Breaking (binary)**: `SduiScreen` has a new last constructor parameter, `topBar`. Code compiled against 0.6.0 must be
   recompiled.
+- **Breaking** for apps that register an `api_call` action themselves: `sduiActions()` now registers it. Add
+  `replace = true` to your registration.
 
 ## [0.6.0] - 2026-12-08
 
