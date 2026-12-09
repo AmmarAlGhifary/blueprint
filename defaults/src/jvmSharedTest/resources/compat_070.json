@@ -2,6 +2,7 @@
   "screen_id": "detail_550",
   "schema_version": 1,
   "top_bar": {
+    "type": "top_bar",
     "title": { "type": "text", "text": "Fight Club" },
     "navigation_icon": { "type": "icon_button", "icon": "arrow_back", "content_description": "Back" },
     "actions": [],
@@ -20,9 +21,9 @@
             "id": "backdrop",
             "url": "https://example.com/b.jpg",
             "aspect_ratio": 1.778,
-            "shape": "rounded",
-            "content_scale": "crop",
-            "fallback": { "color": "@surface_variant", "fallback_text": "FC" }
+            "scale": "crop",
+            "modifier": { "corner_radius": 12 },
+            "fallback": { "color": "@surface_variant", "text": "FC" }
           },
           {
             "type": "gradient",
@@ -39,7 +40,7 @@
         "id": "poster",
         "url": null,
         "aspect_ratio": 0.667,
-        "fallback_text": "FC"
+        "fallback": { "color": "@surface_variant", "text": "FC" }
       },
       {
         "type": "icon_button",
