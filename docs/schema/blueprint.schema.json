@@ -514,6 +514,21 @@
         "text"
       ]
     },
+    "ImageFallback": {
+      "description": "What an image shows without a picture: text, or else the icon, on color.",
+      "type": "object",
+      "properties": {
+        "color": {
+          "$ref": "#/$defs/Color"
+        },
+        "text": {
+          "type": "string"
+        },
+        "icon": {
+          "type": "string"
+        }
+      }
+    },
     "Image": {
       "description": "Stock component (:defaults). A remote image.",
       "type": "object",
@@ -522,7 +537,11 @@
           "const": "image"
         },
         "url": {
-          "type": "string"
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Null, blank or absent shows the fallback."
         },
         "content_description": {
           "type": "string",
@@ -537,6 +556,26 @@
           ],
           "description": "Unknown falls back to fit."
         },
+        "aspect_ratio": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 10,
+          "description": "Width over height. Ignored outside this range."
+        },
+        "shape": {
+          "type": "string",
+          "enum": [
+            "rectangle",
+            "circle"
+          ],
+          "description": "Unknown falls back to rectangle. Round corners with modifier.corner_radius."
+        },
+        "fallback": {
+          "$ref": "#/$defs/ImageFallback"
+        },
+        "placeholder_color": {
+          "$ref": "#/$defs/Color"
+        },
         "id": {
           "type": "string",
           "description": "Optional name of the node, unique per screen."
@@ -546,8 +585,7 @@
         }
       },
       "required": [
-        "type",
-        "url"
+        "type"
       ]
     },
     "Button": {
@@ -746,6 +784,9 @@
         "spacing": {
           "$ref": "#/$defs/int32",
           "description": "Gap between items in dp."
+        },
+        "content_padding": {
+          "$ref": "#/$defs/Padding"
         },
         "id": {
           "type": "string",
@@ -977,8 +1018,66 @@
         "type"
       ]
     },
+    "GradientStop": {
+      "description": "One colour of a gradient.",
+      "type": "object",
+      "properties": {
+        "offset": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "color": {
+          "$ref": "#/$defs/Color"
+        },
+        "alpha": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Default 1."
+        }
+      },
+      "required": [
+        "offset",
+        "color"
+      ]
+    },
+    "Gradient": {
+      "description": "Stock component (:defaults). A linear gradient; in a box it covers the box unless sized.",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "gradient"
+        },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "vertical",
+            "horizontal"
+          ],
+          "description": "Unknown falls back to vertical."
+        },
+        "stops": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/GradientStop"
+          },
+          "description": "Fewer than two draw nothing."
+        },
+        "id": {
+          "type": "string",
+          "description": "Optional name of the node, unique per screen."
+        },
+        "modifier": {
+          "$ref": "#/$defs/Modifier"
+        }
+      },
+      "required": [
+        "type"
+      ]
+    },
     "Component": {
-      "description": "One node of the tree. The fourteen stock types are checked in full. Any other 'type' is accepted and left to the host's registry; an app that does not know it shows a placeholder in debug builds and nothing in release, and the rest of the screen still renders.",
+      "description": "One node of the tree. The fifteen stock types are checked in full. Any other 'type' is accepted and left to the host's registry; an app that does not know it shows a placeholder in debug builds and nothing in release, and the rest of the screen still renders.",
       "type": "object",
       "properties": {
         "type": {
@@ -1204,6 +1303,21 @@
           },
           "then": {
             "$ref": "#/$defs/TopBar"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "gradient"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "$ref": "#/$defs/Gradient"
           }
         }
       ]

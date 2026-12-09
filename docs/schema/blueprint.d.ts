@@ -195,11 +195,25 @@ export interface TextComponent extends ComponentBase {
 /** A remote image. */
 export interface ImageComponent extends ComponentBase {
   type: "image";
-  url: string;
+  /** Null, blank or absent shows the fallback. */
+  url?: string | null;
   /** Omit for a decorative image. */
   content_description?: string;
   /** Unknown falls back to `fit`. */
   scale?: "fit" | "crop" | "fill";
+  /** Width over height; ignored outside 0.1 to 10. */
+  aspect_ratio?: number;
+  /** Unknown falls back to `rectangle`. Round corners with `modifier.corner_radius`. */
+  shape?: "rectangle" | "circle";
+  fallback?: ImageFallback;
+  placeholder_color?: BlueprintColor;
+}
+
+/** What an image shows without a picture: `text`, or else the icon, on `color`. */
+export interface ImageFallback {
+  color?: BlueprintColor;
+  text?: string;
+  icon?: string;
 }
 
 /** Disabled when `action` is absent. */
@@ -260,6 +274,8 @@ export interface ListComponent<C extends CustomComponent = never, A extends { ty
   orientation?: "vertical" | "horizontal";
   /** Gap between items in dp. */
   spacing?: number;
+  /** Room around the items that scrolls with them. */
+  content_padding?: BlueprintPadding;
 }
 
 /** Empty space. */
@@ -306,6 +322,23 @@ export interface TopBarComponent<C extends CustomComponent = never, A extends { 
   alignment?: "start" | "center";
   background_color?: BlueprintColor;
   content_color?: BlueprintColor;
+}
+
+/** A linear gradient; in a `box` it covers the box unless sized. */
+export interface GradientComponent extends ComponentBase {
+  type: "gradient";
+  /** Unknown falls back to `vertical`. */
+  direction?: "vertical" | "horizontal";
+  /** Fewer than two draw nothing. */
+  stops?: GradientStop[];
+}
+
+export interface GradientStop {
+  /** 0 to 1. */
+  offset: number;
+  color: BlueprintColor;
+  /** 0 to 1, default 1. */
+  alpha?: number;
 }
 
 /** A button of a dialog. Without an `action` it only closes the dialog. */
@@ -359,6 +392,7 @@ export type BlueprintComponent<C extends CustomComponent = never, A extends { ty
   | IconComponent
   | IconButtonComponent<A>
   | TopBarComponent<C, A>
+  | GradientComponent
   | C;
 
 /**

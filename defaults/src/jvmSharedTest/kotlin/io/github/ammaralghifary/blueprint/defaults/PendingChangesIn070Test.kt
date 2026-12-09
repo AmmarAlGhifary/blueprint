@@ -2,9 +2,7 @@ package io.github.ammaralghifary.blueprint.defaults
 
 import io.github.ammaralghifary.blueprint.Blueprint
 import io.github.ammaralghifary.blueprint.model.UnknownAction
-import io.github.ammaralghifary.blueprint.model.UnknownComponent
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNotNull
 import org.junit.Test
 
 /**
@@ -22,15 +20,13 @@ class PendingChangesIn070Test {
     private val children = (screen.body as SduiColumn).children
 
     @Test
-    fun updateWithR3_anImageWithANullUrlDegrades() {
-        val poster = children[1] as UnknownComponent
-        assertEquals("image", poster.type)
-        assertNotNull(poster.error)
+    fun updateWithR3_anImageWithANullUrlDecodes() {
+        assertEquals(null, (children[1] as SduiImage).url)
     }
 
     @Test
-    fun updateWithR4_gradientIsNotAStockType() {
-        assertEquals("gradient", ((children[0] as SduiBox).children[1] as UnknownComponent).type)
+    fun updateWithR4_gradientIsAStockType() {
+        assertEquals(2, ((children[0] as SduiBox).children[1] as SduiGradient).stops.size)
     }
 
     @Test

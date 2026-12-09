@@ -107,9 +107,9 @@ between your app and your backend. Blueprint does no networking, so it neither s
 
 - **`:core`**: the screen envelope (`screen_id`, `version`, `schema_version`, `top_bar`, `body`), the `modifier` box
   model, and the model of the `navigate` action.
-- **`:defaults`**: the fourteen stock components (`text`, `image`, `button`, `card`, `column`, `row`, `box`,
+- **`:defaults`**: the fifteen stock components (`text`, `image`, `button`, `card`, `column`, `row`, `box`,
   `list`, `spacer`, `divider`, `dialog`, `icon`, `icon_button`,
-  `top_bar`) and the registration of `navigate`.
+  `top_bar`, `gradient`) and the registration of `navigate`.
 - **`:actions`**: the `open_url`, `submit`, `set_state` and `api_call` actions, registered with `sduiActions()`.
   An app without it treats them as unknown actions. The host app executes `api_call`; Blueprint sends nothing.
 - **Your app**: any other `type`. Register it with `component<T>("type") { … }` and add its interface to
@@ -134,7 +134,7 @@ Keys are `snake_case` in JSON and `camelCase` in Kotlin (`corner_radius` is `cor
 These tests compare the schema with the code, so changing a model without updating the schema fails the build.
 `SchemaDriftTest` (in `:core`) covers the screen, `modifier`, `padding`, `size` and `navigate` models, and
 that the `schema_version` limits equal `Blueprint.supportedSchemaVersions`.
-`DefaultsSchemaDriftTest` (in `:defaults`) covers the fourteen stock components and the dialog button: their field names, which are
+`DefaultsSchemaDriftTest` (in `:defaults`) covers the fifteen stock components and the dialog button: their field names, which are
 required, each field's JSON type, that the registry and the schema list the same types, that `navigate`
 decodes to a real action, and the enum values of `text.style`, `text.align`, `image.scale`, `column` and `row`
 `arrangement` and `modifier.alignment` against what the token mappers recognise.

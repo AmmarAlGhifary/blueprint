@@ -45,6 +45,7 @@ class DefaultsSchemaDriftTest {
         "icon" to SduiIcon.serializer(),
         "icon_button" to SduiIconButton.serializer(),
         "top_bar" to SduiTopBar.serializer(),
+        "gradient" to SduiGradient.serializer(),
     )
 
     private fun def(name: String): JsonObject = schema["\$defs"]!!.jsonObject[name]!!.jsonObject
@@ -62,7 +63,9 @@ class DefaultsSchemaDriftTest {
     /** The JSON type a schema property resolves to, following a `$ref` such as `int32` or `Modifier`. */
     private fun schemaType(prop: JsonObject): String {
         prop["\$ref"]?.let { return schemaType(def(it.jsonPrimitive.content.substringAfterLast('/'))) }
-        return prop["type"]?.jsonPrimitive?.content ?: error("schema property without a type: $prop")
+        val type = prop["type"] ?: error("schema property without a type: $prop")
+        // A nullable field the server may send as null lists "null" beside its type.
+        return if (type is JsonArray) type.map { it.jsonPrimitive.content }.single { it != "null" } else type.jsonPrimitive.content
     }
 
     private fun modelType(d: SerialDescriptor): String = when (d.kind) {
@@ -111,6 +114,23 @@ class DefaultsSchemaDriftTest {
             for (i in elements(serializer)) {
                 val name = serializer.descriptor.getElementName(i)
                 assertEquals("$type.$name: type differs", modelType(serializer.descriptor.getElementDescriptor(i)), schemaType(props.getValue(name).jsonObject))
+            }
+        }
+    }
+
+    @Test
+    fun theNestedObjectsMatchTheirDefinitions() {
+        for ((name, serializer) in mapOf("ImageFallback" to SduiImageFallback.serializer(), "GradientStop" to SduiGradientStop.serializer())) {
+            val props = def(name)["properties"]!!.jsonObject
+            val names = elements(serializer).map { serializer.descriptor.getElementName(it) }
+            assertEquals("$name: fields", names.toSet(), props.keys)
+            assertEquals(
+                "$name: required fields",
+                names.filterIndexed { i, _ -> !serializer.descriptor.isElementOptional(i) }.toSet(),
+                strings(def(name), "required"),
+            )
+            for ((i, field) in names.withIndex()) {
+                assertEquals("$name.$field", modelType(serializer.descriptor.getElementDescriptor(i)), schemaType(props.getValue(field).jsonObject))
             }
         }
     }

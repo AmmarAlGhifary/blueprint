@@ -69,21 +69,51 @@ Read by `text` and `button`. Host components can reuse them with `modifier.toTex
 | `type` | Fields (**required** in bold) | Notes |
 |---|---|---|
 | `text` | **`text`**, `style` `display\|headline\|title\|body\|label` (default `body`), `max_lines`, `align` `start\|center\|end` | |
-| `image` | **`url`**, `content_description`, `scale` `fit\|crop\|fill` (default `fit`) | Coil |
+| `image` | `url`, `content_description`, `scale` `fit\|crop\|fill` (default `fit`), `aspect_ratio`, `shape` `rectangle\|circle`, `fallback`, `placeholder_color` | Coil; see [images](#images) |
 | `button` | **`text`**, `action`, `variant` `filled\|outlined\|text` (default `filled`) | disabled when `action` is absent or [running](#actions) |
 | `card` | `children`, `action` | tappable when `action` is set and not [running](#actions) |
 | `column` | `children`, `arrangement` `start\|center\|end\|space_between\|space_around\|space_evenly`, `scrollable` (default false) | |
 | `row` | `children`, `arrangement` (same set) | |
 | `box` | `children` | |
-| `list` | `children`, `orientation` `vertical\|horizontal`, `spacing` (dp) | lazy |
+| `list` | `children`, `orientation` `vertical\|horizontal`, `spacing` (dp), `content_padding` (`start`, `top`, `end`, `bottom`, dp) | lazy; the padding scrolls with the items |
 | `spacer` | `size` (dp, default 8) | |
 | `divider` | `thickness` (dp, default 1), `color` ([colour](#colours)) | |
 | `dialog` | **`primary`**, `secondary`, `title`, `message`, `dismissible` (default true), `on_dismiss` | a modal [dialog](#dialogs); `modifier` is not used |
 | `icon` | **`icon`**, `content_description`, `tint` (hex or a theme role such as `@primary`) | 24dp unless `modifier` sizes it; see [icons](#icons) |
 | `icon_button` | **`icon`**, **`content_description`**, `action`, `tint` (hex or a theme role such as `@primary`) | disabled when `action` is absent or [running](#actions); see [icons](#icons) |
 | `top_bar` | `title`, `navigation_icon`, `actions`, `alignment` `start\|center` (default `start`), `background_color`, `content_color` | see [top bar](#top-bar) |
+| `gradient` | `direction` `vertical\|horizontal` (default `vertical`), `stops` | see [gradients](#gradients) |
 
 Action: `{"type": "navigate", "destination": "…", "params": {"k": "v"}}` → `NavigateAction`.
+
+## Images
+
+```json
+{"type": "image", "url": null, "aspect_ratio": 0.667, "content_description": "Ann Berg",
+ "fallback": {"color": "@surface_variant", "text": "AB"}}
+```
+
+`fallback` is shown when `url` is null, absent or blank, or fails to load. It draws `text` as sent, or else
+the [icon](#icons) named `icon`, on `color`. `placeholder_color` shows while the picture loads.
+A malformed `fallback` (like a list's `content_padding`) is dropped and reported; the node stays.
+`aspect_ratio` is width over height, ignored outside 0.1 to 10; give the image a width or let it take the room it has. `circle` makes
+it square unless `aspect_ratio` says otherwise; for round corners use `modifier.corner_radius`.
+
+## Gradients
+
+A scrim over an image, fading into the screen's background:
+
+```json
+{"type": "box", "children": [
+  {"type": "image", "url": "https://example.com/b.jpg", "aspect_ratio": 1.778},
+  {"type": "gradient", "stops": [
+    {"offset": 0.5, "color": "@background", "alpha": 0},
+    {"offset": 1, "color": "@background"}]}]}
+```
+
+In a `box` it covers the box unless `modifier` sets `width` or `height` (set both then); elsewhere it needs
+a size. `vertical` runs top to bottom, `horizontal` from the start side. It draws nothing with fewer than two
+stops, or when any colour does not resolve; theme roles need `ProvideMaterialColorRoles`.
 
 ## Icons
 

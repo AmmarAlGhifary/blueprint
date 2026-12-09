@@ -9,6 +9,9 @@ All notable changes to Blueprint are recorded here. The format follows
 
 ### Added
 
+- `image` takes `aspect_ratio`, `shape` (`circle`), a `fallback` (colour with text or an icon) and
+  `placeholder_color`; `list` takes `content_padding`; and there is a stock `gradient` component
+  (`blueprint-defaults`).
 - Components take an optional `id`. `blueprint-core` has `SduiIdentifiable`, which the stock components
   and `UnknownComponent` implement.
 - `DecodeErrorKind.FieldIgnored`: a malformed optional field was dropped and the node kept. A non-string or
@@ -23,6 +26,17 @@ All notable changes to Blueprint are recorded here. The format follows
 
 ### Changed
 
+- A malformed optional object of plain values on an identifiable component (`image.fallback`,
+  `list.content_padding`) now costs only that field, reported as `FieldIgnored`.
+- **Breaking (behaviour)**: that check runs before decoding, on every `SduiIdentifiable` model. A host field
+  that relies on a lenient or shorthand serializer (such as a `JsonTransformingSerializer` accepting
+  `"pad": 5`) is dropped too; send the full object, or do not implement `SduiIdentifiable` on that model.
+- **Breaking (behaviour)**: `DefaultSduiRegistry` now registers `gradient`, so a host's own `gradient`
+  registration on top of it throws unless it passes `replace = true`.
+- **Breaking (binary)**: `SduiImage` and `SduiList` have new constructor parameters; code compiled against
+  0.6.0 must be recompiled.
+- **Breaking (source)**: `SduiImage.url` is now `String?`. An `image` without a `url` is no longer
+  degraded.
 - **Breaking (binary)**: every stock component model in `blueprint-defaults` has a new last constructor
   parameter, `id`. Ordinary constructor calls keep compiling; code compiled against 0.6.0 that constructs or copies these
   models must be recompiled. Constructor references such as `::SduiText` no longer fit the old function type,
