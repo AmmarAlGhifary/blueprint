@@ -192,21 +192,52 @@ while the app handles it.
 | `set_state` | **`key`**, **`value`** (string, number, boolean, or `null` to remove) | `SetStateAction` |
 
 ```kotlin
-val blueprint = Blueprint(sduiRegistry {
-    include(DefaultSduiRegistry)
-    sduiActions()                                  // open_url, submit, set_state
-})
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.platform.LocalUriHandler
+import io.github.ammaralghifary.blueprint.Blueprint
+import io.github.ammaralghifary.blueprint.actions.ActionResult
+import io.github.ammaralghifary.blueprint.actions.OpenUrlAction
+import io.github.ammaralghifary.blueprint.actions.ProvideSduiActions
+import io.github.ammaralghifary.blueprint.actions.SduiActionController
+import io.github.ammaralghifary.blueprint.actions.SubmitAction
+import io.github.ammaralghifary.blueprint.actions.sduiActions
+import io.github.ammaralghifary.blueprint.defaults.DefaultSduiRegistry
+import io.github.ammaralghifary.blueprint.model.SduiScreen
+import io.github.ammaralghifary.blueprint.registry.sduiRegistry
+import io.github.ammaralghifary.blueprint.render.BlueprintRenderer
+
+val blueprint = Blueprint(
+    sduiRegistry {
+        include(DefaultSduiRegistry)
+        sduiActions()                                     // open_url, submit, set_state
+    },
+)
 
 @Composable
-fun Screen(screen: SduiScreen) {
+fun ActionScreen(
+    screen: SduiScreen,
+    isAllowed: (String) -> Boolean,                       // your check for a server-sent URL
+    send: suspend (SubmitAction) -> Boolean,              // your networking
+    report: (Throwable) -> Unit = {},                     // told when the handler throws
+) {
     val scope = rememberCoroutineScope()
+    val uriHandler = LocalUriHandler.current
     val controller = remember {
         SduiActionController(
             scope,
             handler = { event ->
                 when (val action = event.action) {
-                    is SubmitAction -> if (api.send(action)) ActionResult.Done else ActionResult.Failed
-                    else -> ActionResult.NotHandled
+                    is OpenUrlAction ->
+                        if (isAllowed(action.url)) {
+                            uriHandler.openUri(action.url)
+                            ActionResult.Done
+                        } else {
+                            ActionResult.Failed
+                        }
+                    is SubmitAction -> if (send(action)) ActionResult.Done else ActionResult.Failed
+                    else -> ActionResult.NotHandled       // `set_state` is then stored for you
                 }
             },
             onHandlerError = { _, error -> report(error) },
@@ -273,6 +304,22 @@ A complete payload: `defaults/src/jvmSharedTest/resources/stock_screen.json`.
 A JSON Schema and TypeScript types for everything on this page, for the team writing the server, are in
 [`schema/`](schema/README.md). They are stricter than the library on purpose; the README lists where.
 
+## Tolerant decoding
+
+Decoding is tolerant by contract, so a newer server can talk to an older app:
+
+- Unknown fields are ignored.
+- A node whose `type` is not registered, or whose fields do not fit its model, becomes an
+  `UnknownComponent` (or `UnknownAction`) holding its raw JSON. Only that node degrades; its siblings and
+  parents still decode and render. In debug builds on Android and iOS the default fallback draws a labelled
+  placeholder; in release builds, and always on desktop, it draws nothing.
+- `decodeScreen` never throws, whatever the input: malformed JSON, a non-object root, a missing `body` or
+  extreme nesting all return a screen whose body is an `UnknownComponent` with `error` set.
+
+Because release builds draw nothing for a broken node, [`onDecodeError`](#callbacks) is how you find out.
+
+Render-time exceptions inside a component you wrote are not isolated; only decoding is.
+
 ## Callbacks
 
 Blueprint tells the host what happened. All of these are optional.
@@ -291,6 +338,7 @@ BlueprintRenderer(
 )
 ```
 
+- Each `DecodeError` has a `kind`, the node `type`, a `message` and the node's `raw` JSON.
 - `onDecodeError` fires once per tolerated problem (an unregistered type, invalid fields, a dropped
   modifier, an unreadable payload) after `decodeScreen` finishes. A node reported by a failed attempt is
   not reported again by its retry.
