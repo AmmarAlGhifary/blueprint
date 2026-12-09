@@ -109,7 +109,8 @@ CompositionLocalProvider(LocalSduiIcons provides mapOf("logo" to Logo)) {
 
 ## Top bar
 
-Send it as the screen's `top_bar`, next to `body`, so that it stays put while the body scrolls:
+Send it as the screen's `top_bar`, next to `body`, so that it stays put while the body scrolls. The object **must**
+carry `"type": "top_bar"`: without it the bar decodes as `UnknownComponent`, and release builds show nothing:
 
 ```json
 {
