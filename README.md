@@ -8,7 +8,7 @@ Blueprint renders it natively. You do the fetching. The API may still change bef
 From Maven Central (`mavenCentral()` and `google()` in your repositories):
 
 ```kotlin
-val blueprint = "0.6.0"
+val blueprint = "0.7.0"
 dependencies {
     implementation("io.github.ammaralghifary:blueprint-core:$blueprint")
     implementation("io.github.ammaralghifary:blueprint-defaults:$blueprint") // optional: stock components
@@ -69,7 +69,7 @@ A payload for the registry above:
 
 ## What you get
 
-- [Stock components](docs/components.md#vocabulary): text, image, button, card, layouts, list, dialog, icons.
+- [Stock components](docs/components.md#vocabulary): text, image (aspect ratio, shape, fallback), button, card, layouts, list (content padding), dialog, icons, gradient.
 - [Theme colour roles](docs/components.md#colours) such as `"@on_surface"`, once you wrap your content in
   `ProvideMaterialColorRoles`.
 - [Actions](docs/components.md#actions): `open_url`, `submit`, `set_state` and `api_call`, with running and
