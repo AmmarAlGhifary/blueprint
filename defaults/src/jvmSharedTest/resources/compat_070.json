@@ -1,0 +1,60 @@
+{
+  "screen_id": "detail_550",
+  "schema_version": 1,
+  "top_bar": {
+    "title": { "type": "text", "text": "Fight Club" },
+    "navigation_icon": { "type": "icon_button", "icon": "arrow_back", "content_description": "Back" },
+    "actions": [],
+    "alignment": "center"
+  },
+  "body": {
+    "type": "column",
+    "id": "root",
+    "children": [
+      {
+        "type": "box",
+        "id": "hero",
+        "children": [
+          {
+            "type": "image",
+            "id": "backdrop",
+            "url": "https://example.com/b.jpg",
+            "aspect_ratio": 1.778,
+            "shape": "rounded",
+            "content_scale": "crop",
+            "fallback": { "color": "@surface_variant", "fallback_text": "FC" }
+          },
+          {
+            "type": "gradient",
+            "direction": "vertical",
+            "stops": [
+              { "offset": 0, "color": "@background", "alpha": 0 },
+              { "offset": 1, "color": "@background", "alpha": 1 }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "image",
+        "id": "poster",
+        "url": null,
+        "aspect_ratio": 0.667,
+        "fallback_text": "FC"
+      },
+      {
+        "type": "icon_button",
+        "id": "favorite_550",
+        "icon": "favorite",
+        "content_description": "Add to favorites",
+        "action": { "type": "api_call", "method": "POST", "endpoint": "api/favorite", "body": { "movie_id": "550", "favorite": true } }
+      },
+      {
+        "type": "list",
+        "id": "cast",
+        "orientation": "horizontal",
+        "content_padding": { "start": 16, "end": 16 },
+        "children": [ { "type": "text", "id": "cast_1", "text": "Edward Norton" } ]
+      }
+    ]
+  }
+}
