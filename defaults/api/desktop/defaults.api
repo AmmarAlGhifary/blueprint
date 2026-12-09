@@ -15,6 +15,7 @@ public final class io/github/ammaralghifary/blueprint/defaults/ComposableSinglet
 	public final fun getLambda$-622758269$blueprint_defaults ()Lkotlin/jvm/functions/Function5;
 	public final fun getLambda$-767317821$blueprint_defaults ()Lkotlin/jvm/functions/Function5;
 	public final fun getLambda$-979875332$blueprint_defaults ()Lkotlin/jvm/functions/Function5;
+	public final fun getLambda$1496725493$blueprint_defaults ()Lkotlin/jvm/functions/Function5;
 	public final fun getLambda$1634860111$blueprint_defaults ()Lkotlin/jvm/functions/Function5;
 	public final fun getLambda$2095874371$blueprint_defaults ()Lkotlin/jvm/functions/Function5;
 	public final fun getLambda$56634416$blueprint_defaults ()Lkotlin/jvm/functions/Function5;
@@ -298,6 +299,77 @@ public final class io/github/ammaralghifary/blueprint/defaults/SduiDivider$Compa
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
+public final class io/github/ammaralghifary/blueprint/defaults/SduiGradient : io/github/ammaralghifary/blueprint/model/SduiComponent, io/github/ammaralghifary/blueprint/model/SduiIdentifiable {
+	public static final field $stable I
+	public static final field Companion Lio/github/ammaralghifary/blueprint/defaults/SduiGradient$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/util/List;Lio/github/ammaralghifary/blueprint/model/SduiModifier;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/List;Lio/github/ammaralghifary/blueprint/model/SduiModifier;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Lio/github/ammaralghifary/blueprint/model/SduiModifier;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/util/List;Lio/github/ammaralghifary/blueprint/model/SduiModifier;Ljava/lang/String;)Lio/github/ammaralghifary/blueprint/defaults/SduiGradient;
+	public static synthetic fun copy$default (Lio/github/ammaralghifary/blueprint/defaults/SduiGradient;Ljava/lang/String;Ljava/util/List;Lio/github/ammaralghifary/blueprint/model/SduiModifier;Ljava/lang/String;ILjava/lang/Object;)Lio/github/ammaralghifary/blueprint/defaults/SduiGradient;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDirection ()Ljava/lang/String;
+	public fun getId ()Ljava/lang/String;
+	public fun getModifier ()Lio/github/ammaralghifary/blueprint/model/SduiModifier;
+	public final fun getStops ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/ammaralghifary/blueprint/defaults/SduiGradient$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
+	public static final field INSTANCE Lio/github/ammaralghifary/blueprint/defaults/SduiGradient$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/ammaralghifary/blueprint/defaults/SduiGradient;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/ammaralghifary/blueprint/defaults/SduiGradient;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/ammaralghifary/blueprint/defaults/SduiGradient$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/ammaralghifary/blueprint/defaults/SduiGradientStop {
+	public static final field $stable I
+	public static final field Companion Lio/github/ammaralghifary/blueprint/defaults/SduiGradientStop$Companion;
+	public fun <init> (FLjava/lang/String;F)V
+	public synthetic fun <init> (FLjava/lang/String;FILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()F
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()F
+	public final fun copy (FLjava/lang/String;F)Lio/github/ammaralghifary/blueprint/defaults/SduiGradientStop;
+	public static synthetic fun copy$default (Lio/github/ammaralghifary/blueprint/defaults/SduiGradientStop;FLjava/lang/String;FILjava/lang/Object;)Lio/github/ammaralghifary/blueprint/defaults/SduiGradientStop;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAlpha ()F
+	public final fun getColor ()Ljava/lang/String;
+	public final fun getOffset ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/ammaralghifary/blueprint/defaults/SduiGradientStop$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
+	public static final field INSTANCE Lio/github/ammaralghifary/blueprint/defaults/SduiGradientStop$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/ammaralghifary/blueprint/defaults/SduiGradientStop;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/ammaralghifary/blueprint/defaults/SduiGradientStop;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/ammaralghifary/blueprint/defaults/SduiGradientStop$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
 public final class io/github/ammaralghifary/blueprint/defaults/SduiIcon : io/github/ammaralghifary/blueprint/model/SduiComponent, io/github/ammaralghifary/blueprint/model/SduiIdentifiable {
 	public static final field $stable I
 	public static final field Companion Lio/github/ammaralghifary/blueprint/defaults/SduiIcon$Companion;
@@ -379,20 +451,29 @@ public final class io/github/ammaralghifary/blueprint/defaults/SduiIconButton$Co
 public final class io/github/ammaralghifary/blueprint/defaults/SduiImage : io/github/ammaralghifary/blueprint/model/SduiComponent, io/github/ammaralghifary/blueprint/model/SduiIdentifiable {
 	public static final field $stable I
 	public static final field Companion Lio/github/ammaralghifary/blueprint/defaults/SduiImage$Companion;
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/github/ammaralghifary/blueprint/model/SduiModifier;Ljava/lang/String;)V
-	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/github/ammaralghifary/blueprint/model/SduiModifier;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/github/ammaralghifary/blueprint/model/SduiModifier;Ljava/lang/Float;Ljava/lang/String;Lio/github/ammaralghifary/blueprint/defaults/SduiImageFallback;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/github/ammaralghifary/blueprint/model/SduiModifier;Ljava/lang/Float;Ljava/lang/String;Lio/github/ammaralghifary/blueprint/defaults/SduiImageFallback;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/lang/String;
 	public final fun component3 ()Ljava/lang/String;
 	public final fun component4 ()Lio/github/ammaralghifary/blueprint/model/SduiModifier;
-	public final fun component5 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/github/ammaralghifary/blueprint/model/SduiModifier;Ljava/lang/String;)Lio/github/ammaralghifary/blueprint/defaults/SduiImage;
-	public static synthetic fun copy$default (Lio/github/ammaralghifary/blueprint/defaults/SduiImage;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/github/ammaralghifary/blueprint/model/SduiModifier;Ljava/lang/String;ILjava/lang/Object;)Lio/github/ammaralghifary/blueprint/defaults/SduiImage;
+	public final fun component5 ()Ljava/lang/Float;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()Lio/github/ammaralghifary/blueprint/defaults/SduiImageFallback;
+	public final fun component8 ()Ljava/lang/String;
+	public final fun component9 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/github/ammaralghifary/blueprint/model/SduiModifier;Ljava/lang/Float;Ljava/lang/String;Lio/github/ammaralghifary/blueprint/defaults/SduiImageFallback;Ljava/lang/String;Ljava/lang/String;)Lio/github/ammaralghifary/blueprint/defaults/SduiImage;
+	public static synthetic fun copy$default (Lio/github/ammaralghifary/blueprint/defaults/SduiImage;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lio/github/ammaralghifary/blueprint/model/SduiModifier;Ljava/lang/Float;Ljava/lang/String;Lio/github/ammaralghifary/blueprint/defaults/SduiImageFallback;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/github/ammaralghifary/blueprint/defaults/SduiImage;
 	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAspectRatio ()Ljava/lang/Float;
 	public final fun getContentDescription ()Ljava/lang/String;
+	public final fun getFallback ()Lio/github/ammaralghifary/blueprint/defaults/SduiImageFallback;
 	public fun getId ()Ljava/lang/String;
 	public fun getModifier ()Lio/github/ammaralghifary/blueprint/model/SduiModifier;
+	public final fun getPlaceholderColor ()Ljava/lang/String;
 	public final fun getScale ()Ljava/lang/String;
+	public final fun getShape ()Ljava/lang/String;
 	public final fun getUrl ()Ljava/lang/String;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
@@ -414,21 +495,58 @@ public final class io/github/ammaralghifary/blueprint/defaults/SduiImage$Compani
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
+public final class io/github/ammaralghifary/blueprint/defaults/SduiImageFallback {
+	public static final field $stable I
+	public static final field Companion Lio/github/ammaralghifary/blueprint/defaults/SduiImageFallback$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lio/github/ammaralghifary/blueprint/defaults/SduiImageFallback;
+	public static synthetic fun copy$default (Lio/github/ammaralghifary/blueprint/defaults/SduiImageFallback;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lio/github/ammaralghifary/blueprint/defaults/SduiImageFallback;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getColor ()Ljava/lang/String;
+	public final fun getIcon ()Ljava/lang/String;
+	public final fun getText ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class io/github/ammaralghifary/blueprint/defaults/SduiImageFallback$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field $stable I
+	public static final field INSTANCE Lio/github/ammaralghifary/blueprint/defaults/SduiImageFallback$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lio/github/ammaralghifary/blueprint/defaults/SduiImageFallback;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lio/github/ammaralghifary/blueprint/defaults/SduiImageFallback;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class io/github/ammaralghifary/blueprint/defaults/SduiImageFallback$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
 public final class io/github/ammaralghifary/blueprint/defaults/SduiList : io/github/ammaralghifary/blueprint/model/SduiComponent, io/github/ammaralghifary/blueprint/model/SduiIdentifiable {
 	public static final field $stable I
 	public static final field Companion Lio/github/ammaralghifary/blueprint/defaults/SduiList$Companion;
 	public fun <init> ()V
-	public fun <init> (Ljava/util/List;Ljava/lang/String;Ljava/lang/Integer;Lio/github/ammaralghifary/blueprint/model/SduiModifier;Ljava/lang/String;)V
-	public synthetic fun <init> (Ljava/util/List;Ljava/lang/String;Ljava/lang/Integer;Lio/github/ammaralghifary/blueprint/model/SduiModifier;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Ljava/util/List;Ljava/lang/String;Ljava/lang/Integer;Lio/github/ammaralghifary/blueprint/model/SduiModifier;Lio/github/ammaralghifary/blueprint/model/SduiPadding;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/lang/String;Ljava/lang/Integer;Lio/github/ammaralghifary/blueprint/model/SduiModifier;Lio/github/ammaralghifary/blueprint/model/SduiPadding;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Ljava/util/List;
 	public final fun component2 ()Ljava/lang/String;
 	public final fun component3 ()Ljava/lang/Integer;
 	public final fun component4 ()Lio/github/ammaralghifary/blueprint/model/SduiModifier;
-	public final fun component5 ()Ljava/lang/String;
-	public final fun copy (Ljava/util/List;Ljava/lang/String;Ljava/lang/Integer;Lio/github/ammaralghifary/blueprint/model/SduiModifier;Ljava/lang/String;)Lio/github/ammaralghifary/blueprint/defaults/SduiList;
-	public static synthetic fun copy$default (Lio/github/ammaralghifary/blueprint/defaults/SduiList;Ljava/util/List;Ljava/lang/String;Ljava/lang/Integer;Lio/github/ammaralghifary/blueprint/model/SduiModifier;Ljava/lang/String;ILjava/lang/Object;)Lio/github/ammaralghifary/blueprint/defaults/SduiList;
+	public final fun component5 ()Lio/github/ammaralghifary/blueprint/model/SduiPadding;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun copy (Ljava/util/List;Ljava/lang/String;Ljava/lang/Integer;Lio/github/ammaralghifary/blueprint/model/SduiModifier;Lio/github/ammaralghifary/blueprint/model/SduiPadding;Ljava/lang/String;)Lio/github/ammaralghifary/blueprint/defaults/SduiList;
+	public static synthetic fun copy$default (Lio/github/ammaralghifary/blueprint/defaults/SduiList;Ljava/util/List;Ljava/lang/String;Ljava/lang/Integer;Lio/github/ammaralghifary/blueprint/model/SduiModifier;Lio/github/ammaralghifary/blueprint/model/SduiPadding;Ljava/lang/String;ILjava/lang/Object;)Lio/github/ammaralghifary/blueprint/defaults/SduiList;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getChildren ()Ljava/util/List;
+	public final fun getContentPadding ()Lio/github/ammaralghifary/blueprint/model/SduiPadding;
 	public fun getId ()Ljava/lang/String;
 	public fun getModifier ()Lio/github/ammaralghifary/blueprint/model/SduiModifier;
 	public final fun getOrientation ()Ljava/lang/String;

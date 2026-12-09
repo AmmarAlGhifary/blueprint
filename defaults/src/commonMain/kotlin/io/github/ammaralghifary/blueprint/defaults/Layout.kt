@@ -4,8 +4,10 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
@@ -20,6 +22,7 @@ import androidx.compose.ui.unit.dp
 import io.github.ammaralghifary.blueprint.model.SduiComponent
 import io.github.ammaralghifary.blueprint.model.SduiIdentifiable
 import io.github.ammaralghifary.blueprint.model.SduiModifier
+import io.github.ammaralghifary.blueprint.model.SduiPadding
 import io.github.ammaralghifary.blueprint.modifier.LocalSduiColorResolver
 import io.github.ammaralghifary.blueprint.modifier.toColorOrNull
 import io.github.ammaralghifary.blueprint.render.SduiScope
@@ -68,7 +71,8 @@ public data class SduiBox(
 
 /**
  * `list`: lazy list, [orientation] `vertical|horizontal` (default vertical), [spacing] is the gap in dp.
- * With no bounded room on its scroll axis (e.g. inside a scrollable column) it is a plain stack.
+ * [contentPadding] is room around the items that scrolls with them. With no bounded room on its scroll axis
+ * (e.g. inside a scrollable column) it is a plain stack.
  *
  * @author Ammar Al Ghifary
  */
@@ -78,6 +82,7 @@ public data class SduiList(
     val orientation: String? = null,
     val spacing: Int? = null,
     override val modifier: SduiModifier? = null,
+    @SerialName("content_padding") val contentPadding: SduiPadding? = null,
     @SerialName("id") override val id: String? = null,
 ) : SduiComponent, SduiIdentifiable
 
@@ -135,7 +140,12 @@ internal fun RenderRow(c: SduiRow, mod: Modifier, scope: SduiScope) {
 internal fun RenderBox(c: SduiBox, mod: Modifier, scope: SduiScope) {
     Box(mod) {
         scope.RenderAll(c.children) { child ->
-            boxAlignmentOf(child.modifier?.alignment)?.let { Modifier.align(it) } ?: Modifier
+            val m = child.modifier
+            if (child is SduiGradient && m?.width == null && m?.height == null) {
+                Modifier.matchParentSize()
+            } else {
+                boxAlignmentOf(m?.alignment)?.let { Modifier.align(it) } ?: Modifier
+            }
         }
     }
 }
@@ -144,17 +154,24 @@ internal fun RenderBox(c: SduiBox, mod: Modifier, scope: SduiScope) {
 internal fun RenderList(c: SduiList, mod: Modifier, scope: SduiScope) {
     val gap = (c.spacing ?: 0).coerceAtLeast(0).dp
     val horizontal = c.orientation == "horizontal"
+    val p = c.contentPadding
+    val padding = PaddingValues(
+        start = (p?.resolvedStart ?: 0).coerceAtLeast(0).dp,
+        top = (p?.resolvedTop ?: 0).coerceAtLeast(0).dp,
+        end = (p?.resolvedEnd ?: 0).coerceAtLeast(0).dp,
+        bottom = (p?.resolvedBottom ?: 0).coerceAtLeast(0).dp,
+    )
     BoxWithConstraints(mod, propagateMinConstraints = true) {
         // A lazy list given unbounded room on its scroll axis throws (inside a scrollable column,
         // or another list's item), so it falls back to a plain stack there.
         val bounded = if (horizontal) constraints.hasBoundedWidth else constraints.hasBoundedHeight
         when {
-            !bounded && horizontal -> Row(horizontalArrangement = Arrangement.spacedBy(gap)) { scope.RenderAll(c.children) }
-            !bounded -> Column(verticalArrangement = Arrangement.spacedBy(gap)) { scope.RenderAll(c.children) }
-            horizontal -> LazyRow(horizontalArrangement = Arrangement.spacedBy(gap)) {
+            !bounded && horizontal -> Row(Modifier.padding(padding), horizontalArrangement = Arrangement.spacedBy(gap)) { scope.RenderAll(c.children) }
+            !bounded -> Column(Modifier.padding(padding), verticalArrangement = Arrangement.spacedBy(gap)) { scope.RenderAll(c.children) }
+            horizontal -> LazyRow(contentPadding = padding, horizontalArrangement = Arrangement.spacedBy(gap)) {
                 itemsIndexed(c.children, key = { i, child -> i to child::class }) { _, child -> scope.Render(child) }
             }
-            else -> LazyColumn(verticalArrangement = Arrangement.spacedBy(gap)) {
+            else -> LazyColumn(contentPadding = padding, verticalArrangement = Arrangement.spacedBy(gap)) {
                 itemsIndexed(c.children, key = { i, child -> i to child::class }) { _, child -> scope.Render(child) }
             }
         }

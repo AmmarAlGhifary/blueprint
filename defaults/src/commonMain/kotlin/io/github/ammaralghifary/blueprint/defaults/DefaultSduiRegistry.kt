@@ -7,7 +7,7 @@ import io.github.ammaralghifary.blueprint.registry.sduiRegistry
 
 /**
  * The opt-in stock component pack: `text`, `image`, `button`, `card`, `column`, `row`, `box`, `list`,
- * `spacer`, `divider`, `dialog`, `icon`, `icon_button`, `top_bar` and the `navigate` action. Use as-is or [SduiRegistryBuilder.include] it and
+ * `spacer`, `divider`, `dialog`, `icon`, `icon_button`, `top_bar`, `gradient` and the `navigate` action. Use as-is or [SduiRegistryBuilder.include] it and
  * add or `replace` types.
  */
 public val DefaultSduiRegistry: SduiRegistry = sduiRegistry {
@@ -25,5 +25,6 @@ public val DefaultSduiRegistry: SduiRegistry = sduiRegistry {
     component<SduiIcon>("icon") { c, mod, _ -> RenderIcon(c, mod) }
     component<SduiIconButton>("icon_button") { c, mod, scope -> RenderIconButton(c, mod, scope) }
     component<SduiTopBar>("top_bar") { c, mod, scope -> RenderTopBar(c, mod, scope) }
+    component<SduiGradient>("gradient") { c, mod, _ -> RenderGradient(c, mod) }
     action<NavigateAction>("navigate")
 }

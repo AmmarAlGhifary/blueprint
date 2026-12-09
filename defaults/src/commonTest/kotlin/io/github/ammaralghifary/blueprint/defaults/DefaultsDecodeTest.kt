@@ -90,10 +90,26 @@ class DefaultsDecodeTest {
     }
 
     @Test
-    fun missingRequiredImageUrlDegradesAlone() {
-        val kids = childrenOf("""{"type":"column","children":[{"type":"image"},{"type":"spacer"}]}""")
-        assertDegraded(kids[0])
-        assertTrue(kids[1] is SduiSpacer)
+    fun imageNeedsNoUrlAndDecodesItsNewFields() {
+        assertNull((body("""{"type":"image"}""") as SduiImage).url)
+        assertEquals(
+            SduiImage(null, aspectRatio = 0.5f, shape = "circle", fallback = SduiImageFallback("@primary", "AB", "person"), placeholderColor = "#000000"),
+            body(
+                """{"type":"image","url":null,"aspect_ratio":0.5,"shape":"circle","placeholder_color":"#000000",
+                    "fallback":{"color":"@primary","text":"AB","icon":"person"}}""",
+            ),
+        )
+    }
+
+    @Test
+    fun gradientAndContentPaddingDecode() {
+        assertEquals(
+            SduiGradient("horizontal", listOf(SduiGradientStop(0f, "#000000", 0f), SduiGradientStop(1f, "#000000"))),
+            body("""{"type":"gradient","direction":"horizontal","stops":[{"offset":0,"color":"#000000","alpha":0},{"offset":1,"color":"#000000"}]}"""),
+        )
+        val list = body("""{"type":"list","content_padding":{"start":16,"end":8}}""") as SduiList
+        assertEquals(16, list.contentPadding?.resolvedStart)
+        assertEquals(8, list.contentPadding?.resolvedEnd)
     }
 
     @Test
