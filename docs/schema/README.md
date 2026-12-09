@@ -46,6 +46,7 @@ see the header of `blueprint.d.ts`.
 | `open_url` action | `url` |
 | `submit` action | `target` |
 | `set_state` action | `key`, and `value` (which may be `null`) |
+| `api_call` action | `method`, `endpoint` |
 | `modifier.width` / `height` | `type`, and `value` when `type` is `exact` |
 
 Everything else is optional. A missing required field degrades only that node; its siblings still render.
@@ -108,8 +109,8 @@ between your app and your backend. Blueprint does no networking, so it neither s
   model, and the model of the `navigate` action.
 - **`:defaults`**: the thirteen stock components (`text`, `image`, `button`, `card`, `column`, `row`, `box`,
   `list`, `spacer`, `divider`, `dialog`, `icon`, `icon_button`) and the registration of `navigate`.
-- **`:actions`**: the `open_url`, `submit` and `set_state` actions, registered with `sduiActions()`. An app
-  without it treats them as unknown actions.
+- **`:actions`**: the `open_url`, `submit`, `set_state` and `api_call` actions, registered with `sduiActions()`.
+  An app without it treats them as unknown actions. The host app executes `api_call`; Blueprint sends nothing.
 - **Your app**: any other `type`. Register it with `component<T>("type") { … }` and add its interface to
   `BlueprintScreen<…>`.
 
@@ -136,7 +137,7 @@ that the `schema_version` limits equal `Blueprint.supportedSchemaVersions`.
 required, each field's JSON type, that the registry and the schema list the same types, that `navigate`
 decodes to a real action, and the enum values of `text.style`, `text.align`, `image.scale`, `column` and `row`
 `arrangement` and `modifier.alignment` against what the token mappers recognise.
-`ActionsSchemaDriftTest` (in `:actions`) covers the three actions it registers: their field names, which are
+`ActionsSchemaDriftTest` (in `:actions`) covers the four actions it registers: their field names, which are
 required, each field's JSON type, and that every action type in the schema decodes to a real action.
 
 `DefaultsTypeScriptDriftTest` and `ActionsTypeScriptDriftTest` check that `blueprint.d.ts` lists the same
