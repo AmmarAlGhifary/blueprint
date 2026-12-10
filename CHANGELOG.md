@@ -11,6 +11,8 @@ All notable changes to Blueprint are recorded here. The format follows
 
 - The stock `card` now applies `modifier.background_color`, `border` and `padding` to the card itself;
   previously the Material card colour covered the background.
+  Padding is now inside the card surface, so use `margin` for space between cards. A card with a background
+  or border and no `corner_radius` is square.
 
 ## [0.7.0] - 2026-12-09
 
