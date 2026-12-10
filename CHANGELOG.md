@@ -7,6 +7,8 @@ All notable changes to Blueprint are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.7.1] - 2026-12-10
+
 ### Fixed
 
 - The stock `card` now applies `modifier.background_color`, `border` and `padding` to the card itself;
