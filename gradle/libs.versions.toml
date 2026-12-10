@@ -32,7 +32,7 @@ androidxTestCore = "1.7.0"
 # Publishing only; they never reach a consumer.
 mavenPublish = "0.37.0"
 # Builds the javadoc jar Maven Central requires. The plugin uses it automatically when it is applied.
-dokka = "2.3.0"
+dokka = "2.3.1"
 
 [libraries]
 androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activityCompose" }

@@ -8,7 +8,7 @@ Blueprint renders it natively. You do the fetching. The API may still change bef
 From Maven Central (`mavenCentral()` and `google()` in your repositories):
 
 ```kotlin
-val blueprint = "0.7.0"
+val blueprint = "0.7.1"
 dependencies {
     implementation("io.github.ammaralghifary:blueprint-core:$blueprint")
     implementation("io.github.ammaralghifary:blueprint-defaults:$blueprint") // optional: stock components
